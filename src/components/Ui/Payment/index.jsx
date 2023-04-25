@@ -48,7 +48,7 @@ const Payment = ({
       setPaymentMethods(result?.data);
     }
 
-    // console.log("paymentMethods", result?.data);
+    // console.log("1paymentMethods", result?.data);
   };
 
   useEffect(() => {
@@ -190,7 +190,7 @@ const Payment = ({
           <Label htmlFor="payNow">
             {
               languageData?.checkout_page_payNow_radio_btn[
-                webSettingData?.language
+              webSettingData?.language
               ]
             }
           </Label>
@@ -207,7 +207,7 @@ const Payment = ({
           <Label htmlFor="payLatter">
             {
               languageData?.checkout_page_payLatter_radio_btn[
-                webSettingData?.language
+              webSettingData?.language
               ]
             }
           </Label>
@@ -219,17 +219,24 @@ const Payment = ({
           <PaymentUl>
             {console.log("paymentMethods", paymentMethods)}
             {paymentMethods?.map((item) => (
-              <SinglePayment key={item.id}>
-                <PaymentInput
-                  type="radio"
-                  id={item.name}
-                  name="payment"
-                  value={item.name}
-                  onChange={(e) => setpaymentGateway(e.target.value)}
-                />
-                <Label htmlFor={item.name}>
-                  {languageData?.[item.name][webSettingData?.language]}
-                </Label>
+              <SinglePayment key={item?.id}>
+                {
+                  item?.status == '1' ? <>
+                    <PaymentInput
+                      type="radio"
+                      id={item?.name}
+                      name="payment"
+                      value={item?.name}
+                      onChange={(e) => setpaymentGateway(e.target.value)}
+                    />
+                    <Label htmlFor={item?.name}>
+                      {
+                        item?.name === 'flutterwave' ?
+                          `${languageData?.flutterwavepay[webSettingData?.language]}` :
+                          `${languageData?.[item?.name][webSettingData?.language]}`
+                      }
+                    </Label></> : <></>
+                }
               </SinglePayment>
             ))}
           </PaymentUl>
@@ -248,7 +255,7 @@ const Payment = ({
                     <CancelButton onClick={handleCancel}>
                       {
                         languageData?.checkout_page_cancel_btn[
-                          webSettingData?.language
+                        webSettingData?.language
                         ]
                       }
                     </CancelButton>
@@ -307,7 +314,7 @@ const Payment = ({
                       >
                         {
                           languageData?.checkout_page_make_payment_btn[
-                            webSettingData?.language
+                          webSettingData?.language
                           ]
                         }
                       </PaymentButton>
@@ -335,7 +342,7 @@ const Payment = ({
           >
             {
               languageData?.checkout_page_book_your_ticket_btn[
-                webSettingData?.language
+              webSettingData?.language
               ]
             }
           </PaymentButton>

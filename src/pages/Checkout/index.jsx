@@ -68,6 +68,8 @@ const Checkout = () => {
 
     if (result?.status === "success") {
       setPayPalPaymentId(result?.data?.client_id);
+    } else {
+      setPayPalPaymentId(null)
     }
   };
 
@@ -135,7 +137,7 @@ const Checkout = () => {
     intent: "capture",
   };
 
-  if (!payPalClientId) return null;
+  // if (!payPalClientId) return null;
 
   return (
     <Layout
@@ -160,7 +162,7 @@ const Checkout = () => {
                         <div>
                           {
                             languageData?.checkout_page_sub_title[
-                              webSettingData?.language
+                            webSettingData?.language
                             ]
                           }
                         </div>
