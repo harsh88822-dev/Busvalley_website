@@ -57,6 +57,8 @@ const ChangePassword = ({ token }) => {
           oldpassword: "",
         });
         return;
+      } else {
+        toast.error(result?.data);
       }
     } catch (error) {
       console.log("passenger password change error", error);
