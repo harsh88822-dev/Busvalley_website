@@ -5,7 +5,13 @@ import StripeCheckout from "react-stripe-checkout";
 import { toast } from "react-toastify";
 import { ticketTracking } from "../../../../redux/action/busAction";
 import { PaymentHelper } from "../PaymentHelper";
-import Spinner from "../../../../bootstrap/Spinner";
+
+import "react-responsive-modal/styles.css";
+import { Modal } from "react-responsive-modal";
+
+import { Elements } from "@stripe/react-stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
+import CheckoutForm from "./CheckoutForm";
 
 const StripeCheckoutBtn = ({
   allBookingInformation,
@@ -19,23 +25,53 @@ const StripeCheckoutBtn = ({
 }) => {
   const fareSummery = useSelector((state) => state?.busLists?.fareSummery);
   const { webSettingData } = useSelector((state) => state.busLists);
-  const [stripeLoading, setStripeLoading] = useState(true);
   const [stripeData, setStripeData] = useState(null);
   const history = useHistory();
   const dispatch = useDispatch();
 
+  useEffect(() => {
+    // fetch("/api/payment/stripeConfig").then(async (r) => {
+    //   const { publishableKey } = await r.json();
+    //   // console.log("publishableKey :- ", publishableKey);
+    //   setStripePromise(loadStripe(publishableKey));
+    // });
+  }, []);
+
+  // useEffect(() => {
+  //   fetch("/api/payment/stripe", {
+  //     method: "POST",
+  //     body: JSON.stringify({}),
+  //   }).then(async (result) => {
+  //     var { clientSecret } = await result.json();
+  //     // console.log("clientSecret :- ", clientSecret);
+  //     setClientSecret(clientSecret);
+  //   });
+  // }, []);
+
   const getStripeData = async () => {
-    setStripeLoading(true);
     const response = await fetch(
       `${process.env.REACT_APP_API_MODULE_DOMAIN}/paymethods/stripe`
     );
 
     const result = await response.json();
+
+    console.log("result :-", result);
+
     if (result?.status === "success") {
       setStripeData(result?.data);
     }
-    setStripeLoading(false);
   };
+
+  const [stripePromise, setStripePromise] = useState(loadStripe(""));
+  const [clientSecret, setClientSecret] = useState("");
+
+  const [open, setOpen] = useState(false);
+  const onOpenModal = () => {
+    setStripePromise(loadStripe(stripeData.private_key));
+    setClientSecret(stripeData.secrate_key);
+    setOpen(true);
+  };
+  const onCloseModal = () => setOpen(false);
 
   const paymentLatter = async () => {
     const bookingData = new FormData();
@@ -81,6 +117,18 @@ const StripeCheckoutBtn = ({
     }
   };
 
+  const handlePayment = () => {
+    setLoading(true);
+    PaymentHelper(allBookingInformation, dispatch)
+      .then((res) => {
+        handleTicketTracking(res?.data?.booking_id);
+        if (res) {
+          console.log("sakib", res);
+        }
+      })
+      .catch((err) => console.error(err));
+  };
+
   const onToken = (token) => {
     if (booking_id) {
       paymentLatter();
@@ -97,8 +145,6 @@ const StripeCheckoutBtn = ({
     }
   };
 
-  console.log("stripeData", stripeData);
-
   if (
     !fareSummery &&
     !webSettingData?.currency_code &&
@@ -108,32 +154,47 @@ const StripeCheckoutBtn = ({
 
   return (
     <div>
-      {stripeLoading ? (
-        <>
-          <Spinner />
-        </>
-      ) : (
-        <>
-          <StripeCheckout
-            label="Stripe"
-            name="Freaky Jolly Co."
-            billingAddress
-            shippingAddress
-            description={`Your total is ${webSettingData?.currency_symbol}${
-              paidamount ? Number(paidamount) : fareSummery?.grandTotal
-            }`}
+      <button className="btn btn-success" onClick={onOpenModal}>
+        Stripe
+      </button>
+      <Modal open={open} onClose={onCloseModal} center>
+        {/* {clientSecret && stripePromise && (
+        )} */}
+
+        <Elements stripe={stripePromise}>
+          <CheckoutForm
             amount={
               paidamount
                 ? Number(paidamount) * 100
                 : fareSummery?.grandTotal * 100
             }
+            billingAddress
+            shippingAddress
+            description={`Your total is ${webSettingData?.currency_symbol}${
+              paidamount ? Number(paidamount) : fareSummery?.grandTotal
+            }`}
             currency={webSettingData?.currency_code}
-            panelLabel="Pay Now"
-            token={onToken}
-            stripeKey={stripeData?.private_key}
+            handlePayment={handlePayment}
           />
-        </>
-      )}
+        </Elements>
+      </Modal>
+
+      {/* <StripeCheckout
+        label="Stripe"
+        name="Freaky Jolly Co."
+        billingAddress
+        shippingAddress
+        description={`Your total is ${webSettingData?.currency_symbol}${
+          paidamount ? Number(paidamount) : fareSummery?.grandTotal
+        }`}
+        amount={
+          paidamount ? Number(paidamount) * 100 : fareSummery?.grandTotal * 100
+        }
+        currency={webSettingData?.currency_code}
+        panelLabel="Pay Now"
+        token={onToken}
+        stripeKey={stripeData?.private_key}
+      /> */}
     </div>
   );
 };
