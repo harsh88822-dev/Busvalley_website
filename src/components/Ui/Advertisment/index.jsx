@@ -4,9 +4,12 @@ import { AdvertisementWrapper } from "./Advertisment.styles";
 const Advertisment = ({ advertisement }) => {
   return (
     <AdvertisementWrapper>
-      <a href={advertisement?.link}>
-        <img src={advertisement?.image_path} alt="add" />
-      </a>
+      {
+        advertisement?.image_path == '' ? <></> : <>
+          <a href={advertisement?.link}>
+            <img src={advertisement?.image_path} alt="add" />
+          </a></>
+      }
     </AdvertisementWrapper>
   );
 };
