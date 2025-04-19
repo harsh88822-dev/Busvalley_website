@@ -239,15 +239,20 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
   }, [bookingInfo, journeyInfo, discountValue, subTripid, taxApi?.tax_type]);
   // test end
 
-  const NewTotalAmount = (totalbl, discountbl) => {
-    let NewBalance = totalbl - discountbl;
+  const NewTotalAmount = (totalbl, discount) => {
+    const discountValue = Number(discount?.discount) || 0;
 
-    if (NewBalance < totalbl) {
-      return Number(`00`);
+    if (discount?.discount_type === "2") {
+      // Percentage discount
+      const percentageDiscount = (totalbl * discountValue) / 100;
+      return totalbl - Math.min(percentageDiscount, totalbl);
     } else {
-      return NewBalance;
+      // Flat discount: use totalbl if discountValue is greater
+      const appliedDiscount = Math.min(discountValue, totalbl);
+      return totalbl - appliedDiscount;
     }
   };
+
 
   return (
     <Summary>
@@ -300,8 +305,8 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
                     {`${webSettingData?.currency_code} `}
                     {journeyInfo && journeyInfo?.totalprice
                       ? Number(
-                          journeyInfo?.totalprice - tax(journeyInfo?.totalprice)
-                        ).toFixed(2)
+                        journeyInfo?.totalprice - tax(journeyInfo?.totalprice)
+                      ).toFixed(2)
                       : "0.00"}
                   </strong>
                 ) : (
@@ -309,8 +314,8 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
                     {`${webSettingData?.currency_code} `}
                     {bookingInfo && bookingInfo?.totalprice
                       ? Number(
-                          bookingInfo?.totalprice - tax(bookingInfo?.totalprice)
-                        ).toFixed(2)
+                        bookingInfo?.totalprice - tax(bookingInfo?.totalprice)
+                      ).toFixed(2)
                       : "0.00"}
                   </strong>
                 )}
@@ -344,7 +349,7 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
               <div>
                 {
                   languageData?.side_bar_return_ticket_fare_title[
-                    webSettingData?.language
+                  webSettingData?.language
                   ]
                 }
               </div>
@@ -360,8 +365,8 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
                   {`${webSettingData?.currency_code} `}
                   {bookingInfo && bookingInfo?.totalprice
                     ? Number(
-                        bookingInfo?.totalprice - tax(bookingInfo?.totalprice)
-                      ).toFixed(2)
+                      bookingInfo?.totalprice - tax(bookingInfo?.totalprice)
+                    ).toFixed(2)
                     : "0.00"}
                 </strong>
               )}
@@ -374,7 +379,7 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
             <div>
               {
                 languageData?.side_bar_return_ticket_tax_title[
-                  webSettingData?.language
+                webSettingData?.language
                 ]
               }
             </div>
@@ -392,7 +397,7 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
         <div>
           {
             languageData?.side_bar_sub_total_ammount_title[
-              webSettingData?.language
+            webSettingData?.language
             ]
           }
         </div>
@@ -407,8 +412,19 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
         </div>
         <strong>
           {`${webSettingData?.currency_code} `}
-          {discount?.discount ? Number(discount?.discount).toFixed(2) : "0.00"}
+          {discount
+            ? discount.discount_type === "2"
+              ? Math.min(
+                (getGrandTotalAmount() * Number(discount.discount)) / 100,
+                getGrandTotalAmount()
+              ).toFixed(2)
+              : Number(discount.discount) > getGrandTotalAmount()
+                ? getGrandTotalAmount().toFixed(2)
+                : Number(discount.discount).toFixed(2)
+            : "0.00"}
         </strong>
+
+
       </Discount>
       <TotalAmount>
         <div>
@@ -418,7 +434,7 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
           {`${webSettingData?.currency_code} `}
           {NewTotalAmount(
             getGrandTotalAmount(),
-            Number(discount?.discount ? discount?.discount : 0)
+            discount
           ).toFixed(2)}
         </strong>
       </TotalAmount>

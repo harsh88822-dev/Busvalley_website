@@ -63,7 +63,9 @@ const SideBar = ({
   useEffect(() => {
     fetch(`${process.env.REACT_APP_API_MODULE_DOMAIN}/adds`)
       .then((res) => res.json())
-      .then((result) => setAdvertisment(result?.data));
+      .then((result) => {
+        setAdvertisment(result?.data);
+      });
 
     if (
       getMaxValue(busLists) !== undefined &&
@@ -75,6 +77,7 @@ const SideBar = ({
       });
     }
   }, []);
+
 
   const bookingAdvertisement = advertisment?.find(
     (item) => item?.pagename === "ticket"
@@ -225,14 +228,14 @@ const SideBar = ({
               <span>
                 {
                   languageData?.side_bar_price_range_start[
-                    webSettingData?.language
+                  webSettingData?.language
                   ]
                 }
               </span>
               <span onClick={getReset} style={{ cursor: "pointer" }}>
                 {
                   languageData?.side_bar_price_range_end[
-                    webSettingData?.language
+                  webSettingData?.language
                   ]
                 }
               </span>
@@ -257,7 +260,7 @@ const SideBar = ({
               <Header>
                 {
                   languageData?.side_bar_bus_types_title[
-                    webSettingData?.language
+                  webSettingData?.language
                   ]
                 }
               </Header>
@@ -286,7 +289,7 @@ const SideBar = ({
               <Header>
                 {
                   languageData?.side_bar_departure_time_title[
-                    webSettingData?.language
+                  webSettingData?.language
                   ]
                 }
               </Header>
@@ -316,7 +319,7 @@ const SideBar = ({
             <Header>
               {
                 languageData?.side_bar_arrival_times_title[
-                  webSettingData?.language
+                webSettingData?.language
                 ]
               }
             </Header>
@@ -356,7 +359,7 @@ const SideBar = ({
           {/* end summary */}
           <PromoCode setDiscountValue={setDiscountValue} />
           {/* end PromoCode */}
-          <Advertisment advertisement={checkoutAdvertisement} />
+          {/* <Advertisment advertisement={checkoutAdvertisement} /> */}
           {/* end Advertisment */}
         </RightWrapper>
       )}

@@ -199,7 +199,7 @@ const SearchForm = ({ locationRef, searchInfo, setFilterBus }) => {
     const searchData = {
       dropLocation: selectOption.id,
       journeydate: searchInfo?.journeydate,
-      pickLocation: searchInfo.pickLocation,
+      pickLocation: searchInfo?.pickLocation,
       returnDate: searchInfo?.returnDate,
     };
 
@@ -333,7 +333,7 @@ const SearchForm = ({ locationRef, searchInfo, setFilterBus }) => {
                   styles={cursorStyles}
                   placeholder={
                     languageData?.search_form_from_input[
-                      webSettingData?.language
+                    webSettingData?.language
                     ]
                   }
                   options={pickLocation}
@@ -365,7 +365,7 @@ const SearchForm = ({ locationRef, searchInfo, setFilterBus }) => {
                   <DateText>
                     {
                       languageData?.search_form_start_date[
-                        webSettingData?.language
+                      webSettingData?.language
                       ]
                     }
                   </DateText>
@@ -381,7 +381,7 @@ const SearchForm = ({ locationRef, searchInfo, setFilterBus }) => {
                   <DateText>
                     {
                       languageData?.search_form_retrurn_date[
-                        webSettingData?.language
+                      webSettingData?.language
                       ]
                     }
                   </DateText>
@@ -420,7 +420,7 @@ const SearchForm = ({ locationRef, searchInfo, setFilterBus }) => {
                   styles={cursorStyles}
                   placeholder={
                     languageData?.search_form_from_input[
-                      webSettingData?.language
+                    webSettingData?.language
                     ]
                   }
                   options={pickLocation}
@@ -481,7 +481,7 @@ const SearchForm = ({ locationRef, searchInfo, setFilterBus }) => {
               >
                 {
                   languageData?.search_form_button_booking_page[
-                    webSettingData?.language
+                  webSettingData?.language
                   ]
                 }
               </BookingPageSearchBtn>

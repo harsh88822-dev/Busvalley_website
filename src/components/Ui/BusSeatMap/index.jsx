@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import available from "../../../assets/available.svg";
@@ -33,6 +32,9 @@ const BusSeatMap = ({
   selectedSeatNumbers,
   setSelectedSeatNumbers,
   showBusSeat,
+  seatClassCount,
+  seatSummary, // ✅ Use this
+  setSeatSummary,
 }) => {
   const {
     totalSelectSeat,
@@ -99,12 +101,8 @@ const BusSeatMap = ({
     }
   };
 
-  /*
-   When a seat is selected (Adult Seat) the number of seats will increase	
-  */
   const handleAdultSelectSeat = (num) => {
     setAdultSelectSeat(num);
-    // console.log("selectedSeatNumbers :- ", num);
   };
 
   const handleSelectSeat = (event, selectedSeat) => {
@@ -248,6 +246,8 @@ const BusSeatMap = ({
             setSpecialSelectSeat={setSpecialSelectSeat}
             setAdultSelectSeat={setAdultSelectSeat}
             adultSelectSeat={adultSelectSeat}
+            seatSummary={seatSummary} // ✅ Use from prop
+            setSeatSummary={setSeatSummary} // ✅ Use from prop
           />
         </SeatCoutWrapper>
 

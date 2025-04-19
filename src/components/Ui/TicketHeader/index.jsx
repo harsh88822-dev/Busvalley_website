@@ -85,11 +85,11 @@ const TicketHeader = ({ token, fullName, userProfileInfo }) => {
             </UserImgWrraper>
             <div>
               <UserName>{FirstLetterUppercase(fullName)}</UserName>
-              <UserTag>
-                {userProfileInfo?.tag
-                  ? userProfileInfo?.tag
-                  : `We are open 24/7`}
-              </UserTag>
+              {/* <UserTag>
+                  {userProfileInfo?.tag
+                    ? userProfileInfo?.tag
+                    : `We are open 24/7`}
+                </UserTag> */}
             </div>
           </UserInformation>
         </Container>

@@ -18,13 +18,20 @@ export const FormWrapper = styled.div`
   }
 `;
 export const FormLogo = styled.img`
-  width: 145px;
-  height: 66px;
+  width: 87px;
+  height: 87px;
+  object-fit: contain;
+  image-rendering: auto;
+  image-rendering: crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+  -ms-interpolation-mode: nearest-neighbor;
+
   @media (max-width: 576px) {
-    width: 110px;
-    height: 50px;
+    width: 90px;
+    height: 90px;
   }
 `;
+
 export const InnerFormWrapper = styled.div`
   width: 400px;
   box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;

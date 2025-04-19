@@ -103,7 +103,7 @@ export const Signup = () => {
       setValues({ ...values, terms_and_condition: false });
     }
 
-    console.log('target', e.target.checked)
+    console.log("target", e.target.checked);
   };
 
   const handleSubmit = async (e) => {
@@ -276,7 +276,7 @@ export const Signup = () => {
                     type="text"
                     placeholder={
                       languageData?.sign_up_page_input_name[
-                      webSettingData?.language
+                        webSettingData?.language
                       ]
                     }
                     onChange={handleChange}
@@ -289,14 +289,14 @@ export const Signup = () => {
                     type="text"
                     placeholder={
                       languageData?.sign_up_page_input_last_name[
-                      webSettingData?.language
+                        webSettingData?.language
                       ]
                     }
                     onChange={handleChange}
                   />
                 </InputField>
               </NameWrapper>
-
+              {/* 
               <FirstNameAndNid>
                 <Select
                   name="id_type"
@@ -320,7 +320,7 @@ export const Signup = () => {
                   }
                   onBlur={handleIdNumberBlur}
                 />
-              </FirstNameAndNid>
+              </FirstNameAndNid> */}
               {idNumberStatus === "success" && (
                 <ErrrorMsg>id Number is taken</ErrrorMsg>
               )}
@@ -334,7 +334,7 @@ export const Signup = () => {
                   type="email"
                   placeholder={
                     languageData?.sign_up_page_input_email[
-                    webSettingData?.language
+                      webSettingData?.language
                     ]
                   }
                   alt="emaildIcon"
@@ -373,7 +373,7 @@ export const Signup = () => {
                     }
                     placeholder={
                       languageData?.sign_up_page_input_phone[
-                      webSettingData?.language
+                        webSettingData?.language
                       ]
                     }
                     alt="ContactIcon"
@@ -393,7 +393,7 @@ export const Signup = () => {
                     type={passworType ? "password" : "text"}
                     placeholder={
                       languageData?.sign_up_page_input_password[
-                      webSettingData?.language
+                        webSettingData?.language
                       ]
                     }
                     onChange={handleChange}
@@ -427,7 +427,7 @@ export const Signup = () => {
                     type={rePassworType ? "password" : "text"}
                     placeholder={
                       languageData?.sign_up_page_input_re_password[
-                      webSettingData?.language
+                        webSettingData?.language
                       ]
                     }
                     onChange={handleChange}
@@ -456,11 +456,11 @@ export const Signup = () => {
                 {/* end test */}
               </PasswordWrapper>
 
-              <CountrySelect
+              {/* <CountrySelect
                 name="country_id"
                 id="country_id"
                 onChange={handleChange}
-              // defaultValue="2"
+                // defaultValue="2"
               >
                 {countryName?.map((item, index) => (
                   <option
@@ -471,16 +471,19 @@ export const Signup = () => {
                     {item.name}
                   </option>
                 ))}
-              </CountrySelect>
+              </CountrySelect> */}
 
               <Extra>
                 <CheckBox>
-                  <Input type="checkbox" name="terms_and_condition"
-                    onChange={updateTerms} />
+                  <Input
+                    type="checkbox"
+                    name="terms_and_condition"
+                    onChange={updateTerms}
+                  />
                   <Account>
                     {
                       languageData?.sign_up_page_checkbox_text[
-                      webSettingData?.language
+                        webSettingData?.language
                       ]
                     }
                     <ConditionLink
@@ -489,7 +492,7 @@ export const Signup = () => {
                     >
                       {
                         languageData?.sign_up_page_terms_link_text[
-                        webSettingData?.language
+                          webSettingData?.language
                         ]
                       }
                     </ConditionLink>
@@ -505,7 +508,7 @@ export const Signup = () => {
                 >
                   {
                     languageData?.sign_up_page_submit_button[
-                    webSettingData?.language
+                      webSettingData?.language
                     ]
                   }
                 </SignupButton>
@@ -514,13 +517,13 @@ export const Signup = () => {
               <div>
                 {
                   languageData?.sign_up_page_qustion_text[
-                  webSettingData?.language
+                    webSettingData?.language
                   ]
                 }
                 <SingupLink to="/login" textcolor={webSettingData?.buttoncolor}>
                   {
                     languageData?.sign_up_page_sign_in_link_text[
-                    webSettingData?.language
+                      webSettingData?.language
                     ]
                   }
                 </SingupLink>

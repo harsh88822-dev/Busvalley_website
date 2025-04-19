@@ -1,5 +1,5 @@
 import moment from "moment";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Buffer } from "buffer";
 import { useHistory } from "react-router";
@@ -24,7 +24,6 @@ import {
 } from "./BustSeat.styles.js";
 
 const BusSeat = ({ tripData }) => {
-  // console.log("🚀 ~ file: index.jsx ~ line 25 ~ BusSeat ~ tripData", tripData);
   const { webSettingData } = useSelector((state) => state.busLists);
   const [boardingInfromation, setBoardingInfromation] = useState({
     time: "",
@@ -50,6 +49,82 @@ const BusSeat = ({ tripData }) => {
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   const [searchData, setSearchData] = useState(null);
+  const [selectSeatClass, setSelectSeatClass] = useState([]);
+  const [seatSummary, setSeatSummary] = useState({
+    summary: {},
+    grandTotal: 0,
+  });
+
+  const seatClassParsed = JSON.parse(tripData?.seatclass);
+  console.log(selectSeatClass, "selectSeatClass");
+
+  useEffect(() => {
+    const computeSeatSummary = () => {
+      const classMap = selectSeatClass.reduce((acc, cls) => {
+        acc[cls.id] = cls.name;
+        return acc;
+      }, {});
+
+      const summary = {};
+      let grandTotal = 0;
+
+      seatClassParsed.forEach(({ seatClass, seatNo, fare }) => {
+        const className = classMap[seatClass] || "Adult Class";
+        if (!summary[className]) {
+          summary[className] = {
+            totalSeats: 0,
+            pricePerSeat: fare,
+            totalAmount: 0,
+            "Total Selected Seats": 0,
+          };
+        }
+        summary[className].totalSeats += seatNo.length;
+        summary[className].totalAmount += seatNo.length * fare;
+      });
+
+      const assignedSeats = new Map();
+      seatClassParsed.forEach(({ seatClass, seatNo }) => {
+        seatNo?.forEach((seat) => assignedSeats.set(seat, seatClass));
+      });
+
+      const allSeats = Array.from({ length: 10 }, (_, i) => (i + 1).toString());
+      const unassignedSeats = allSeats.filter(
+        (seat) => !assignedSeats.has(seat)
+      );
+
+      if (unassignedSeats.length > 0) {
+        if (!summary["Adult Class"]) {
+          summary["Adult Class"] = {
+            totalSeats: 0,
+            pricePerSeat: tripData.adult_fair,
+            totalAmount: 0,
+            "Total Selected Seats": 0,
+          };
+        }
+        summary["Adult Class"].totalSeats += unassignedSeats.length;
+        summary["Adult Class"].totalAmount +=
+          unassignedSeats.length * tripData.adult_fair;
+      }
+
+      selectedSeatNumbers.forEach(({ seatNumber }) => {
+        const seatClassId = assignedSeats.get(seatNumber);
+        const className = seatClassId ? classMap[seatClassId] : "Adult Class";
+        if (summary[className]) {
+          summary[className]["Total Selected Seats"] += 1;
+        }
+      });
+
+      Object.keys(summary).forEach((className) => {
+        const classSummary = summary[className];
+        grandTotal +=
+          classSummary["Total Selected Seats"] * classSummary.pricePerSeat;
+      });
+
+      setSeatSummary({ summary, grandTotal }); // <-- Update state
+    };
+
+    computeSeatSummary();
+  }, [selectSeatClass, seatClassParsed, selectedSeatNumbers, tripData]);
 
   useEffect(() => {
     setTotalSeats(
@@ -62,6 +137,14 @@ const BusSeat = ({ tripData }) => {
   useEffect(() => {
     setSearchData(JSON.parse(localStorage.getItem("searchInfo")));
   }, []);
+
+  useEffect(() => {
+    fetch(
+      `${process.env.REACT_APP_API_MODULE_DOMAIN}/triplist/classname/${tripData?.tripid}`
+    )
+      .then((res) => res.json())
+      .then((data) => setSelectSeatClass(data.data));
+  }, [tripData?.tripid]);
 
   const busDetails = {
     totalSelectSeat,
@@ -128,7 +211,6 @@ const BusSeat = ({ tripData }) => {
         JSON.stringify(returnFirstJourneyInfo)
       );
 
-      //if return is more than journey date save the booking info into localStorage
       localStorage.setItem(
         "journeyInfo",
         JSON.stringify({
@@ -139,8 +221,6 @@ const BusSeat = ({ tripData }) => {
         })
       );
     } else {
-      //if no return date execute as journey info and save the journey info into localStorage
-      //if return date is available, save the booking info as return ticket details into localStorage
       localStorage.setItem(
         "bookingInfo",
         JSON.stringify({ ...bookingInfo, isRoundTrip: false })
@@ -173,7 +253,6 @@ const BusSeat = ({ tripData }) => {
     );
 
     const result = await checkseats.json();
-    // console.log("checkseats :-", result);
 
     if (result.status == "success") {
       if (String(totalSelectSeat) === "0") {
@@ -233,6 +312,7 @@ const BusSeat = ({ tripData }) => {
     }
   };
 
+  console.log(seatSummary, "seatSummary");
   return (
     <BusSeatWrapper>
       <BusSeatMap
@@ -240,9 +320,9 @@ const BusSeat = ({ tripData }) => {
         busDetails={busDetails}
         selectedSeatNumbers={selectedSeatNumbers}
         setSelectedSeatNumbers={setSelectedSeatNumbers}
+        seatSummary={seatSummary}
+        setSeatSummary={setSeatSummary} // <-- Pass setSeatSummary down
       />
-      {/* end busSeat map */}
-
       <div>
         <BoardingAndDropping
           id={tripData?.id}
@@ -250,13 +330,11 @@ const BusSeat = ({ tripData }) => {
           setBoardingInfromation={setBoardingInfromation}
           setDroppingInformation={setDroppingInformation}
         />
-        {/* end BoardingAndDropping  */}
 
         <SelectedBoardingAndDropping
           boardingInfromation={boardingInfromation}
           droppingInformation={droppingInformation}
         />
-        {/* end SelectedBoardingAndDropping */}
 
         {selectedSeatNumbers?.length > 0 && (
           <SeatNo>
@@ -266,7 +344,6 @@ const BusSeat = ({ tripData }) => {
             </div>
           </SeatNo>
         )}
-        {/* end seat no */}
 
         <FareDetails>
           <FareHeader>
@@ -276,67 +353,40 @@ const BusSeat = ({ tripData }) => {
               ]
             }
           </FareHeader>
-          <Ul style={{ flexDirection: "column" }}>
-            <PriceItem>
-              <div>
-                {
-                  languageData?.booking_page_child_price_title[
-                    webSettingData?.language
-                  ]
-                }
+
+          {Object.keys(seatSummary.summary).map((className) => {
+            const summary = seatSummary.summary[className];
+            return (
+              <div key={className}>
+                <PriceItem>
+                  <div>{className}</div>
+                  <div>
+                    {`${webSettingData?.currency_code} `}
+                    {summary["Total Selected Seats"] * summary.pricePerSeat}
+                  </div>
+                </PriceItem>
               </div>
-              <div>
-                {`${webSettingData?.currency_code} `}
-                {childrenSelectSeat * tripData.child_fair}
-              </div>
-            </PriceItem>
-            <PriceItem>
-              <div>
-                {
-                  languageData?.booking_page_adult_price_title[
-                    webSettingData?.language
-                  ]
-                }
-              </div>
-              <div>
-                {`${webSettingData?.currency_code} `}
-                {adultSelectSeat * tripData.adult_fair}
-              </div>
-            </PriceItem>
-            <PriceItem>
-              <div>
-                {
-                  languageData?.booking_page_special_price_title[
-                    webSettingData?.language
-                  ]
-                }
-              </div>
-              <div>
-                {`${webSettingData?.currency_code} `}
-                {specialSelectSeat * tripData.special_fair}
-              </div>
-            </PriceItem>
-            <PriceItem>
-              <Amount>
-                {
-                  languageData?.booing_page_total_ammount_title[
-                    webSettingData?.language
-                  ]
-                }
-              </Amount>
-              <Amount>
-                {`${webSettingData?.currency_code} `}
-                {totalPrice()}
-              </Amount>
-            </PriceItem>
-          </Ul>
+            );
+          })}
+
+          <PriceItem>
+            <Amount>
+              {
+                languageData?.booing_page_total_ammount_title[
+                  webSettingData?.language
+                ]
+              }
+            </Amount>
+            <Amount>
+              {`${webSettingData?.currency_code} `}
+              {seatSummary.grandTotal} {/* Displaying the grand total */}
+            </Amount>
+          </PriceItem>
         </FareDetails>
-        {/* end FareDetails */}
 
         <TaxText>
           {languageData?.booking_page_tax_message[webSettingData?.language]}
         </TaxText>
-        {/* end TaxText */}
 
         <BookingBtn
           onClick={(e) => handleBooking()}
@@ -351,7 +401,6 @@ const BusSeat = ({ tripData }) => {
             ]
           }
         </BookingBtn>
-        {/* end Button */}
       </div>
     </BusSeatWrapper>
   );

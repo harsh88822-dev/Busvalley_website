@@ -2,24 +2,14 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import languageData from "../../../lib/lang.config.json";
-import {
-  Adult,
-  Children,
-  InputArea,
-  InputHeader,
-  SingleInput,
-  Special,
-} from "./SeatCount.styles.js";
+import { InputArea, InputHeader, SingleInput } from "./SeatCount.styles.js";
 
 const SeatCount = ({
   totalSelectSeat,
   setTotalSelectSeat,
-  setAdultSelectSeat,
-  adultSelectSeat,
-  setSpecialSelectSeat,
-  childrenSelectSeat,
-  setChildrenSelectSeat,
-  specialSelectSeat,
+  selectSeatClass,
+  seatSummary,
+  setSeatSummary,
 }) => {
   const { webSettingData } = useSelector((state) => state.busLists);
   const [bookingData, setBookingData] = useState(null);
@@ -29,117 +19,70 @@ const SeatCount = ({
     setBookingData(bookingInfo);
   }, []);
 
-  console.log("bookingData", bookingData);
+  const handleSeatChange = (className, value) => {
+    if (value < 0) return;
 
-  const handleChildren = (e) => {
-    if (e.target.value < 0) return;
+    setSeatSummary((prevSummary) => {
+      let updatedSummary = { ...prevSummary.summary };
 
-    let totalSet = totalSelectSeat - Number(specialSelectSeat);
-    if (e.target.value > Number(totalSet)) {
-      toast.error(`You can't take more than ${totalSet}`);
-    } else {
-      if (e.target.value > Number(bookingData?.cseat)) {
-        toast.error(
-          `${bookingData?.cseat} seat(s) are available only for children.`
-        );
-        setChildrenSelectSeat(e.target.value - 1);
-        return;
+      if (!updatedSummary[className]) {
+        updatedSummary[className] = {
+          totalSeats: 0,
+          pricePerSeat: 0,
+          totalAmount: 0,
+          "Total Selected Seats": 0,
+        };
       }
-      setChildrenSelectSeat(e.target.value);
 
-      setAdultSelectSeat(
-        Number(specialSelectSeat) + totalSelectSeat - e.target.value
+      let totalSeatsUsed = Object.values(updatedSummary).reduce(
+        (acc, cls) => acc + Number(cls["Total Selected Seats"] || 0),
+        0
       );
-    }
-  };
 
-  const handleAdult = (e) => {
-    if (e.target.value < 0) return;
-
-    if (e.target.value > Number(totalSelectSeat)) {
-      toast.error(`You only selected ${totalSelectSeat} seat(s).`);
-
-      setAdultSelectSeat(Number(totalSelectSeat));
-    } else {
-      setAdultSelectSeat(e.target.value);
-    }
-  };
-
-  const handleSpecial = (e) => {
-    if (e.target.value < 0) return;
-
-    let totalSet = totalSelectSeat - Number(childrenSelectSeat);
-
-    if (e.target.value > Number(totalSet)) {
-      // setAdultSelectSeat(e.target.value - totalSelectSeat);
-      toast.error(`You can't take more than ${totalSet}`);
-    } else {
-      if (e.target.value > Number(bookingData?.spseat)) {
-        toast.error(
-          `${bookingData?.spseat} seat(s) are available only for special.`
-        );
-        setSpecialSelectSeat(e.target.value - 1);
-        return;
+      if (
+        value >
+        totalSelectSeat -
+          totalSeatsUsed +
+          (updatedSummary[className]["Total Selected Seats"] || 0)
+      ) {
+        toast.error(`You can't select more than available seats.`);
+        return prevSummary;
       }
-      setSpecialSelectSeat(e.target.value);
-      setAdultSelectSeat(
-        totalSelectSeat - Number(childrenSelectSeat) - e.target.value
-      );
-    }
+
+      updatedSummary[className]["Total Selected Seats"] = Number(value);
+
+      let newGrandTotal = Object.keys(updatedSummary).reduce((total, key) => {
+        return (
+          total +
+          updatedSummary[key]["Total Selected Seats"] *
+            updatedSummary[key].pricePerSeat
+        );
+      }, 0);
+
+      return { summary: updatedSummary, grandTotal: newGrandTotal };
+    });
   };
 
   return (
     <>
       <InputArea>
-        <Children>
-          <InputHeader htmlFor="children">
-            {languageData?.booking_page_children_seat[webSettingData?.language]}
-          </InputHeader>
-          <SingleInput
-            id="children"
-            type="number"
-            inputProps={{ min: 0, max: bookingData?.cseat }}
-            min={0}
-            max={bookingData?.cseat}
-            value={childrenSelectSeat}
-            onChange={handleChildren}
-            placeholder="0"
-          />
-        </Children>
-        {/* end children */}
-
-        <Adult>
-          <InputHeader htmlFor="adult">
-            {languageData?.booking_page_adul_seat[webSettingData?.language]}
-          </InputHeader>
-          <SingleInput
-            id="adult"
-            type="number"
-            value={adultSelectSeat}
-            onChange={handleAdult}
-            placeholder="0"
-          />
-        </Adult>
-        {/* end Adult */}
-
-        <Special>
-          <InputHeader htmlFor="special">
-            {languageData?.booking_page_special_seat[webSettingData?.language]}
-          </InputHeader>
-          <SingleInput
-            id="special"
-            type="number"
-            inputProps={{ min: 0, max: bookingData?.spseat }}
-            min={0}
-            max={bookingData?.spseat}
-            value={specialSelectSeat}
-            onChange={handleSpecial}
-            placeholder="0"
-          />
-        </Special>
-        {/* end Spcial */}
+        {Object.entries(seatSummary?.summary || {}).map(
+          ([className, details]) => (
+            <div key={className}>
+              <InputHeader htmlFor={className}>{className}</InputHeader>
+              <SingleInput
+                id={className}
+                type="number"
+                min={0}
+                max={details.totalSeats || 0}
+                value={details["Total Selected Seats"] || 0}
+                // onChange={(e) => handleSeatChange(className, e.target.value)}
+                placeholder="0"
+              />
+            </div>
+          )
+        )}
       </InputArea>
-      {/* end input area */}
     </>
   );
 };
