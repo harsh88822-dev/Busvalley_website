@@ -1,4 +1,5 @@
 import { toast } from 'react-toastify';
+import languageData from '../../../lib/lang.config.json';
 import {
   addError,
   regularBookingInformation,
@@ -29,7 +30,9 @@ export const payLatter = async (
     subTripid,
     journeyInfoTax,
     bookingInfoTax,
+    webSettingData,
   } = allBookingInformation;
+  const lang = webSettingData?.language || 'en';
 
   let firstNames = [],
     lastNames = [],
@@ -102,6 +105,15 @@ export const payLatter = async (
       'drop_location_id',
       returnFirstJourneyInfo.dropLocation
     );
+    
+    // Add location names for email display - departure trip
+    const departurePickLocationName = returnFirstJourneyInfo?.pickLocationName || 
+      (returnFirstJourneyInfo?.pickLocation ? `Location ${returnFirstJourneyInfo.pickLocation}` : "Pickup Location");
+    const departureDropLocationName = returnFirstJourneyInfo?.dropLocationName || 
+      (returnFirstJourneyInfo?.dropLocation ? `Location ${returnFirstJourneyInfo.dropLocation}` : "Drop Location");
+    
+    bookingData.append('pick_location_name', departurePickLocationName);
+    bookingData.append('drop_location_name', departureDropLocationName);
 
     bookingData.append('pickstand', journeyInfo.pickstand);
     bookingData.append('dropstand', journeyInfo.dropstand);
@@ -150,6 +162,15 @@ export const payLatter = async (
           'drop_location_id',
           searchInfo.dropLocation
         );
+        
+        // Add location names for email display - return trip
+        const returnPickLocationName = searchInfo?.pickLocationName || 
+          (searchInfo?.pickLocation ? `Location ${searchInfo.pickLocation}` : "Pickup Location");
+        const returnDropLocationName = searchInfo?.dropLocationName || 
+          (searchInfo?.dropLocation ? `Location ${searchInfo.dropLocation}` : "Drop Location");
+        
+        bookingData.append('return_pick_location_name', returnPickLocationName);
+        bookingData.append('return_drop_location_name', returnDropLocationName);
 
         bookingData.append('pickstand', bookingInfo.pickstand);
         bookingData.append('dropstand', bookingInfo.dropstand);
@@ -197,7 +218,10 @@ export const payLatter = async (
           localStorage.removeItem('returnFirstJourneyInfo');
           localStorage.removeItem('bookingInfo');
 
-          toast.success('Your booking has been done successfully');
+          toast.success(
+            languageData?.booking_done_success?.[lang] ||
+              'Your booking has been done successfully'
+          );
           return Promise.resolve(result2);
         }
         return Promise.reject(result2);
@@ -250,7 +274,10 @@ export const payLatter = async (
         zip_code: '',
       });
 
-      toast.success('Your booking has been done successfully');
+      toast.success(
+        languageData?.booking_done_success?.[lang] ||
+          'Your booking has been done successfully'
+      );
       return Promise.resolve(result);
     }
     return Promise.reject(result);

@@ -36,37 +36,87 @@ export const UserPasswordWrapper = styled.div`
     grid-gap: 10px;
   }
 `;
+const passwordFieldIconSpace = "44px";
+
 export const NewPassord = styled.div`
   position: relative;
+  .input-group .form-control {
+    padding-right: ${passwordFieldIconSpace} !important;
+  }
+  html[dir="rtl"] & .input-group .form-control {
+    padding-right: 14px !important;
+    padding-left: ${passwordFieldIconSpace} !important;
+  }
   svg {
     width: 20px;
+    height: 20px;
+    min-width: 20px;
     position: absolute;
-    top: 29%;
-    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 12px;
+    left: auto;
     cursor: pointer;
     z-index: 1;
+    pointer-events: auto;
+  }
+  html[dir="rtl"] & svg {
+    right: auto;
+    left: 12px;
   }
 `;
 export const RePassord = styled.div`
   position: relative;
+  .input-group .form-control {
+    padding-right: ${passwordFieldIconSpace} !important;
+  }
+  html[dir="rtl"] & .input-group .form-control {
+    padding-right: 14px !important;
+    padding-left: ${passwordFieldIconSpace} !important;
+  }
   svg {
     width: 20px;
+    height: 20px;
+    min-width: 20px;
     position: absolute;
-    top: 29%;
-    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 12px;
+    left: auto;
     cursor: pointer;
     z-index: 1;
+    pointer-events: auto;
+  }
+  html[dir="rtl"] & svg {
+    right: auto;
+    left: 12px;
   }
 `;
 export const OldPassord = styled.div`
   position: relative;
+  .input-group .form-control {
+    padding-right: ${passwordFieldIconSpace} !important;
+  }
+  html[dir="rtl"] & .input-group .form-control {
+    padding-right: 14px !important;
+    padding-left: ${passwordFieldIconSpace} !important;
+  }
   svg {
     width: 20px;
+    height: 20px;
+    min-width: 20px;
     position: absolute;
-    top: 29%;
-    right: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 12px;
+    left: auto;
     cursor: pointer;
     z-index: 1;
+    pointer-events: auto;
+  }
+  html[dir="rtl"] & svg {
+    right: auto;
+    left: 12px;
   }
 `;
 

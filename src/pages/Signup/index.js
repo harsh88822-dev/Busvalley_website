@@ -1,87 +1,227 @@
-import { useEffect, useState } from "react";
+/**
+ * Signup – mobile-first: runtime lookup, then new signup or claim existing passenger.
+ */
+
+import { useEffect, useRef, useState } from "react";
+import { Link, useHistory, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { useHistory } from "react-router";
 import { toast } from "react-toastify";
+import { FaClock, FaMapMarkedAlt, FaHeadset } from "react-icons/fa";
 import emailPhoto from "../../assets/login/email.svg";
 import Layout from "../../bootstrap/Layout";
 import TextField from "../../bootstrap/TextField/index.jsx";
 import Input from "../../components/Ui/Input/index.jsx";
+import ThemeSelect from "../../components/Ui/ThemeSelect";
+import { useRTLContext } from "../../components/RTLProvider";
 import languageData from "../../lib/lang.config.json";
 import {
   Account,
+  AlreadyRegisteredBox,
+  AuthSplitWrapper,
+  AuthTab,
+  AuthTabs,
   CheckBox,
+  ClaimCard,
+  ClaimCardTitle,
+  ClaimDetailRow,
   ConditionLink,
-  Container,
-  CountrySelect,
   ErrrorMsg,
   Extra,
-  FirstNameAndNid,
   Form,
   FormHeader,
-  FormLogo,
+  FormPanel,
+  FormPanelInner,
   FormWrapper,
   InnerFormWrapper,
   InputField,
-  LogoArea,
+  LookupHint,
   NameWrapper,
   PasswordWrapper,
   PhoneWrapper,
+  PromoContent,
+  PromoDecor,
+  PromoFeatureItem,
+  PromoFeatureList,
+  PromoFAB,
+  PromoFABs,
+  PromoFooter,
+  PromoHeadline,
+  PromoPanel,
+  PromoSubtitle,
   Select,
   SignupButton,
+  SignupFooter,
   SingupLink,
   SubHeader,
+  VisitSiteBtn,
 } from "./Signup.styles.js";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_PASSWORD_LENGTH = 6;
+const MOBILE_LOOKUP_DEBOUNCE_MS = 500;
+
+/** idle | checking | available | claimable | registered | error */
+const LOOKUP = {
+  IDLE: "idle",
+  CHECKING: "checking",
+  AVAILABLE: "available",
+  CLAIMABLE: "claimable",
+  REGISTERED: "registered",
+  ERROR: "error",
+};
+
+const emptyFieldErrors = () => ({
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  password: "",
+  rePassword: "",
+  terms: "",
+});
+
+const emptyValues = () => ({
+  email: "",
+  phone: "",
+  password: "",
+  rePassword: "",
+  firstName: "",
+  lastName: "",
+  id_type: "Nid",
+  id_number: "",
+  country_id: "",
+  mobile_country_code: "",
+  terms_and_condition: false,
+});
+
 export const Signup = () => {
+  const { isRTL } = useRTLContext();
   const { webSettingData } = useSelector((state) => state.busLists);
-  const [values, setValues] = useState({
-    email: "",
-    phone: "",
-    password: "",
-    rePassword: "",
-    firstName: "",
-    lastName: "",
-    id_type: "Nid",
-    id_number: "",
-    country_id: "",
-    mobile_country_code: "",
-    terms_and_condition: false,
-  });
+  const [values, setValues] = useState(emptyValues);
   const [userProfileInfo, setUserProfileInfo] = useState(null);
   const [passworType, setPasswordType] = useState(true);
   const [rePassworType, setRePasswordType] = useState(true);
   const [countryName, setCountryName] = useState([]);
-  const [phoneStatus, setPhoneStatus] = useState(null);
   const [emailStatus, setEmailStatus] = useState(null);
-  const [idNumberStatus, setIdNumberStatus] = useState(null);
+  const [mobileError, setMobileError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState(emptyFieldErrors);
+  const [lookupState, setLookupState] = useState(LOOKUP.IDLE);
+  const [lookupProfile, setLookupProfile] = useState(null);
+  const [lookupMessage, setLookupMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const lookupSeq = useRef(0);
   const exceptThisSymbols = ["e", "E", "+", "-", "."];
   const history = useHistory();
+  const location = useLocation();
+
+  const lang = webSettingData?.language || "en";
+  const label = (key, fallback) =>
+    languageData?.[key]?.[lang] || fallback;
+
+  const setFieldError = (name, message) => {
+    setFieldErrors((prev) => ({ ...prev, [name]: message }));
+  };
+
+  const clearFieldError = (name) => {
+    setFieldErrors((prev) => ({ ...prev, [name]: "" }));
+  };
+
+  const inputBorder = (hasError) =>
+    hasError ? { borderColor: "#dc3545" } : undefined;
+
+  const isMobileFormatValid = (mobile) =>
+    Boolean(mobile) && mobile.startsWith("0") && mobile.length === 11;
+
+  const validateFirstName = (value) => {
+    const trimmed = String(value || "").trim();
+    if (!trimmed) return label("signup_first_name_required", "First name field is required");
+    if (trimmed.length < 2) {
+      return label("signup_first_name_invalid", "First name must be at least 2 characters");
+    }
+    return "";
+  };
+
+  const validateLastName = (value) => {
+    const trimmed = String(value || "").trim();
+    if (!trimmed) return label("signup_last_name_required", "Last name field is required");
+    if (trimmed.length < 2) {
+      return label("signup_last_name_invalid", "Last name must be at least 2 characters");
+    }
+    return "";
+  };
+
+  const validateEmail = (value, { required = true } = {}) => {
+    const trimmed = String(value || "").trim();
+    if (!trimmed) {
+      return required
+        ? label("signup_email_required", "Email field is required")
+        : "";
+    }
+    if (!EMAIL_REGEX.test(trimmed)) {
+      return label("signup_email_invalid", "Please enter a valid email address");
+    }
+    return "";
+  };
+
+  const validatePassword = (value) => {
+    if (!value) return label("signup_password_required", "Password field is required");
+    if (value.length < MIN_PASSWORD_LENGTH) {
+      return label("signup_password_min_length", "Password must be at least 6 characters");
+    }
+    return "";
+  };
+
+  const validateRePassword = (value, password) => {
+    if (!value) return label("signup_repassword_required", "Re-Password field is required");
+    if (value !== password) {
+      return label("signup_password_mismatch", "Passwords do not match");
+    }
+    return "";
+  };
+
+  const validateTerms = (accepted) => {
+    if (!accepted) {
+      return label("signup_terms_required", "Please check terms and conditions");
+    }
+    return "";
+  };
+
+  const validateMobileValue = (mobile) => {
+    if (!mobile) {
+      return label("signup_phone_required", "Phone number field is required");
+    }
+    if (!mobile.startsWith("0")) {
+      return label(
+        "signup_mobile_start_zero_error",
+        "Mobile number must start with 0"
+      );
+    }
+    if (mobile.length < 11) {
+      return label(
+        "signup_mobile_11_digits_error",
+        "Mobile number must be 11 digits"
+      );
+    }
+    if (mobile.length > 11) {
+      return label(
+        "signup_mobile_max_11_digits_error",
+        "Mobile number must be maximum 11 digits"
+      );
+    }
+    return "";
+  };
 
   useEffect(() => {
-    countryName?.find((item, index) => {
+    countryName?.find((item) => {
       if (item?.id == webSettingData?.country) {
-        setValues({
-          ...values,
+        setValues((prev) => ({
+          ...prev,
           country_id: item?.id,
           mobile_country_code: item?.phonecode,
-        });
+        }));
       }
     });
-  }, [countryName]);
-
-  const getCountry = () =>
-    countryName.findIndex(
-      (country) => String(country.id) === String(values?.country_id)
-    );
-
-  let countries = [];
-  countryName.map((item) =>
-    countries.push({
-      value: item.nicename,
-      label: item.nicename,
-      id: item.id,
-    })
-  );
+  }, [countryName, webSettingData?.country]);
 
   useEffect(() => {
     setUserProfileInfo(JSON.parse(localStorage.getItem("userProfileInfo")));
@@ -91,59 +231,363 @@ export const Signup = () => {
       .then((data) => setCountryName(data.data));
   }, []);
 
+  // Prefill from guest booking confirmation.
+  useEffect(() => {
+    const prefill = location?.state;
+    if (!prefill?.fromGuestBooking) return;
+
+    setValues((prev) => ({
+      ...prev,
+      email: prefill.email || prev.email,
+      phone: prefill.mobile || prev.phone,
+      firstName: prefill.firstName || prev.firstName,
+      lastName: prefill.lastName || prev.lastName,
+    }));
+  }, [location?.state]);
+
+  const isGuestOrEmptyEmail = (email) => {
+    const e = String(email || "").trim().toLowerCase();
+    if (!e) return true;
+    return e.includes("@busvalley.local") || e.startsWith("guest+");
+  };
+
+  const applyClaimableProfile = (profile) => {
+    const firstName = String(profile?.first_name || "").trim();
+    const lastName = String(profile?.last_name || "").trim();
+    const email = String(profile?.login_email || profile?.email || "").trim();
+    const hasEmail =
+      profile?.has_email === true ||
+      (!isGuestOrEmptyEmail(email) && Boolean(email));
+
+    setLookupState(LOOKUP.CLAIMABLE);
+    setLookupProfile({
+      first_name: firstName,
+      last_name: lastName,
+      has_email: hasEmail,
+      email_masked: profile?.email_masked || "",
+      can_claim: true,
+      needs_password: true,
+    });
+    setLookupMessage(
+      label(
+        "signup_mobile_found_claim",
+        "We found your booking details. Complete the form and set a password."
+      )
+    );
+    setValues((prev) => ({
+      ...prev,
+      firstName: firstName || prev.firstName,
+      lastName: lastName || prev.lastName,
+      // Only prefill a real email; guest placeholders stay empty so user enters one.
+      email: hasEmail && email ? email : prev.email,
+    }));
+  };
+
+  const runMobileLookup = async (mobile) => {
+    const seq = ++lookupSeq.current;
+    setLookupState(LOOKUP.CHECKING);
+    setLookupMessage(
+      label("signup_mobile_checking", "Checking mobile number…")
+    );
+    setLookupProfile(null);
+
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_API_MODULE_DOMAIN}/passangers/mobile/lookup`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ login_mobile: mobile }),
+        }
+      );
+
+      let result = {};
+      try {
+        result = await response.json();
+      } catch {
+        result = {};
+      }
+      if (seq !== lookupSeq.current) return;
+
+      // Lookup must succeed for correct claim vs registered branching.
+      // Do not use old POST /passangers/mobile for this step.
+      if (!response.ok || result?.status !== "success" || !result?.data) {
+        setLookupState(LOOKUP.ERROR);
+        setLookupMessage(
+          label(
+            "signup_mobile_lookup_failed",
+            "Could not check this mobile number. Please try again."
+          )
+        );
+        return;
+      }
+
+      const data = result.data;
+
+      // Case 3: brand new
+      if (!data.exists) {
+        setLookupState(LOOKUP.AVAILABLE);
+        setLookupMessage(
+          label(
+            "signup_mobile_available",
+            "New number — continue with registration"
+          )
+        );
+        return;
+      }
+
+      // Case 1: agent / default password → claim
+      if (data.can_claim === true || data.needs_password === true) {
+        applyClaimableProfile(data);
+        return;
+      }
+
+      // Case 2: fully registered → sign in only
+      setLookupState(LOOKUP.REGISTERED);
+      setLookupProfile(data);
+      setLookupMessage(
+        label(
+          "signup_mobile_already_registered",
+          "This mobile is already registered. Please sign in."
+        )
+      );
+    } catch (error) {
+      if (seq !== lookupSeq.current) return;
+      console.log("Mobile lookup error", error);
+      setLookupState(LOOKUP.ERROR);
+      setLookupMessage(
+        label(
+          "signup_mobile_lookup_failed",
+          "Could not check this mobile number. Please try again."
+        )
+      );
+    }
+  };
+
+  // Runtime mobile lookup (debounced).
+  useEffect(() => {
+    const mobile = values.phone;
+    const formatError = validateMobileValue(mobile);
+
+    if (!mobile) {
+      lookupSeq.current += 1;
+      setLookupState(LOOKUP.IDLE);
+      setLookupProfile(null);
+      setLookupMessage("");
+      setMobileError("");
+      return undefined;
+    }
+
+    if (formatError) {
+      lookupSeq.current += 1;
+      setLookupState(LOOKUP.IDLE);
+      setLookupProfile(null);
+      setLookupMessage("");
+      setMobileError(formatError);
+      return undefined;
+    }
+
+    setMobileError("");
+    const timer = setTimeout(() => {
+      runMobileLookup(mobile);
+    }, MOBILE_LOOKUP_DEBOUNCE_MS);
+
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [values.phone]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setValues({ ...values, [name]: value });
+    if (fieldErrors[name]) clearFieldError(name);
+    if (name === "password" && fieldErrors.rePassword && value === values.rePassword) {
+      clearFieldError("rePassword");
+    }
+  };
+
+  const handleNameBlur = (e) => {
+    const { name, value } = e.target;
+    const message =
+      name === "firstName" ? validateFirstName(value) : validateLastName(value);
+    setFieldError(name, message);
+  };
+
+  const handleEmailFieldBlur = async () => {
+    const needsEmail =
+      lookupState === LOOKUP.AVAILABLE ||
+      (lookupState === LOOKUP.CLAIMABLE && !lookupProfile?.has_email);
+    const message = validateEmail(values.email, { required: needsEmail });
+    setFieldError("email", message);
+    if (message) return;
+    if (!needsEmail) {
+      setEmailStatus(null);
+      return;
+    }
+    await handleEmailBlur();
+  };
+
+  const handlePasswordBlur = () => {
+    setFieldError("password", validatePassword(values.password));
+    if (values.rePassword) {
+      setFieldError(
+        "rePassword",
+        validateRePassword(values.rePassword, values.password)
+      );
+    }
+  };
+
+  const handleRePasswordBlur = () => {
+    setFieldError(
+      "rePassword",
+      validateRePassword(values.rePassword, values.password)
+    );
+  };
+
+  const handleMobileChange = (e) => {
+    const mobile = e.target.value;
+    if (mobile.length > 11) return;
+
+    setValues({ ...values, phone: mobile });
+    const formatError = validateMobileValue(mobile);
+    setMobileError(formatError);
+    setFieldError("phone", formatError);
+    setLookupState(LOOKUP.IDLE);
+    setLookupProfile(null);
+    setLookupMessage("");
   };
 
   const updateTerms = (e) => {
-    if (e.target.checked) {
-      setValues({ ...values, terms_and_condition: true });
-    } else {
-      setValues({ ...values, terms_and_condition: false });
-    }
-
-    console.log("target", e.target.checked);
+    const checked = e.target.checked;
+    setValues({ ...values, terms_and_condition: checked });
+    if (checked) clearFieldError("terms");
+    else setFieldError("terms", validateTerms(false));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const validateNewSignupForm = () => {
+    const nextErrors = {
+      firstName: validateFirstName(values.firstName),
+      lastName: validateLastName(values.lastName),
+      email: validateEmail(values.email, { required: true }),
+      phone: mobileError || validateMobileValue(values.phone),
+      password: validatePassword(values.password),
+      rePassword: validateRePassword(values.rePassword, values.password),
+      terms: validateTerms(values.terms_and_condition),
+    };
+    setFieldErrors(nextErrors);
+    return {
+      isValid: Object.values(nextErrors).every((message) => !message),
+      errors: nextErrors,
+    };
+  };
 
-    if (values?.firstName === "") {
-      toast.error("First name field is required");
-      return;
-    } else if (values?.lastName === "") {
-      toast.error("Last name field is required");
-      return;
-    } else if (values?.id_type === "") {
-      toast.error("Document type is required ");
-      return;
-    } else if (values?.email === "") {
-      toast.error("Email field is required");
-      return;
-    } else if (values?.phone === "") {
-      toast.error("Phone number field is required");
-      return;
-    } else if (values?.password === "") {
-      toast.error("Password field is required");
-      return;
-    } else if (values?.rePassword === "") {
-      toast.error("Re-Password field is required");
-      return;
-    } else if (values?.country_id === "") {
-      toast.error("Country id field is required");
-      return;
-    } else if (values?.terms_and_condition === false) {
-      toast.error("Please checked terms and condition");
+  const validateClaimForm = () => {
+    const needsEmail = !lookupProfile?.has_email;
+    const nextErrors = {
+      firstName: validateFirstName(values.firstName),
+      lastName: validateLastName(values.lastName),
+      email: validateEmail(values.email, { required: needsEmail }),
+      phone: mobileError || validateMobileValue(values.phone),
+      password: validatePassword(values.password),
+      rePassword: validateRePassword(values.rePassword, values.password),
+      terms: validateTerms(values.terms_and_condition),
+    };
+    setFieldErrors(nextErrors);
+    return {
+      isValid: Object.values(nextErrors).every((message) => !message),
+      errors: nextErrors,
+    };
+  };
+
+  const handleClaimSubmit = async () => {
+    const { isValid, errors } = validateClaimForm();
+    if (!isValid) {
+      const firstError = Object.values(errors).find(Boolean);
+      if (firstError) toast.error(firstError);
       return;
     }
 
+    setSubmitting(true);
+    try {
+      const formData = new FormData();
+      formData.append("login_mobile", values.phone);
+      formData.append("password", values.password);
+      formData.append("repassword", values.rePassword);
+      formData.append("first_name", values.firstName || "");
+      formData.append("last_name", values.lastName || "");
+      // Email required by API when account has no real email yet.
+      if (!lookupProfile?.has_email && values.email?.trim()) {
+        formData.append("login_email", values.email.trim());
+      }
+
+      const response = await fetch(
+        `${process.env.REACT_APP_API_MODULE_DOMAIN}/passangers/claim`,
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+      const result = await response.json();
+
+      if (result?.status === "success" && result?.data) {
+        localStorage.setItem("token", result.data);
+        toast.success(
+          result?.message ||
+            label("signup_claim_success", "Account activated successfully")
+        );
+        window.location.assign("/");
+        return;
+      }
+
+      toast.error(
+        result?.error?.login_email ||
+          result?.error?.login_mobile ||
+          result?.error?.password ||
+          result?.error?.repassword ||
+          result?.message ||
+          label("signup_claim_failed", "Could not activate account")
+      );
+    } catch (error) {
+      console.log("claim error", error);
+      toast.error(label("signup_claim_failed", "Could not activate account"));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleNewSignupSubmit = async () => {
+    const { isValid, errors } = validateNewSignupForm();
+    if (!isValid) {
+      const firstError = Object.values(errors).find(Boolean);
+      if (firstError) toast.error(firstError);
+      return;
+    }
+
+    if (lookupState !== LOOKUP.AVAILABLE) {
+      toast.error(
+        label(
+          "signup_mobile_validation_wait",
+          "Please wait for mobile number validation to complete"
+        )
+      );
+      return;
+    }
+
+    if (emailStatus === "success") {
+      toast.error(
+        label("sign_up_page_email_taken_error", "Email is taken") || "Email is taken"
+      );
+      return;
+    }
+
+    if (!values?.country_id) {
+      toast.error(label("signup_country_required", "Country id field is required"));
+      return;
+    }
+
+    setSubmitting(true);
     const formData = new FormData();
     formData.append("login_email", values?.email);
-    formData.append(
-      "login_mobile",
-      values?.mobile_country_code?.concat(values?.phone)
-    );
+    formData.append("login_mobile", values?.phone);
     formData.append("password", values?.password);
     formData.append("repassword", values?.rePassword);
     formData.append("first_name", values?.firstName);
@@ -165,17 +609,7 @@ export const Signup = () => {
 
       if (result?.status === "success") {
         toast.success(result?.status);
-        setValues({
-          email: "",
-          phone: "",
-          password: "",
-          rePassword: "",
-          firstName: "",
-          lastName: "",
-          id_type: "Nid",
-          id_number: "",
-          country_id: "",
-        });
+        setValues(emptyValues());
         history.push("/login");
       } else {
         toast.error(result?.error?.login_email);
@@ -183,36 +617,51 @@ export const Signup = () => {
         toast.error(result?.error?.password);
         toast.error(result?.error?.repassword);
         toast.error(result?.error?.id_number);
+        toast.error(result?.message);
       }
     } catch (error) {
       console.log("error", error);
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  const handlePhoneBlur = async () => {
-    const formData = new FormData();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-    formData.append(
-      "login_mobile",
-      values?.mobile_country_code?.concat(values?.phone)
-    );
+    if (lookupState === LOOKUP.CHECKING || lookupState === LOOKUP.IDLE) {
+      toast.error(
+        label(
+          "signup_mobile_validation_wait",
+          "Please wait for mobile number validation to complete"
+        )
+      );
+      return;
+    }
 
-    const response = await fetch(
-      `${process.env.REACT_APP_API_MODULE_DOMAIN}/passangers/mobile`,
-      {
-        method: "POST",
-        body: formData,
-      }
-    );
+    if (lookupState === LOOKUP.REGISTERED) {
+      toast.error(
+        label(
+          "signup_mobile_already_registered",
+          "This mobile is already registered. Please sign in."
+        )
+      );
+      return;
+    }
 
-    const result = await response.json();
-    setPhoneStatus(result?.status);
+    if (lookupState === LOOKUP.CLAIMABLE) {
+      await handleClaimSubmit();
+      return;
+    }
+
+    await handleNewSignupSubmit();
   };
 
   const handleEmailBlur = async () => {
-    const formData = new FormData();
+    if (!values?.email?.trim()) return;
 
-    formData.append("login_email", values?.email);
+    const formData = new FormData();
+    formData.append("login_email", values.email.trim());
 
     const response = await fetch(
       `${process.env.REACT_APP_API_MODULE_DOMAIN}/passangers/email`,
@@ -226,23 +675,6 @@ export const Signup = () => {
     setEmailStatus(result?.status);
   };
 
-  const handleIdNumberBlur = async () => {
-    const formData = new FormData();
-
-    formData.append("id_number", values?.id_number);
-
-    const response = await fetch(
-      `${process.env.REACT_APP_API_MODULE_DOMAIN}/passangers/nid`,
-      {
-        method: "POST",
-        body: formData,
-      }
-    );
-
-    const result = await response.json();
-    setIdNumberStatus(result?.status);
-  };
-
   const handlePasswordTypeChange = () => {
     setPasswordType((prevState) => !prevState);
   };
@@ -251,288 +683,456 @@ export const Signup = () => {
     setRePasswordType((prevState) => !prevState);
   };
 
+  const themeColor = webSettingData?.buttoncolor || "#2563eb";
+  const themeLight = webSettingData?.buttoncolorhover || "#3b82f6";
+
+  const showNewSignupFields = lookupState === LOOKUP.AVAILABLE;
+  const showClaimFields = lookupState === LOOKUP.CLAIMABLE;
+  const showProfileFields = showNewSignupFields || showClaimFields;
+  const showPasswordFields = showProfileFields;
+  const showTerms = showPasswordFields;
+  const canSubmit =
+    !submitting &&
+    (lookupState === LOOKUP.AVAILABLE || lookupState === LOOKUP.CLAIMABLE) &&
+    !mobileError &&
+    isMobileFormatValid(values.phone);
+
+  const displayName = [lookupProfile?.first_name, lookupProfile?.last_name]
+    .filter(Boolean)
+    .join(" ")
+    .trim();
+
+  const lookupTone =
+    lookupState === LOOKUP.AVAILABLE
+      ? "success"
+      : lookupState === LOOKUP.CLAIMABLE
+        ? "warn"
+        : lookupState === LOOKUP.REGISTERED || lookupState === LOOKUP.ERROR
+          ? "error"
+          : "muted";
+
   return (
-    <Layout title="Signup" userProfileInfo={userProfileInfo}>
-      <Container>
-        <FormWrapper>
-          <InnerFormWrapper>
-            <LogoArea>
-              <FormLogo src={webSettingData?.headerlogo} alt="logo" />
-            </LogoArea>
+    <Layout
+      title={languageData?.seo_signup_title?.[lang] || "Sign Up - BusValley"}
+      description={languageData?.seo_signup_description?.[lang] || "Create a BusValley account to book bus tickets faster, save your preferences, and access exclusive travel deals."}
+      keywords="busvalley signup, create account, bus booking registration"
+      userProfileInfo={userProfileInfo}
+    >
+      <AuthSplitWrapper>
+        <FormPanel style={{ "--brand-color": themeColor, "--brand-color-light": themeLight }}>
+          <FormPanelInner>
+            <AuthTabs>
+              <AuthTab to="/login">
+                {languageData?.auth_login_tab?.[lang] || "Login"}
+              </AuthTab>
+              <AuthTab to="/signup" className="active">
+                {languageData?.auth_register_tab?.[lang] || "Register"}
+              </AuthTab>
+            </AuthTabs>
 
-            <Form onSubmit={handleSubmit}>
-              <FormHeader>
-                {languageData?.sign_up_page_title[webSettingData?.language]}
-              </FormHeader>
-              <SubHeader>
-                {languageData?.sign_up_page_sub_title[webSettingData?.language]}
-              </SubHeader>
+            <FormWrapper>
+              <InnerFormWrapper>
+                <Form onSubmit={handleSubmit}>
+                  <FormHeader>
+                    {languageData?.sign_up_page_title?.[lang]}
+                  </FormHeader>
+                  <SubHeader>
+                    {label(
+                      "signup_mobile_first_subtitle",
+                      "Enter your mobile number first. We will check if you already have booking details."
+                    )}
+                  </SubHeader>
 
-              {/* start test */}
-              <NameWrapper>
-                <InputField>
-                  <TextField
-                    name="firstName"
-                    type="text"
-                    placeholder={
-                      languageData?.sign_up_page_input_name[
-                        webSettingData?.language
-                      ]
-                    }
-                    onChange={handleChange}
-                  />
-                </InputField>
+                  <InputField>
+                    <label htmlFor="signup-phone">
+                      {label("signup_mobile_label", "Mobile number")}
+                    </label>
+                    <PhoneWrapper>
+                      <ThemeSelect
+                        compact
+                        name="mobile_country_code"
+                        id="CountryCode"
+                        themeColor={webSettingData?.buttoncolor || "#1e40af"}
+                        value={values?.mobile_country_code || ""}
+                        placeholder="+"
+                        onChange={(next) =>
+                          handleChange({
+                            target: { name: "mobile_country_code", value: next },
+                          })
+                        }
+                        options={(countryName || []).map((item) => ({
+                          value: String(item.phonecode),
+                          label: `+${item.phonecode}`,
+                        }))}
+                      />
+                      <TextField
+                        id="signup-phone"
+                        name="phone"
+                        type="number"
+                        onKeyDown={(e) =>
+                          exceptThisSymbols.includes(e.key) && e.preventDefault()
+                        }
+                        placeholder={
+                          languageData?.sign_up_page_input_phone?.[
+                            webSettingData?.language
+                          ]
+                        }
+                        alt="ContactIcon"
+                        value={values?.phone}
+                        onChange={handleMobileChange}
+                        style={{
+                          ...inputBorder(
+                            fieldErrors.phone || mobileError || lookupState === LOOKUP.ERROR
+                          ),
+                        }}
+                      />
+                    </PhoneWrapper>
+                    {(fieldErrors.phone || mobileError) && (
+                      <ErrrorMsg style={{ marginTop: "4px", fontSize: "13px" }}>
+                        {fieldErrors.phone || mobileError}
+                      </ErrrorMsg>
+                    )}
+                    {lookupMessage && !mobileError && (
+                      <LookupHint $tone={lookupTone}>{lookupMessage}</LookupHint>
+                    )}
+                  </InputField>
 
-                <InputField>
-                  <TextField
-                    name="lastName"
-                    type="text"
-                    placeholder={
-                      languageData?.sign_up_page_input_last_name[
-                        webSettingData?.language
-                      ]
-                    }
-                    onChange={handleChange}
-                  />
-                </InputField>
-              </NameWrapper>
-              {/* 
-              <FirstNameAndNid>
-                <Select
-                  name="id_type"
-                  id="id_type"
-                  onChange={(e) =>
-                    setValues({ ...values, id_type: e.target.value })
-                  }
-                >
-                  <option value="Nid">NID</option>
-                  <option value="Passport">PP</option>
-                </Select>
+                  {lookupState === LOOKUP.REGISTERED && (
+                    <AlreadyRegisteredBox>
+                      {displayName
+                        ? `${label(
+                            "signup_account_exists_named",
+                            "An account for"
+                          )} ${displayName} ${label(
+                            "signup_account_exists_suffix",
+                            "already exists."
+                          )}`
+                        : label(
+                            "signup_account_exists",
+                            "An account with this mobile already exists."
+                          )}{" "}
+                      <Link to="/login">
+                        {label("signup_go_sign_in", "Sign in")}
+                      </Link>
+                    </AlreadyRegisteredBox>
+                  )}
 
-                <TextField
-                  id="nid"
-                  name="passPort"
-                  type="text"
-                  placeholder="Document No"
-                  value={values?.id_number}
-                  onChange={(e) =>
-                    setValues({ ...values, id_number: e.target.value })
-                  }
-                  onBlur={handleIdNumberBlur}
-                />
-              </FirstNameAndNid> */}
-              {idNumberStatus === "success" && (
-                <ErrrorMsg>id Number is taken</ErrrorMsg>
-              )}
+                  {showClaimFields && (
+                    <ClaimCard>
+                      <ClaimCardTitle>
+                        {label(
+                          "signup_claim_title",
+                          "Account found from your booking"
+                        )}
+                      </ClaimCardTitle>
+                      <ClaimDetailRow>
+                        <span>{label("signup_claim_mobile", "Mobile")}</span>
+                        <span>{values.phone}</span>
+                      </ClaimDetailRow>
+                      <LookupHint $tone="warn" style={{ marginTop: 8 }}>
+                        {label(
+                          "signup_claim_fill_form",
+                          "We filled your details below. Add any missing fields and set a password to continue."
+                        )}
+                      </LookupHint>
+                    </ClaimCard>
+                  )}
 
-              {/* end test */}
+                  {showProfileFields && (
+                    <NameWrapper>
+                      <InputField>
+                        <TextField
+                          name="firstName"
+                          type="text"
+                          value={values.firstName}
+                          placeholder={
+                            languageData?.sign_up_page_input_name?.[
+                              webSettingData?.language
+                            ]
+                          }
+                          onChange={handleChange}
+                          onBlur={handleNameBlur}
+                          style={inputBorder(fieldErrors.firstName)}
+                        />
+                        {fieldErrors.firstName && (
+                          <ErrrorMsg>{fieldErrors.firstName}</ErrrorMsg>
+                        )}
+                      </InputField>
 
-              <InputField>
-                <TextField
-                  name="email"
-                  img={emailPhoto}
-                  type="email"
-                  placeholder={
-                    languageData?.sign_up_page_input_email[
-                      webSettingData?.language
-                    ]
-                  }
-                  alt="emaildIcon"
-                  onChange={handleChange}
-                  onBlur={handleEmailBlur}
-                />
-                {emailStatus === "success" && (
-                  <ErrrorMsg>email is taken</ErrrorMsg>
-                )}
-              </InputField>
+                      <InputField>
+                        <TextField
+                          name="lastName"
+                          type="text"
+                          value={values.lastName}
+                          placeholder={
+                            languageData?.sign_up_page_input_last_name?.[
+                              webSettingData?.language
+                            ]
+                          }
+                          onChange={handleChange}
+                          onBlur={handleNameBlur}
+                          style={inputBorder(fieldErrors.lastName)}
+                        />
+                        {fieldErrors.lastName && (
+                          <ErrrorMsg>{fieldErrors.lastName}</ErrrorMsg>
+                        )}
+                      </InputField>
+                    </NameWrapper>
+                  )}
 
-              <InputField>
-                <PhoneWrapper>
-                  <Select
-                    name="mobile_country_code"
-                    id="CountryCode"
-                    onChange={handleChange}
-                    defaultValue="2"
-                  >
-                    {countryName?.map((item, index) => (
-                      <option
-                        value={item.phonecode}
-                        key={index}
-                        selected={item?.id == webSettingData?.country && true}
+                  {showProfileFields && (
+                    <InputField>
+                      <TextField
+                        name="email"
+                        img={emailPhoto}
+                        type="email"
+                        value={values.email}
+                        placeholder={
+                          languageData?.sign_up_page_input_email?.[
+                            webSettingData?.language
+                          ]
+                        }
+                        alt="emaildIcon"
+                        onChange={handleChange}
+                        onBlur={handleEmailFieldBlur}
+                        style={inputBorder(
+                          fieldErrors.email || emailStatus === "success"
+                        )}
+                      />
+                      {fieldErrors.email && (
+                        <ErrrorMsg>{fieldErrors.email}</ErrrorMsg>
+                      )}
+                      {emailStatus === "success" && !fieldErrors.email && (
+                        <ErrrorMsg>
+                          {languageData?.sign_up_page_email_taken_error?.[
+                            webSettingData?.language || "en"
+                          ] || "Email is taken"}
+                        </ErrrorMsg>
+                      )}
+                    </InputField>
+                  )}
+
+                  {showPasswordFields && (
+                    <PasswordWrapper>
+                      <InputField
+                        className={isRTL ? "rtl" : ""}
+                        style={{ position: "relative" }}
                       >
-                        +{item.phonecode}
-                      </option>
-                    ))}
-                  </Select>
-                  <TextField
-                    name="phone"
-                    // img={contactPhoto}
-                    type="number"
-                    onKeyDown={(e) =>
-                      exceptThisSymbols.includes(e.key) && e.preventDefault()
-                    }
-                    placeholder={
-                      languageData?.sign_up_page_input_phone[
-                        webSettingData?.language
-                      ]
-                    }
-                    alt="ContactIcon"
-                    onChange={handleChange}
-                    onBlur={handlePhoneBlur}
-                  />
-                </PhoneWrapper>
-                {phoneStatus === "success" && (
-                  <ErrrorMsg>phone is taken</ErrrorMsg>
-                )}
-              </InputField>
+                        <TextField
+                          name="password"
+                          type={passworType ? "password" : "text"}
+                          value={values.password}
+                          placeholder={
+                            showClaimFields
+                              ? label(
+                                  "signup_set_password",
+                                  "Set password"
+                                )
+                              : languageData?.sign_up_page_input_password?.[
+                                  webSettingData?.language
+                                ]
+                          }
+                          onChange={handleChange}
+                          onBlur={handlePasswordBlur}
+                          style={inputBorder(fieldErrors.password)}
+                        />
+                        <svg
+                          onClick={handlePasswordTypeChange}
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-6 w-6"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          style={{
+                            position: "absolute",
+                            top: "29%",
+                            left: isRTL ? "unset" : "85%",
+                            right: isRTL ? "85%" : "unset",
+                            cursor: "pointer",
+                            zIndex: 1,
+                            transform: "translateX(-50%)",
+                          }}
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                          />
+                        </svg>
+                        {fieldErrors.password && (
+                          <ErrrorMsg>{fieldErrors.password}</ErrrorMsg>
+                        )}
+                      </InputField>
 
-              <PasswordWrapper>
-                <InputField>
-                  <TextField
-                    name="password"
-                    type={passworType ? "password" : "text"}
-                    placeholder={
-                      languageData?.sign_up_page_input_password[
-                        webSettingData?.language
-                      ]
-                    }
-                    onChange={handleChange}
-                  />
-                  <svg
-                    onClick={handlePasswordTypeChange}
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                    />
-                  </svg>
-                </InputField>
+                      <InputField
+                        className={isRTL ? "rtl" : ""}
+                        style={{ position: "relative" }}
+                      >
+                        <TextField
+                          name="rePassword"
+                          type={rePassworType ? "password" : "text"}
+                          value={values.rePassword}
+                          placeholder={
+                            languageData?.sign_up_page_input_re_password?.[
+                              webSettingData?.language
+                            ]
+                          }
+                          onChange={handleChange}
+                          onBlur={handleRePasswordBlur}
+                          style={inputBorder(fieldErrors.rePassword)}
+                        />
+                        <svg
+                          onClick={handleRePasswordTypeChange}
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-6 w-6"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          style={{
+                            position: "absolute",
+                            top: "29%",
+                            left: isRTL ? "unset" : "85%",
+                            right: isRTL ? "85%" : "unset",
+                            cursor: "pointer",
+                            zIndex: 1,
+                            transform: "translateX(-50%)",
+                          }}
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                          />
+                        </svg>
+                        {fieldErrors.rePassword && (
+                          <ErrrorMsg>{fieldErrors.rePassword}</ErrrorMsg>
+                        )}
+                      </InputField>
+                    </PasswordWrapper>
+                  )}
 
-                {/* start test */}
-                <InputField>
-                  <TextField
-                    name="rePassword"
-                    type={rePassworType ? "password" : "text"}
-                    placeholder={
-                      languageData?.sign_up_page_input_re_password[
-                        webSettingData?.language
-                      ]
-                    }
-                    onChange={handleChange}
-                  />
-                  <svg
-                    onClick={handleRePasswordTypeChange}
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                    />
-                  </svg>
-                </InputField>
-                {/* end test */}
-              </PasswordWrapper>
+                  {showTerms && (
+                    <Extra>
+                      <CheckBox>
+                        <Input
+                          type="checkbox"
+                          name="terms_and_condition"
+                          onChange={updateTerms}
+                        />
+                        <Account>
+                          {
+                            languageData?.sign_up_page_checkbox_text?.[
+                              webSettingData?.language
+                            ]
+                          }
+                          <ConditionLink
+                            to="/terms-and-condition"
+                            textcolor={webSettingData?.buttoncolor}
+                          >
+                            {
+                              languageData?.sign_up_page_terms_link_text?.[
+                                webSettingData?.language
+                              ]
+                            }
+                          </ConditionLink>
+                        </Account>
+                      </CheckBox>
+                      {fieldErrors.terms && (
+                        <ErrrorMsg>{fieldErrors.terms}</ErrrorMsg>
+                      )}
+                    </Extra>
+                  )}
 
-              {/* <CountrySelect
-                name="country_id"
-                id="country_id"
-                onChange={handleChange}
-                // defaultValue="2"
-              >
-                {countryName?.map((item, index) => (
-                  <option
-                    value={item.id}
-                    key={index}
-                    selected={item?.id == webSettingData?.country && true}
-                  >
-                    {item.name}
-                  </option>
-                ))}
-              </CountrySelect> */}
+                  {showProfileFields && (
+                    <InputField>
+                      <SignupButton
+                        btntextcolor={webSettingData?.buttontextcolor || "white"}
+                        disabled={!canSubmit}
+                      >
+                        {submitting
+                          ? label("signup_submitting", "Please wait…")
+                          : showClaimFields
+                            ? label(
+                                "signup_claim_submit",
+                                "Activate account"
+                              )
+                            : languageData?.sign_up_page_submit_button?.[lang]}
+                      </SignupButton>
+                    </InputField>
+                  )}
 
-              <Extra>
-                <CheckBox>
-                  <Input
-                    type="checkbox"
-                    name="terms_and_condition"
-                    onChange={updateTerms}
-                  />
-                  <Account>
-                    {
-                      languageData?.sign_up_page_checkbox_text[
-                        webSettingData?.language
-                      ]
-                    }
-                    <ConditionLink
-                      to="/terms-and-condition"
-                      textcolor={webSettingData?.buttoncolor}
-                    >
-                      {
-                        languageData?.sign_up_page_terms_link_text[
-                          webSettingData?.language
-                        ]
-                      }
-                    </ConditionLink>
-                  </Account>
-                </CheckBox>
-              </Extra>
+                  <SignupFooter>
+                    {languageData?.sign_up_page_qustion_text?.[lang]}
+                    <SingupLink to="/login">
+                      {languageData?.sign_up_page_sign_in_link_text?.[lang]}
+                    </SingupLink>
+                  </SignupFooter>
+                </Form>
+              </InnerFormWrapper>
+            </FormWrapper>
+          </FormPanelInner>
+        </FormPanel>
 
-              <InputField>
-                <SignupButton
-                  btnbgcolor={webSettingData?.buttoncolor}
-                  btnbghvcolor={webSettingData?.buttoncolorhover}
-                  btntextcolor={webSettingData?.buttontextcolor}
-                >
-                  {
-                    languageData?.sign_up_page_submit_button[
-                      webSettingData?.language
-                    ]
-                  }
-                </SignupButton>
-              </InputField>
-
-              <div>
-                {
-                  languageData?.sign_up_page_qustion_text[
-                    webSettingData?.language
-                  ]
-                }
-                <SingupLink to="/login" textcolor={webSettingData?.buttoncolor}>
-                  {
-                    languageData?.sign_up_page_sign_in_link_text[
-                      webSettingData?.language
-                    ]
-                  }
-                </SingupLink>
-              </div>
-            </Form>
-            {/* end form area */}
-          </InnerFormWrapper>
-        </FormWrapper>
-      </Container>
+        <PromoPanel>
+          <PromoDecor className="ring" />
+          <PromoDecor className="dot" />
+          <PromoContent>
+            <PromoHeadline>
+              {languageData?.auth_panel_headline?.[lang] || "Your journey starts here"}
+            </PromoHeadline>
+            <PromoSubtitle>
+              {languageData?.auth_panel_subtitle?.[lang] || "Create an account to book buses and join our community"}
+            </PromoSubtitle>
+            <PromoFeatureList>
+              <PromoFeatureItem>
+                <span className="icon-wrap"><FaClock aria-hidden /></span>
+                <div>
+                  <span className="title">{languageData?.auth_feature_1_title?.[lang] || "Book in minutes"}</span>
+                  <p className="desc">{languageData?.auth_feature_1_desc?.[lang] || "Find routes and reserve seats easily"}</p>
+                </div>
+              </PromoFeatureItem>
+              <PromoFeatureItem>
+                <span className="icon-wrap"><FaMapMarkedAlt aria-hidden /></span>
+                <div>
+                  <span className="title">{languageData?.auth_feature_2_title?.[lang] || "Track your trip"}</span>
+                  <p className="desc">{languageData?.auth_feature_2_desc?.[lang] || "Real-time updates and e-tickets"}</p>
+                </div>
+              </PromoFeatureItem>
+              <PromoFeatureItem>
+                <span className="icon-wrap"><FaHeadset aria-hidden /></span>
+                <div>
+                  <span className="title">{languageData?.auth_feature_3_title?.[lang] || "24/7 Support"}</span>
+                  <p className="desc">{languageData?.auth_feature_3_desc?.[lang] || "We're here whenever you need us"}</p>
+                </div>
+              </PromoFeatureItem>
+            </PromoFeatureList>
+          </PromoContent>
+          <PromoFooter>
+            <VisitSiteBtn to="/">
+              {languageData?.auth_panel_visit_site?.[lang] || "Visit site"}
+              <span aria-hidden>↗</span>
+            </VisitSiteBtn>
+            <PromoFABs>
+              <PromoFAB href="/contact-us" className="green" aria-label="Contact">💬</PromoFAB>
+              <PromoFAB href="mailto:support@example.com" className="orange" aria-label="Email">✉</PromoFAB>
+            </PromoFABs>
+          </PromoFooter>
+        </PromoPanel>
+      </AuthSplitWrapper>
     </Layout>
   );
 };
+
+export default Signup;

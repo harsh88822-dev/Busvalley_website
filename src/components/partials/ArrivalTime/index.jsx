@@ -1,4 +1,6 @@
 import React from "react";
+import { useSelector } from "react-redux";
+import languageData from "../../../lib/lang.config.json";
 import {
   Card,
   CheckBoxUl,
@@ -9,9 +11,11 @@ import {
 } from "./arrivalTime.styles";
 
 const ArrivalTime = ({ arrivalData, handleArrival }) => {
+  const { webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || "en";
   return (
     <Card>
-      <Header>arrival time</Header>
+      <Header>{languageData?.partial_arrival_time_title?.[lang] || "arrival time"}</Header>
       <CheckBoxUl>
         {arrivalData.length > 0 ? (
           arrivalData.map((item) => (
@@ -27,7 +31,7 @@ const ArrivalTime = ({ arrivalData, handleArrival }) => {
             </CommonNavItem>
           ))
         ) : (
-          <p>Sorry, no arrival schedule found!</p>
+          <p>{languageData?.partial_arrival_time_empty?.[lang] || "Sorry, no arrival schedule found!"}</p>
         )}
       </CheckBoxUl>
     </Card>

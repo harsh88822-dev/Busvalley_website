@@ -1,44 +1,60 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import ReactSelect from "react-select";
+import ThemeSelect from "../ThemeSelect";
 import { toast } from "react-toastify";
+import languageData from "../../../lib/lang.config.json";
 import TextField from "../../../bootstrap/TextField/index.jsx";
 import {
   Address,
-  CityAndZip,
   Country,
-  FirstNameAndNid,
   FirstNameGender,
   FormWrapper,
-  Nid,
   Passenger,
-  Select,
   UpdatedButton,
   UserContactWrapper,
 } from "./UserProfile.styles.js";
 
 const UserProfile = ({ token }) => {
   const { webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || "en";
   const [countryName, setCountryName] = useState([]);
   const [values, setvalues] = useState({
     first_name: "",
     last_name: "",
-    id_type: "",
-    id_number: "",
     country_id: "",
     city: "",
     address: "",
-    zip_code: "",
   });
 
   useEffect(() => {
-    setvalues(JSON.parse(localStorage.getItem("userProfileInfo")));
+    try {
+      setvalues(JSON.parse(localStorage.getItem("userProfileInfo")));
+    } catch {
+      setvalues({
+        first_name: "",
+        last_name: "",
+        country_id: "",
+        city: "",
+        address: "",
+      });
+    }
   }, [token]);
 
   useEffect(() => {
     fetch(`${process.env.REACT_APP_API_MODULE_DOMAIN}/countries`)
       .then((res) => res.json())
-      .then((data) => setCountryName(data.data));
+      .then((data) => {
+        const list = Array.isArray(data?.data)
+          ? data.data
+          : Array.isArray(data)
+            ? data
+            : [];
+        setCountryName(list);
+      })
+      .catch((error) => {
+        console.error("Error loading countries:", error);
+        setCountryName([]);
+      });
   }, []);
 
   const getCountry = () =>
@@ -47,13 +63,15 @@ const UserProfile = ({ token }) => {
     );
 
   let countries = [];
-  countryName.map((item) =>
-    countries.push({
-      value: item.nicename,
-      label: item.nicename,
-      id: item.id,
-    })
-  );
+  if (Array.isArray(countryName)) {
+    countryName.forEach((item) =>
+      countries.push({
+        value: item.nicename,
+        label: item.nicename,
+        id: item.id,
+      })
+    );
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -61,12 +79,9 @@ const UserProfile = ({ token }) => {
 
     formData.append("first_name", values?.first_name);
     formData.append("last_name", values?.last_name);
-    formData.append("id_type", values?.id_type || "nid");
-    formData.append("id_number", values?.id_number);
     formData.append("country_id", values?.country_id);
     formData.append("city", values?.city);
     formData.append("address", values?.address);
-    formData.append("zip_code", values?.zip_code);
 
     try {
       const response = await fetch(
@@ -82,7 +97,7 @@ const UserProfile = ({ token }) => {
 
       const result = await response.json();
       if (result?.status === "success") {
-        toast.success("success");
+        toast.success(languageData?.common_success_message?.[lang] || "Success");
         return;
       }
     } catch (error) {
@@ -95,18 +110,14 @@ const UserProfile = ({ token }) => {
       {token && (
         <>
           <Passenger>
-            <label htmlFor="name">Passenger</label>
+            <label htmlFor="name">{languageData?.profile_passenger_label?.[lang] || "Passenger"}</label>
             <UserContactWrapper>
               <FirstNameGender>
-                {/* <Select name="gender" id="gender" onChange={(e) => setvalues({ ...values, gender: e.target.value })}>
-              <option value="Mr">Mr</option>
-              <option value="Ms">Ms</option>
-            </Select> */}
                 <TextField
                   id="name"
                   name="first_name"
                   type="text"
-                  placeholder="Given Name"
+                  placeholder={languageData?.profile_placeholder_first_name?.[lang] || "First Name"}
                   autoComplete="nope"
                   value={values?.first_name}
                   onChange={(e) =>
@@ -116,7 +127,7 @@ const UserProfile = ({ token }) => {
               </FirstNameGender>
               <TextField
                 type="text"
-                placeholder="Surname"
+                placeholder={languageData?.profile_placeholder_surname?.[lang] || "Surname"}
                 name="last_name"
                 value={values?.last_name}
                 onChange={(e) =>
@@ -128,62 +139,59 @@ const UserProfile = ({ token }) => {
           </Passenger>
           {/* end passenger */}
 
-          <Nid>
-            <label htmlFor={`nid`}>NID / Passport</label>
-            {/* start */}
-            <FirstNameAndNid>
-              <Select
-                name="id_type"
-                id="id_type"
-                onChange={(e) =>
-                  setvalues({ ...values, id_type: e.target.value })
-                }
-              >
-                <option value="Nid">NID</option>
-                <option value="Passport">PP</option>
-              </Select>
-              <TextField
-                id="nid"
-                name="passPort"
-                type="text"
-                placeholder="Document No"
-                value={values?.id_number}
-                onChange={(e) =>
-                  setvalues({ ...values, id_number: e.target.value })
-                }
-              />
-            </FirstNameAndNid>
-          </Nid>
-
           <Address>
-            <label htmlFor="zip">Zip Code</label>
-            <CityAndZip>
-              <TextField
-                id="zip"
-                type="text"
-                placeholder="Zip Code"
-                name="zip_code"
-                value={values?.zip_code}
-                onChange={(e) =>
-                  setvalues({ ...values, zip_code: e.target.value })
-                }
-              />
-              <TextField
-                type="text"
-                placeholder="City"
-                name="city"
-                value={values?.city}
-                onChange={(e) => setvalues({ ...values, city: e.target.value })}
-              />
-            </CityAndZip>
+            <label htmlFor="email">{languageData?.profile_email_label?.[lang] || "Email"}</label>
+            <TextField
+              id="email"
+              type="email"
+              placeholder={languageData?.profile_placeholder_email?.[lang] || "Email"}
+              name="login_email"
+              value={values?.login_email || ""}
+              readOnly
+              disabled
+              style={{ 
+                backgroundColor: "#f5f5f5", 
+                cursor: "not-allowed",
+                opacity: 0.7
+              }}
+            />
           </Address>
 
           <Address>
-            <label htmlFor="address">Address</label>
+            <label htmlFor="mobile">{languageData?.profile_mobile_label?.[lang] || "Mobile"}</label>
+            <TextField
+              id="mobile"
+              type="text"
+              placeholder={languageData?.profile_placeholder_mobile?.[lang] || "Mobile"}
+              name="login_mobile"
+              value={values?.login_mobile || ""}
+              readOnly
+              disabled
+              style={{ 
+                backgroundColor: "#f5f5f5", 
+                cursor: "not-allowed",
+                opacity: 0.7
+              }}
+            />
+          </Address>
+
+          <Address>
+            <label htmlFor="city">{languageData?.profile_city_label?.[lang] || "City"}</label>
+            <TextField
+              type="text"
+              placeholder={languageData?.profile_placeholder_city?.[lang] || "City"}
+              name="city"
+              value={values?.city}
+              onChange={(e) => setvalues({ ...values, city: e.target.value })}
+            />
+          </Address>
+
+          <Address>
+            <label htmlFor="address">{languageData?.profile_address_label?.[lang] || "Address"}</label>
             <TextField
               id="address"
               type="text"
-              placeholder="Address"
+              placeholder={languageData?.profile_placeholder_address?.[lang] || "Address"}
               name="address"
               value={values?.address}
               onChange={(e) =>
@@ -192,16 +200,20 @@ const UserProfile = ({ token }) => {
             />
           </Address>
           {/* end Address */}
-          <Country>
-            <label htmlFor="countryName">Country Name</label>
 
-            <ReactSelect
-              options={countries}
+          <Country>
+            <label htmlFor="countryName">{languageData?.profile_country_label?.[lang] || "Country Name"}</label>
+
+            <ThemeSelect
               name="country_id"
-              value={countries[getCountry()]}
-              onChange={(selectOption) =>
-                setvalues({ ...values, country_id: selectOption.id })
-              }
+              themeColor={webSettingData?.buttoncolor || "#1e40af"}
+              placeholder={languageData?.profile_placeholder_country_select?.[lang] || "Select country..."}
+              value={values?.country_id || ""}
+              onChange={(next) => setvalues({ ...values, country_id: next })}
+              options={countries.map((item) => ({
+                value: String(item.id),
+                label: item.label,
+              }))}
             />
           </Country>
           <UpdatedButton
@@ -209,7 +221,7 @@ const UserProfile = ({ token }) => {
             btnbghvcolor={webSettingData?.buttoncolorhover}
             btntextcolor={webSettingData?.buttontextcolor}
           >
-            Update
+            {languageData?.profile_update_btn?.[lang] || "Update"}
           </UpdatedButton>
         </>
       )}

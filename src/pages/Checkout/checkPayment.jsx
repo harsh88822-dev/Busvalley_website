@@ -6,6 +6,7 @@ import Container from "../../bootstrap/Container";
 import Layout from "../../bootstrap/Layout";
 import Row from "../../bootstrap/Row";
 import Spinner from "../../bootstrap/Spinner";
+import Skeleton from "../../bootstrap/Skeleton";
 import { ticketTracking } from "../../redux/action/busAction";
 import Contact from "../../components/Ui/Contact";
 import PassengersCheckList from "../../components/Ui/PassengersCheckList";
@@ -25,6 +26,7 @@ import {
 
 const CheckoutPayment = () => {
   const { webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || "en";
   const [width, setWidth] = useState();
   const [discountValue, setDiscountValue] = useState(null);
   const [subTripid, setSubtripid] = useState(null);
@@ -59,7 +61,7 @@ const CheckoutPayment = () => {
     if (result?.status === "success") {
       dispatch(ticketTracking(result?.data));
       history.push("/ticket-traking");
-      toast.success("success");
+      toast.success(languageData?.common_success_message?.[lang] || "Success");
     }
   };
 
@@ -72,7 +74,7 @@ const CheckoutPayment = () => {
     return decodeURIComponent(results[2].replace(/\+/g, " "));
   }
 
-  var session = getParameterByName("session"); // "lorem"
+  var session = getParameterByName("session");
   var sdata = getParameterByName("data");
 
   const paymentLatter = async (
@@ -144,7 +146,7 @@ const CheckoutPayment = () => {
       toast.success(result?.message);
       // return <Redirect to="/tickets" />;
       setTimeout(() => {
-        window.location.replace("/tickets");
+        history.push("/tickets"); // Replace window.location.replace
       }, 1200);
     }
   };
@@ -169,9 +171,9 @@ const CheckoutPayment = () => {
       userProfileInfo={passengerInformation}
     >
       {loading ? (
-        <SpinnerWrapper>
-          <Spinner />
-        </SpinnerWrapper>
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '60vh' }}>
+          <Skeleton width="100px" height="100px" borderRadius="10px" />
+        </div>
       ) : (
         <></>
       )}

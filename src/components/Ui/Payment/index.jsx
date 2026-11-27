@@ -3,7 +3,13 @@ import { useSelector } from "react-redux";
 import { useHistory } from "react-router";
 import { toast } from "react-toastify";
 import fetchSeatData from "../../../helpers/fetch-seat-data";
-// import languageData from "../../../lib/lang.config.json";
+import { clearBookingSessionCache } from "../../../helpers/appCache.js";
+import {
+  isWalletPayMethodRow,
+  normalizeWalletPayMethod,
+} from "../../../helpers/walletPayMethod";
+import { fetchPayMethods } from "../../../services/passengerWalletApi";
+import localLanguageData from "../../../lib/lang.config.json";
 import Flutterwave from "../PaymentGateway/Flutterwave";
 import NewPayPal from "../PaymentGateway/NewPayPal";
 import Paystack from "../PaymentGateway/Paystack";
@@ -34,44 +40,40 @@ const Payment = ({
 }) => {
   const history = useHistory();
   const { webSettingData } = useSelector((state) => state.busLists);
-  const languageData = useSelector((state) => state.busLists.languageData);
+  const languageData = localLanguageData;
   const [paymentMethods, setPaymentMethods] = useState(null);
   const [seatsForBooking, setSeatsForBooking] = useState([]);
   const [date, setDate] = useState();
+  const [emailError, setEmailError] = useState("");
 
   const getPaymentMethods = async () => {
-    const response = await fetch(
-      `${process.env.REACT_APP_API_MODULE_DOMAIN}/paymethods`
-    );
-    const result = await response.json();
-    if (result?.status === "success") {
-      setPaymentMethods(result?.data);
+    const token = localStorage.getItem("token") || "";
+    let lastError = null;
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        const methods = await fetchPayMethods(token);
+        setPaymentMethods(Array.isArray(methods) ? methods : []);
+        return;
+      } catch (error) {
+        lastError = error;
+        if (attempt < 3) {
+          await new Promise((resolve) => setTimeout(resolve, 500 * attempt));
+        }
+      }
     }
 
-    // console.log("1paymentMethods", result?.data);
+    throw lastError || new Error("Failed to load paymethods");
   };
 
   useEffect(() => {
-    try {
-      getPaymentMethods();
-    } catch (error) {
+    getPaymentMethods().catch((error) => {
       console.error("paymentMethods", error);
-    }
+    });
   }, []);
 
   const handleCancel = () => {
     history.push("/");
-
-    localStorage.removeItem("bookingInfo");
-    localStorage.removeItem("searchInfo");
-    localStorage.removeItem("returnFirstJourneyInfo");
-    localStorage.removeItem("journeyInfo");
-    localStorage.removeItem("discount");
-    localStorage.removeItem("regular");
-    localStorage.removeItem("return");
-    localStorage.removeItem("bookingInfoTax");
-    localStorage.removeItem("journeyInfoTax");
-    localStorage.removeItem("subtripId");
+    clearBookingSessionCache();
   };
 
   useEffect(() => {
@@ -100,7 +102,11 @@ const Payment = ({
 
       // Check response data
       if (!result?.seatlayout) {
-        toast.error("Something went wrong in data loading!");
+        toast.error(
+          languageData?.payment_error_data_loading?.[
+            webSettingData?.language
+          ] || "Error loading payment data"
+        );
       } else {
         // Set in state
         const _seatInfo = result?.seatlayout;
@@ -119,7 +125,11 @@ const Payment = ({
           });
         });
         if (isSeatAvailable.includes(0)) {
-          toast.error("Your selected seat booked! please try another...");
+          toast.error(
+            languageData?.payment_error_seat_booked?.[
+              webSettingData?.language
+            ] || "Seat already booked"
+          );
           return;
         }
       }
@@ -173,185 +183,172 @@ const Payment = ({
     for (let index = 0; index < ele.length; index++) {
       ele[index].checked = false;
     }
-    setPaymentStutas("");
+    setPaymentStutas("Pay Now"); // Set default to "Pay Now" since radio button is removed
   }, [passengerInformation, setPaymentStutas]);
+
+  // Email validation effect
+  useEffect(() => {
+    if (passengerInformation?.login_email) {
+      if (validateEmail(passengerInformation.login_email)) {
+        setEmailError("");
+      } else {
+        setEmailError("email is not valid");
+      }
+    }
+  }, [passengerInformation?.login_email]);
 
   return (
     <>
-      <PaymentMethod>
-        <SinglePayment>
-          <PaymentInput
-            type="radio"
-            id="payNow"
-            name="paymentStutas"
-            value="Pay Now"
-            onChange={(e) => paymentStutasChange(e)}
-          />
-          <Label htmlFor="payNow">
-            {
-              languageData?.checkout_page_payNow_radio_btn[
-                webSettingData?.language
-              ]
-            }
-          </Label>
-        </SinglePayment>
-        {/* 
-        <SinglePayment>
-          <PaymentInput
-            type="radio"
-            id="payLatter"
-            name="paymentStutas"
-            value="Pay Latter"
-            onChange={(e) => paymentStutasChange(e)}
-          />
-          <Label htmlFor="payLatter">
-            {
-              languageData?.checkout_page_payLatter_radio_btn[
-                webSettingData?.language
-              ]
-            }
-          </Label>
-        </SinglePayment> */}
-      </PaymentMethod>
+      <PaymentMethod>{/* Pay Now radio button removed */}</PaymentMethod>
+
+      {emailError && (
+        <p id="email-error" style={{ color: "red" }}>
+          {emailError}
+        </p>
+      )}
 
       <PaymentAndButton>
-        {paymentStutas === "Pay Now" && (
-          <PaymentUl>
-            {console.log("paymentMethods", paymentMethods)}
-            {paymentMethods?.map((item) => (
-              <SinglePayment key={item?.id}>
-                {item?.status == "1" ? (
-                  <>
-                    <PaymentInput
-                      type="radio"
-                      id={item?.name}
-                      name="payment"
-                      value={item?.name}
-                      onChange={(e) => setpaymentGateway(e.target.value)}
-                    />
-                    <Label htmlFor={item?.name}>
-                      {item?.name === "flutterwave"
-                        ? `${
-                            languageData?.flutterwavepay[
-                              webSettingData?.language
-                            ]
-                          }`
-                        : `${
-                            languageData?.[item?.name][webSettingData?.language]
-                          }`}
-                    </Label>
-                  </>
-                ) : (
-                  <></>
-                )}
-              </SinglePayment>
-            ))}
-          </PaymentUl>
-        )}
+        <PaymentUl>
+          {paymentMethods?.map((item) => {
+            const isWallet = isWalletPayMethodRow(item);
+            const walletMethod = isWallet
+              ? normalizeWalletPayMethod(item)
+              : null;
+            const walletDisabled = Boolean(
+              walletMethod && walletMethod.available === false
+            );
+            const enabled = String(item?.status) === "1" || item?.status === 1;
 
-        {paymentStutas === "Pay Now" && (
-          <>
-            {(() => {
-              if (validateEmail(passengerInformation.login_email)) {
-                const emailError = document.getElementById("email-error");
-                if (emailError) {
-                  emailError.innerHTML = "";
+            if (!enabled && !isWallet) return null;
+
+            return (
+              <SinglePayment
+                key={item?.id}
+                style={
+                  walletDisabled
+                    ? { opacity: 0.55, pointerEvents: "none" }
+                    : undefined
                 }
-                return (
-                  <ButtonWrapper>
-                    <CancelButton onClick={handleCancel}>
-                      {
-                        languageData?.checkout_page_cancel_btn[
+              >
+                <PaymentInput
+                  type="radio"
+                  id={item?.name}
+                  name="payment"
+                  value={item?.name}
+                  disabled={walletDisabled}
+                  onChange={(e) => {
+                    if (walletDisabled) return;
+                    setpaymentGateway(e.target.value);
+                  }}
+                />
+                <Label htmlFor={item?.name}>
+                  {item?.name === "flutterwave"
+                    ? `${
+                        languageData?.flutterwavepay?.[
                           webSettingData?.language
-                        ]
-                      }
-                    </CancelButton>
-                    {paymentGateway ? (
-                      <>
-                        {paymentGateway === "paypal" && (
-                          <NewPayPal
-                            passengerInformation={passengerInformation}
-                            allBookingInformation={allBookingInformation}
-                            setLoading={setLoading}
-                          />
-                        )}
+                        ] || item?.name
+                      }`
+                    : `${
+                        languageData?.[item?.name]?.[
+                          webSettingData?.language
+                        ] || item?.name
+                      }`}
+                  {walletDisabled
+                    ? ` — ${
+                        walletMethod?.disabled_reason ||
+                        "Frozen — not available"
+                      }`
+                    : ""}
+                </Label>
+              </SinglePayment>
+            );
+          })}
+        </PaymentUl>
 
-                        {paymentGateway === "paystack" && (
-                          <Paystack
-                            passengerInformation={passengerInformation}
-                            allBookingInformation={allBookingInformation}
-                            setLoading={setLoading}
-                          />
-                        )}
+        {!emailError && (
+          <ButtonWrapper>
+            <CancelButton onClick={handleCancel}>
+              {languageData?.checkout_page_cancel_btn?.[
+                webSettingData?.language
+              ] || "Cancel"}
+            </CancelButton>
+            {paymentGateway ? (
+              <>
+                {paymentGateway === "paypal" && (
+                  <NewPayPal
+                    passengerInformation={passengerInformation}
+                    allBookingInformation={allBookingInformation}
+                    setLoading={setLoading}
+                  />
+                )}
 
-                        {paymentGateway === "stripe" && (
-                          <StripeCheckoutBtn
-                            allBookingInformation={allBookingInformation}
-                            setLoading={setLoading}
-                          />
-                        )}
+                {paymentGateway === "paystack" && (
+                  <Paystack
+                    passengerInformation={passengerInformation}
+                    allBookingInformation={allBookingInformation}
+                    setLoading={setLoading}
+                  />
+                )}
 
-                        {paymentGateway === "razorpay" && (
-                          <Razorpay
-                            allBookingInformation={allBookingInformation}
-                            setLoading={setLoading}
-                          />
-                        )}
+                {paymentGateway === "stripe" && (
+                  <StripeCheckoutBtn
+                    allBookingInformation={allBookingInformation}
+                    setLoading={setLoading}
+                  />
+                )}
 
-                        {paymentGateway === "flutterwave" && (
-                          <Flutterwave
-                            allBookingInformation={allBookingInformation}
-                            setLoading={setLoading}
-                          />
-                        )}
+                {paymentGateway === "razorpay" && (
+                  <Razorpay
+                    allBookingInformation={allBookingInformation}
+                    setLoading={setLoading}
+                  />
+                )}
 
-                        {paymentGateway === "sslcommerz" && (
-                          <SslCommerz
-                            allBookingInformation={allBookingInformation}
-                            setLoading={setLoading}
-                          />
-                        )}
-                      </>
-                    ) : (
-                      <PaymentButton
-                        onClick={() => handleSubmitPayment(paymentStutas)}
-                        btnbgcolor={webSettingData?.buttoncolor}
-                        btnbghvcolor={webSettingData?.buttoncolorhover}
-                        btntextcolor={webSettingData?.buttontextcolor}
-                      >
-                        {
-                          languageData?.checkout_page_make_payment_btn[
-                            webSettingData?.language
-                          ]
-                        }
-                      </PaymentButton>
-                    )}
-                  </ButtonWrapper>
-                );
-              } else {
-                document.getElementById("email-error").innerHTML =
-                  "email is not valid";
-              }
-            })()}
-          </>
+                {paymentGateway === "flutterwave" && (
+                  <Flutterwave
+                    allBookingInformation={allBookingInformation}
+                    setLoading={setLoading}
+                  />
+                )}
+
+                {paymentGateway === "sslcommerz" && (
+                  <SslCommerz
+                    allBookingInformation={allBookingInformation}
+                    setLoading={setLoading}
+                  />
+                )}
+              </>
+            ) : (
+              <PaymentButton
+                onClick={() => handleSubmitPayment(paymentStutas)}
+                btnbgcolor={webSettingData?.buttoncolor}
+                btnbghvcolor={webSettingData?.buttoncolorhover}
+                btntextcolor={webSettingData?.buttontextcolor}
+              >
+                {languageData?.checkout_page_make_payment_btn?.[
+                  webSettingData?.language
+                ] || "Make Payment"}
+              </PaymentButton>
+            )}
+          </ButtonWrapper>
         )}
       </PaymentAndButton>
 
       {paymentStutas === "Pay Latter" && (
         <ButtonWrapper>
           <CancelButton onClick={handleCancel}>
-            {languageData?.checkout_page_cancel_btn[webSettingData?.language]}
+            {languageData?.checkout_page_cancel_btn?.[
+              webSettingData?.language
+            ] || "Cancel"}
           </CancelButton>
           <PaymentButton
             onClick={() => handleSubmitPayment(paymentStutas)}
             btnbghvcolor={webSettingData?.buttoncolorhover}
             btnbgcolor={webSettingData?.buttoncolor}
           >
-            {
-              languageData?.checkout_page_book_your_ticket_btn[
-                webSettingData?.language
-              ]
-            }
+            {languageData?.checkout_page_book_your_ticket_btn?.[
+              webSettingData?.language
+            ] || "Book Your Ticket"}
           </PaymentButton>
         </ButtonWrapper>
       )}

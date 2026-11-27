@@ -1,42 +1,55 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, memo, useMemo } from "react";
+import { useSelector } from "react-redux";
 import "slick-carousel/slick/slick.css";
 import nextIcon from "../../../assets/images/next.svg";
 import Container from "../../../bootstrap/Container/";
+import languageData from "../../../lib/lang.config.json";
 import { NextArrow, PrevArrow } from "../Arrow/index.js";
 import Card from "../Card/index.jsx";
+import CardSkeleton from "../Card/CardSkeleton";
 import SectionHeader from "../SectionHeader/";
 import { InnerBlogCard, StyledSlider, Wrapper } from "./Blog.styles.js";
 
-const Blog = () => {
-  const [header, setHeader] = useState([]);
+const Blog = memo(() => {
+  const { webSettingData } = useSelector((state) => state.busLists);
+  const [header, setHeader] = useState(null);
   const [blogData, setBlogData] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const getBlogHeader = async () => {
-    const response = await fetch(`${process.env.REACT_APP_API_DOMAIN}/cms`);
-    const result = await response.json();
-    setHeader(result?.data[0]);
+    try {
+      const response = await fetch(`${process.env.REACT_APP_API_DOMAIN}/cms`);
+      const result = await response.json();
+      if (result.status === "success" && result.data && result.data.length > 0) {
+        setHeader(result.data[0]);
+      }
+    } catch (error) {
+      console.error("Blog header error", error);
+    }
   };
 
   const getBlogContent = async () => {
-    const response = await fetch(`${process.env.REACT_APP_API_DOMAIN}/blogs`);
-    const result = await response.json();
-    setBlogData(result?.data);
+    try {
+      const response = await fetch(`${process.env.REACT_APP_API_DOMAIN}/blogs`);
+      const result = await response.json();
+      if (result.status === "success" && result.data) {
+        setBlogData(result.data);
+      }
+    } catch (error) {
+      console.error("Blog content error", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
-    try {
-      getBlogHeader();
-      getBlogContent();
-      return () => {
-        setHeader({});
-        setBlogData({});
-      };
-    } catch (error) {
-      console.log("blog error", error);
-    }
-  }, []);
+    setLoading(true);
+    getBlogHeader();
+    getBlogContent();
+  }, [webSettingData?.language]); // Add language dependency
 
-  var settings = {
+  // Memoize slider settings to prevent recreation on each render
+  const settings = useMemo(() => ({
     dots: false,
     infinite: true,
     speed: 500,
@@ -46,7 +59,6 @@ const Blog = () => {
     arrow: true,
     nextArrow: <NextArrow img={nextIcon} alt="Arrow icon" />,
     prevArrow: <PrevArrow img={nextIcon} alt="Arrow icon" />,
-
     responsive: [
       {
         breakpoint: 1024,
@@ -80,30 +92,49 @@ const Blog = () => {
         },
       },
     ],
-  };
+  }), []);
 
   return (
-    <Container>
-      <Wrapper id="blog">
-        <SectionHeader header={header?.title} subHeader={header?.sub_title} />
+    <Wrapper id="blog">
+      <Container>
+        <SectionHeader
+          header={
+            header?.title ||
+            languageData?.blog_section_title[webSettingData?.language]
+          }
+          subHeader={
+            header?.sub_title ||
+            languageData?.blog_section_subtitle[webSettingData?.language]
+          }
+        />
         <StyledSlider {...settings}>
-          {blogData?.map((item) => (
-            <div key={item.id}>
-              <InnerBlogCard>
-                <Card
-                  item={item}
-                  headerLength="40"
-                  descriptaionLength="60"
-                  url={`/blog/details/${item?.id}`}
-                  id={item?.id}
-                />
-              </InnerBlogCard>
-            </div>
-          ))}
+          {loading
+            ? [1, 2, 3].map((i) => (
+              <div key={i}>
+                <InnerBlogCard>
+                  <CardSkeleton />
+                </InnerBlogCard>
+              </div>
+            ))
+            : blogData?.map((item) => (
+              <div key={item.id}>
+                <InnerBlogCard>
+                  <Card
+                    item={item}
+                    headerLength="40"
+                    descriptaionLength="60"
+                    url={`/blog/details/${item?.id}`}
+                    id={item?.id}
+                  />
+                </InnerBlogCard>
+              </div>
+            ))}
         </StyledSlider>
-      </Wrapper>
-    </Container>
+      </Container>
+    </Wrapper>
   );
-};
+});
+
+Blog.displayName = 'Blog';
 
 export default Blog;

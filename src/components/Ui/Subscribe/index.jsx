@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, memo, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import Container from "../../../bootstrap/Container/";
@@ -7,6 +7,7 @@ import {
   Form,
   FormArea,
   Header,
+  HeaderWrapper,
   Input,
   SubHeader,
   SubmitButton,
@@ -14,31 +15,37 @@ import {
   Wrapper,
 } from "./Subscribe.styles.js";
 
-const Subscribe = () => {
+const Subscribe = memo(() => {
   const { webSettingData } = useSelector((state) => state.busLists);
-  const [header, setHeader] = useState([]);
+  const [header, setHeader] = useState(null);
   const [values, setValues] = useState({
     email: "",
   });
 
   const getSubscirbeHeader = async () => {
-    const response = await fetch(
-      `${process.env.REACT_APP_API_DOMAIN}/subscribe`
-    );
-    const result = await response.json();
-    setHeader(result?.data[0]);
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_API_DOMAIN}/subscribe`
+      );
+      const result = await response.json();
+      if (result.status === "success" && result.data && result.data.length > 0) {
+        setHeader(result.data[0]);
+      }
+    } catch (error) {
+      console.error("Subscribe header error", error);
+    }
   };
 
   useEffect(() => {
     try {
       getSubscirbeHeader();
       return () => {
-        setHeader({}); // This worked for me
+        setHeader(null);
       };
     } catch (error) {
       console.log("subscribe error", error);
     }
-  }, []);
+  }, [webSettingData?.language]); // Add language dependency
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -65,16 +72,28 @@ const Subscribe = () => {
       setValues({
         email: "",
       });
-      toast.success("success");
+      toast.success(
+        languageData?.subscribe_success_message[webSettingData?.language]
+      );
     }
   };
 
   return (
     <Wrapper>
-      <SubscribeWrapper img={header.image}>
+      <SubscribeWrapper img={header?.image}>
         <Container>
-          <Header>{header.title}</Header>
-          <SubHeader>{header.sub_title}</SubHeader>
+          <HeaderWrapper>
+            <Header>
+              {header?.title ||
+                languageData?.subscribe_section_title[webSettingData?.language]}
+            </Header>
+            <SubHeader>
+              {header?.sub_title ||
+                languageData?.subscribe_section_subtitle[
+                  webSettingData?.language
+                ]}
+            </SubHeader>
+          </HeaderWrapper>
           <FormArea>
             <Form onSubmit={handleSubmit}>
               <Input
@@ -87,6 +106,7 @@ const Subscribe = () => {
                 name="email"
                 value={values?.email}
                 onChange={handleChange}
+                btnbgcolor={webSettingData?.buttoncolor}
               />
               <SubmitButton
                 type="submit"
@@ -106,6 +126,8 @@ const Subscribe = () => {
       </SubscribeWrapper>
     </Wrapper>
   );
-};
+});
+
+Subscribe.displayName = 'Subscribe';
 
 export default Subscribe;

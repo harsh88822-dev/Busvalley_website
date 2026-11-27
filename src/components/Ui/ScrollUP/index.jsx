@@ -1,16 +1,16 @@
 import React from "react";
-// import arrowIcon from "../../../../assets/images/arrowIcon.png";
 import arrowIcon from "../../../assets/images/arrowIcon.png";
-import { ArrowIcon } from "./ScrollUP.syles.js";
+import { ArrowIcon, ScrollUpButton } from "./ScrollUP.syles.js";
 
 const ScrollUp = () => {
-  const handleScrollUp = (e) => {
-    window.scrollTo(0, 0);
+  const handleScrollUp = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
   return (
-    <>
-      <ArrowIcon src={arrowIcon} alt="arrowIcon" onClick={handleScrollUp} />
-    </>
+    <ScrollUpButton onClick={handleScrollUp} aria-label="Scroll to top">
+      <ArrowIcon src={arrowIcon} alt="" aria-hidden="true" />
+    </ScrollUpButton>
   );
 };
 

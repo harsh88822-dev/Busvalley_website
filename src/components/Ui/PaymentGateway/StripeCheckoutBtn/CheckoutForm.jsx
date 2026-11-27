@@ -9,12 +9,16 @@ import {
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js";
+import { useSelector } from "react-redux";
+import languageData from "../../../../lib/lang.config.json";
 
 // interface CheckoutProps {
 //   amount?: number;
 // }
 
 const CheckoutForm = ({ amount, handlePayment }) => {
+  const { webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || "en";
   const [message, setMessage] = useState(null);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState(null);
@@ -125,7 +129,7 @@ const CheckoutForm = ({ amount, handlePayment }) => {
               fontFamily: "serif",
             }}
           >
-            Card Number
+            {languageData?.payment_card_number_label?.[lang] || "Card Number"}
           </label>
           <CardNumberElement
             className="form-control"

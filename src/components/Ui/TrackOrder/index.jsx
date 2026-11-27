@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useHistory } from "react-router-dom";
 import { toast } from "react-toastify";
 import languageData from "../../../lib/lang.config.json";
+import { mergeBookingApiReturnLater } from "../../../helpers/returnLater.js";
 import {
   regularBookingInformation,
   ticketTracking,
@@ -19,6 +20,7 @@ import {
 
 const TrackOrder = () => {
   const { webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || "en";
   const [ticketId, setTicketId] = useState("");
   const history = useHistory();
   const dispatch = useDispatch();
@@ -28,7 +30,9 @@ const TrackOrder = () => {
     dispatch(regularBookingInformation(" "));
 
     if (ticketId === "") {
-      toast.error("Give your ticket id");
+      toast.error(
+        languageData?.track_order_ticket_id_required?.[lang] || "Please provide your ticket ID"
+      );
     }
     try {
       const response = await fetch(
@@ -37,8 +41,12 @@ const TrackOrder = () => {
       const result = await response.json();
 
       if (result?.status === "success") {
-        dispatch(ticketTracking(result?.data));
-        toast.success("success");
+        dispatch(
+          ticketTracking(mergeBookingApiReturnLater(result?.data, result))
+        );
+        toast.success(
+          languageData?.common_success_message?.[lang] || "Success"
+        );
         history.push("/ticket-traking");
       }
     } catch (error) {
@@ -52,7 +60,6 @@ const TrackOrder = () => {
 
       <Form onSubmit={handleTrack}>
         <Label htmlFor="ticketId">
-          {" "}
           {languageData?.track_sub_title[webSettingData?.language]}
         </Label>
         <InputInnerWrapper>
@@ -61,6 +68,7 @@ const TrackOrder = () => {
             id="ticketId"
             value={ticketId}
             onChange={(e) => setTicketId(e.target.value)}
+            placeholder={languageData?.track_placeholder_booking_id?.[webSettingData?.language] || "Enter booking ID..."}
           />
           <SubmitButton
             type="submit"

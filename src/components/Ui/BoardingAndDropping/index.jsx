@@ -1,237 +1,319 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useSelector } from "react-redux";
-import Col from "../../../bootstrap/Col/index.jsx";
-import Row from "../../../bootstrap/Row/index.jsx";
+import { FaMapMarkerAlt, FaMapPin } from "react-icons/fa";
 import languageData from "../../../lib/lang.config.json";
 import {
-  BoardingAndDroppingPointUl,
+  buildStandNameLookup,
+  enrichPickupDropPoints,
+  formatBoardingPointLabel,
+  formatBoardingPointValue,
+  formatDroppingPointLabel,
+  formatDroppingPointValue,
+  hasTriplistPickupDropPoints,
+  resolveBoardingPointName,
+  resolveBoardingsTripKey,
+  resolvePickupPointId,
+} from "../../../helpers/bookingJourney.js";
+import {
+  fetchBoardingsForTrip,
+  fetchDroppingsForTrip,
+  fetchStandsCatalog,
+} from "../../../helpers/placesApi.js";
+import { useRTLContext } from "../../RTLProvider";
+import ThemeSelect from "../ThemeSelect";
+import {
   CommonHeader,
-  CommonNavItem,
-  Input,
-  LocationName,
-  LocationRoadName,
+  LabelRow,
   Point,
-  PointLabel,
-  Select,
-  Time,
+  PointField,
+  PointIcon,
+  PointsCard,
+  PointsRow,
 } from "./BoardingAndDropping.styles.js";
 
 const BoardingAndDropping = ({
-  id,
   tripId,
+  tripData,
+  searchJourneyDate = "",
+  boardingInfromation,
+  droppingInformation,
   setBoardingInfromation,
   setDroppingInformation,
 }) => {
   const { webSettingData } = useSelector((state) => state.busLists);
-  const [width, setWidth] = useState();
+  const { isRTL } = useRTLContext();
+  const lang = webSettingData?.language || "en";
+  const strings = languageData;
+  const boardingPlaceholder =
+    strings?.booking_page_boarding_placeholder?.[lang] ||
+    "-- Select Boarding Point --";
+  const droppingPlaceholder =
+    strings?.booking_page_dropping_placeholder?.[lang] ||
+    "-- Select Dropping Point --";
   const [boardingPoint, setBoardingPoint] = useState([]);
   const [droppingPoint, setDroppingPoint] = useState([]);
-  const [standList, setStandList] = useState([]);
-  const innerWidth = window.innerWidth;
+  const boardingsTripKey = resolveBoardingsTripKey(tripData, tripId);
+  const useTriplistPoints = hasTriplistPickupDropPoints(tripData);
+  const labelDir = lang === "ar" ? "rtl" : "ltr";
 
   useEffect(() => {
-    fetch(
-      `${process.env.REACT_APP_API_MODULE_DOMAIN}/triplist/boardings/${tripId}`
-    )
-      .then((res) => res.json())
-      .then((data) => setBoardingPoint(data.data));
+    let cancelled = false;
 
-    fetch(
-      `${process.env.REACT_APP_API_MODULE_DOMAIN}/triplist/droppings/${tripId}`
-    )
-      .then((res) => res.json())
-      .then((data) => setDroppingPoint(data.data));
+    const applyPoints = (boardingRows, droppingRows, standLookup) => {
+      if (useTriplistPoints) {
+        setBoardingPoint(
+          enrichPickupDropPoints(
+            tripData.pickup_points,
+            boardingRows,
+            standLookup
+          )
+        );
+        setDroppingPoint(
+          enrichPickupDropPoints(tripData.drop_points, droppingRows, standLookup)
+        );
+        return;
+      }
 
-    fetch(`${process.env.REACT_APP_API_MODULE_DOMAIN}/stands`)
-      .then((res) => res.json())
-      .then((data) => setStandList(data.data));
-  }, [tripId]);
+      setBoardingPoint(
+        enrichPickupDropPoints(boardingRows, boardingRows, standLookup)
+      );
+      setDroppingPoint(
+        enrichPickupDropPoints(droppingRows, droppingRows, standLookup)
+      );
+    };
 
-  const getStandName = (id) => {
-    const standName = standList.find((item) => item.id === id);
-    return standName?.name;
-  };
+    if (!boardingsTripKey) {
+      if (useTriplistPoints) {
+        applyPoints([], [], new Map());
+      } else {
+        setBoardingPoint([]);
+        setDroppingPoint([]);
+      }
+      return () => {
+        cancelled = true;
+      };
+    }
 
-  const handleBoardingClick = (e, boardingItem) => {
-    const item = boardingPoint.find((item) => {
-      const value = `${item.time}-${item.detail}-${getStandName(
-        item.stand_id
-      )}`;
-      return value === e.target.value;
+    const loadPoints = async () => {
+      try {
+        const [boardingRows, droppingRows, stands] = await Promise.all([
+          fetchBoardingsForTrip(boardingsTripKey, lang).catch(() => []),
+          fetchDroppingsForTrip(boardingsTripKey, lang).catch(() => []),
+          fetchStandsCatalog(lang).catch(() => []),
+        ]);
+
+        if (cancelled) return;
+
+        const standLookup = buildStandNameLookup(stands);
+        applyPoints(boardingRows, droppingRows, standLookup);
+      } catch {
+        if (!cancelled) {
+          if (useTriplistPoints) {
+            applyPoints([], [], new Map());
+          } else {
+            setBoardingPoint([]);
+            setDroppingPoint([]);
+          }
+        }
+      }
+    };
+
+    loadPoints();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    boardingsTripKey,
+    useTriplistPoints,
+    tripData?.subtripId,
+    tripData?.id,
+    tripData?.pickup_points,
+    tripData?.drop_points,
+    lang,
+  ]);
+
+  const getStandName = (item) => resolveBoardingPointName(item);
+
+  const boardingLabel = (item) =>
+    formatBoardingPointLabel({
+      point: item,
+      placeName: getStandName(item),
+      searchJourneyDate,
+      tripData,
+      lang,
+      languageData: strings,
     });
 
-    const values = e.target.value.split("-");
+  const handleBoardingClick = (nextValue) => {
+    if (!nextValue) {
+      setBoardingInfromation({
+        time: "",
+        detail: "",
+        standName: "",
+        stand_id: "",
+      });
+      return;
+    }
+
+    const item = boardingPoint.find(
+      (row) => formatBoardingPointValue(row) === nextValue
+    );
+
+    if (!item) return;
+
+    const name = getStandName(item);
     setBoardingInfromation({
-      time: values[0],
-      detail: values[1],
-      standName: values[2],
-      stand_id: item?.id || boardingItem?.id,
+      time: item.time,
+      detail: name,
+      standName: name,
+      stand_id: resolvePickupPointId(item),
     });
   };
 
-  const handleDroppingClick = (e, droppingItem) => {
-    const item = droppingPoint.find((item) => {
-      const value = `${item.time}-${item.detail}-${getStandName(
-        item.stand_id
-      )}`;
-      return value === e.target.value;
-    });
+  const handleDroppingClick = (nextValue) => {
+    if (!nextValue) {
+      setDroppingInformation({
+        time: "",
+        detail: "",
+        standName: "",
+        stand_id: "",
+      });
+      return;
+    }
 
-    const values = e.target.value.split("-");
+    const item = droppingPoint.find(
+      (row) => formatDroppingPointValue(row, getStandName(row)) === nextValue
+    );
+
+    if (!item) return;
+
+    const name = getStandName(item);
     setDroppingInformation({
-      time: values[0],
-      detail: values[1],
-      standName: values[2],
-      stand_id: item?.id || droppingItem?.id,
+      time: item.time,
+      detail: name,
+      standName: name,
+      stand_id:
+        item?.id != null && String(item.id).trim() !== ""
+          ? String(item.id)
+          : item?.dropid || "",
     });
   };
 
-  useEffect(() => {
-    setWidth(innerWidth);
-  }, [width]);
+  const boardingValue =
+    boardingInfromation?.stand_id
+      ? `pick:${boardingInfromation.stand_id}`
+      : "";
 
-  // console.log("boardingPoint", boardingPoint);
+  const droppingValue = droppingInformation?.stand_id
+    ? `drop:${droppingInformation.stand_id}`
+    : "";
+
+  const selectedBoardingLabel =
+    boardingInfromation?.stand_id &&
+    boardingPoint.find(
+      (row) => resolvePickupPointId(row) === String(boardingInfromation.stand_id)
+    )
+      ? boardingLabel(
+          boardingPoint.find(
+            (row) =>
+              resolvePickupPointId(row) === String(boardingInfromation.stand_id)
+          )
+        )
+      : "";
+
+  const selectedDroppingLabel =
+    droppingInformation?.stand_id &&
+    droppingPoint.find(
+      (row) =>
+        String(row?.id ?? row?.dropid ?? "") ===
+        String(droppingInformation.stand_id)
+    )
+      ? formatDroppingPointLabel(
+          droppingPoint.find(
+            (row) =>
+              String(row?.id ?? row?.dropid ?? "") ===
+              String(droppingInformation.stand_id)
+          ),
+          droppingInformation.standName
+        )
+      : "";
+
+  const boardingOptions = useMemo(
+    () =>
+      boardingPoint.map((item, index) => ({
+        value: formatBoardingPointValue(item) || String(index),
+        label: boardingLabel(item),
+        dir: labelDir,
+      })),
+    // boardingLabel closes over lang/trip; refresh when points or lang change
+    [boardingPoint, lang, labelDir, searchJourneyDate, tripData]
+  );
+
+  const droppingOptions = useMemo(
+    () =>
+      droppingPoint.map((item, index) => ({
+        value:
+          formatDroppingPointValue(item, getStandName(item)) || String(index),
+        label: formatDroppingPointLabel(item, getStandName(item)),
+        dir: labelDir,
+      })),
+    [droppingPoint, lang, labelDir]
+  );
 
   return (
-    <Point>
-      <Row style={{ alignItems: "flex-start" }}>
-        <Col md="6" sm="12">
-          {width < 768 ? (
-            <Select
-              name="boardingPoint"
+    <Point isRTL={isRTL}>
+      <PointsCard isRTL={isRTL}>
+        <PointsRow>
+          <PointField>
+            <LabelRow>
+              <PointIcon $type="boarding" aria-hidden>
+                <FaMapMarkerAlt />
+              </PointIcon>
+              <CommonHeader isRTL={isRTL}>
+                {strings?.booking_page_boarding_title?.[lang]}
+                <span>*</span>
+              </CommonHeader>
+            </LabelRow>
+            <ThemeSelect
               id="boardingPoint"
-              onChange={(e) => handleBoardingClick(e)}
-            >
-              <option value="">
-                {
-                  languageData?.booking_page_boarding_title[
-                    webSettingData?.language
-                  ]
-                }
-              </option>
-              {boardingPoint?.map((item) => (
-                <option
-                  key={item.id}
-                  id="boardingPoint"
-                  name="boardingPoint"
-                  value={`${item.time}-${item.detail}-${getStandName(
-                    item.stand_id
-                  )}`}
-                >
-                  {`${item.time}-${item.detail}-${getStandName(item.stand_id)}`}
-                </option>
-              ))}
-            </Select>
-          ) : (
-            <div>
-              <CommonHeader>
-                {
-                  languageData?.booking_page_boarding_title[
-                    webSettingData?.language
-                  ]
-                }
-                <span>
-                  {" "}
-                  <b style={{ color: "red" }}>*</b>
-                </span>
-              </CommonHeader>
-              <BoardingAndDroppingPointUl>
-                {boardingPoint?.map((item) => (
-                  <CommonNavItem key={item.id}>
-                    <Input
-                      type="radio"
-                      id={`${id}${item.id}`}
-                      name="boardingPoint"
-                      value={`${item.time}-${item.detail}-${getStandName(
-                        item.stand_id
-                      )}`}
-                      onClick={(e) => handleBoardingClick(e, item)}
-                    />
-                    <PointLabel htmlFor={`${id}${item.id}`}>
-                      <Time>{item.time}</Time>
-                      <div>
-                        <LocationName>
-                          {getStandName(item.stand_id)}
-                        </LocationName>
-                        <LocationRoadName>{item.detail}</LocationRoadName>
-                      </div>
-                    </PointLabel>
-                  </CommonNavItem>
-                ))}
-              </BoardingAndDroppingPointUl>
-            </div>
-          )}
-        </Col>
-        {/* end BordingPoint */}
+              name="boardingPoint"
+              isRTL={isRTL}
+              themeColor={webSettingData?.buttoncolor || "#1e40af"}
+              value={boardingValue}
+              clearable
+              placeholder={boardingPlaceholder}
+              title={selectedBoardingLabel || boardingPlaceholder}
+              onChange={handleBoardingClick}
+              options={boardingOptions}
+            />
+          </PointField>
 
-        <Col md="6" sm="12">
-          {width < 768 ? (
-            <Select
-              name="droppingPoint"
-              id="droppingPoint"
-              onChange={(e) => handleDroppingClick(e)}
-            >
-              <option value="">
-                {
-                  languageData?.booking_page_dropping_title[
-                    webSettingData?.language
-                  ]
-                }
-              </option>
-              {droppingPoint?.map((item) => (
-                <option
-                  key={item.id}
-                  id="droppingPoint"
-                  name="droppingPoint"
-                  value={`${item.time}-${item.detail}-${getStandName(
-                    item.stand_id
-                  )}`}
-                >
-                  {`${item.time}-${item.detail}-${getStandName(item.stand_id)}`}
-                </option>
-              ))}
-            </Select>
-          ) : (
-            <div>
-              <CommonHeader>
-                {
-                  languageData?.booking_page_dropping_title[
-                    webSettingData?.language
-                  ]
-                }
-                <span>
-                  {" "}
-                  <b style={{ color: "red" }}>*</b>
-                </span>
+          <PointField>
+            <LabelRow>
+              <PointIcon $type="dropping" aria-hidden>
+                <FaMapPin />
+              </PointIcon>
+              <CommonHeader isRTL={isRTL}>
+                {strings?.booking_page_dropping_title?.[lang]}
+                <span>*</span>
               </CommonHeader>
-              <BoardingAndDroppingPointUl>
-                {droppingPoint?.map((item) => (
-                  <CommonNavItem key={item.id}>
-                    <Input
-                      type="radio"
-                      id={`${id}${item.id}`}
-                      name="droppingPoint"
-                      value={`${item.time}-${item.detail}-${getStandName(
-                        item.stand_id
-                      )}`}
-                      onClick={(e) => handleDroppingClick(e, item)}
-                    />
-                    <PointLabel htmlFor={`${id}${item.id}`}>
-                      <Time>{item.time}</Time>
-                      <div>
-                        <LocationName>
-                          {getStandName(item.stand_id)}
-                        </LocationName>
-                        <LocationRoadName>{item.detail}</LocationRoadName>
-                      </div>
-                    </PointLabel>
-                  </CommonNavItem>
-                ))}
-              </BoardingAndDroppingPointUl>
-            </div>
-          )}
-        </Col>
-      </Row>
+            </LabelRow>
+            <ThemeSelect
+              id="droppingPoint"
+              name="droppingPoint"
+              isRTL={isRTL}
+              themeColor={webSettingData?.buttoncolor || "#1e40af"}
+              value={droppingValue}
+              clearable
+              placeholder={droppingPlaceholder}
+              title={selectedDroppingLabel || droppingPlaceholder}
+              onChange={handleDroppingClick}
+              options={droppingOptions}
+            />
+          </PointField>
+        </PointsRow>
+      </PointsCard>
     </Point>
   );
 };

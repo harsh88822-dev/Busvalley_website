@@ -1,17 +1,44 @@
-import moment from "moment";
-import { useEffect, useState } from "react";
+import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
+import { useEffect, useState, useMemo, useCallback, memo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useHistory } from "react-router-dom";
-// import Select from "react-select";
 import { toast } from "react-toastify";
-import exchangePhoto from "../../../assets/images/exchange.svg";
-import { dateForm, getDropLocation, getPicLocation } from "../../../helpers.js";
+import Lottie from "lottie-react";
+import "react-date-picker/dist/DatePicker.css";
+import "react-calendar/dist/Calendar.css";
+import { FaBus, FaCalendarAlt, FaSearch, FaExchangeAlt } from "react-icons/fa";
+import busAnimation from "../../../assets/Movie time animation.json";
+import { useRTLContext } from "../../RTLProvider";
+import ThemeSelect from "../ThemeSelect";
+import localLanguageData from "../../../lib/lang.config.json";
 import {
   addBusName,
+  addError,
+  clearBusSearchError,
   regularBookingInformation,
   SearchInfoStore,
   updateFareSummery,
 } from "../../../redux/action/busAction.js";
+import { releaseIncompleteBookingHolds } from "../../../helpers/activeBooking.js";
+import { isNetworkFetchError } from "../../../helpers/isNetworkFetchError.js";
+import {
+  locationOptionLabel,
+  locationSearchBlob,
+} from "../../../helpers/locationSearch.js";
+import {
+  clearRoundTripDraftKeys,
+  prepareNewSearchCache,
+} from "../../../helpers/appCache.js";
+import {
+  fetchLocationsCatalog,
+  locationDisplayName,
+  postTriplist,
+} from "../../../helpers/placesApi.js";
+import {
+  RETURN_LATER_TRIP_TYPE,
+  isReturnLaterTripType,
+} from "../../../helpers/returnLater.js";
 import {
   BookingPageDate,
   BookingPageExchangePhoto,
@@ -19,126 +46,245 @@ import {
   BookingPageJourneyDate,
   BookingPageLocation,
   BookingPageReturnDate,
-  BookingPageSearchBtn,
-  Calendar,
-  Date,
-  DateText,
-  ExchangePhoto,
+  Segment,
+  SegmentBody,
+  SegmentContent,
+  SegmentIcon,
+  SegmentLabel,
   Form,
   InnerForm,
-  JourneyDate,
-  Location,
-  ReturnDate,
-  SearchBtn,
+  ExchangePhoto,
+  Calendar,
+  SearchFormDatePickerShell,
   SearchBtnArea,
-  SearchLocation,
+  SearchBtn,
+  SearchOverlay,
+  TripTypeRow,
+  TripTypeLabel,
+  TripTypeOption,
 } from "./SearchFrom.styles.js";
 
-const SearchForm = ({ locationRef, searchInfo, setFilterBus }) => {
-  const { webSettingData, languageData } = useSelector(
+dayjs.extend(customParseFormat);
+
+// Utility to robustly parse dates in all browsers (including Safari)
+const parseDate = (dateStr) => {
+  if (!dateStr) return null;
+  // Safely check if already a Date object
+  if (Object.prototype.toString.call(dateStr) === "[object Date]")
+    return dateStr;
+  // Try ISO first
+  let isoDate = new Date(dateStr);
+  if (!isNaN(isoDate)) return isoDate;
+  // Try dayjs fallback for other formats
+  const dayjsDate = dayjs(
+    dateStr,
+    ["YYYY-MM-DD", "DD/MM/YYYY", "D/M/YYYY", "MM/DD/YYYY", "DD-MM-YYYY"],
+    true
+  );
+  return dayjsDate.isValid() ? dayjsDate.toDate() : null;
+};
+
+const SearchForm = memo(({ locationRef, searchInfo, setFilterBus }) => {
+  const { isRTL } = useRTLContext();
+  const { webSettingData, busLists: existingTrips } = useSelector(
     (state) => state.busLists
   );
+  const lang = webSettingData?.language || "en";
+  const getSearchLabel = (key, fallback) =>
+    localLanguageData?.[key]?.[lang] || fallback;
+
+  // Sort location options alphabetically using the active language locale
+  const sortLocations = useCallback((locs) => {
+    const locale = lang === "ar" ? "ar" : "en";
+    return [...locs].sort((a, b) =>
+      String(a.label ?? "").localeCompare(String(b.label ?? ""), locale, {
+        sensitivity: "base",
+      })
+    );
+  }, [lang]);
   const [location, setLocation] = useState([]);
   const [journyStartDate, setJournyStartDate] = useState(new window.Date());
   const [journyReturnDate, setJournyReturnDate] = useState("");
+  const [searching, setSearching] = useState(false);
+  const initialTripType = isReturnLaterTripType(searchInfo?.tripType)
+    ? RETURN_LATER_TRIP_TYPE
+    : searchInfo?.returnDate &&
+      searchInfo?.returnDate !== "" &&
+      searchInfo?.returnDate !== "NaN-NaN-NaN"
+      ? "round_trip"
+      : searchInfo?.tripType === "round_trip"
+        ? "round_trip"
+        : "one_way";
+  const [tripType, setTripType] = useState(initialTripType);
   const history = useHistory();
-  const isHome = history.location.pathname !== "/";
   const dispatch = useDispatch();
 
-  const reloadSubmit = async (info) => {
-    const formData = new FormData();
+  const themeColor = webSettingData?.buttoncolor || "#1e40af";
+  const showReturnDate = tripType === "round_trip";
 
-    formData.append("pick_location_id", info?.pickLocation);
-    formData.append("drop_location_id", info?.dropLocation);
-    formData.append("journeydate", dateForm(info?.journeydate));
-    if (info?.returnDate === "NaN-NaN-NaN") {
-      formData.append("returnDate", "");
-    } else {
-      formData.append("returnDate", dateForm(info?.returnDate));
+  // Booking dates always use Western numerals and dd/mm/yyyy, even when UI is Arabic.
+  const datePickerLocale = "en-GB";
+
+  const dayDatePlaceholder = getSearchLabel("search_form_date_placeholder_day", "dd");
+  const monthDatePlaceholder = getSearchLabel("search_form_date_placeholder_month", "mm");
+  const yearDatePlaceholder = getSearchLabel("search_form_date_placeholder_year", "yyyy");
+
+  const reloadSubmit = async (info) => {
+    dispatch(clearBusSearchError());
+
+    // Clear incomplete round-trip draft when refetching same search
+    clearRoundTripDraftKeys();
+
+    const journeyDateISO = dayjs(info?.journeydate).isValid()
+      ? dayjs(info?.journeydate).format("YYYY-MM-DD")
+      : "";
+    if (!info?.pickLocation || !info?.dropLocation || !journeyDateISO) {
+      return;
     }
+
+    const infoTripType = isReturnLaterTripType(info?.tripType)
+      ? RETURN_LATER_TRIP_TYPE
+      : info?.tripType === "round_trip"
+        ? "round_trip"
+        : "one_way";
+    const returnDateISO =
+      infoTripType === "round_trip" &&
+      info?.returnDate &&
+      info?.returnDate !== "NaN-NaN-NaN" &&
+      dayjs(info?.returnDate).isValid()
+        ? dayjs(info?.returnDate).format("YYYY-MM-DD")
+        : "";
 
     const searchInfo = {
       pickLocation: info?.pickLocation,
       dropLocation: info?.dropLocation,
-      journeydate: dateForm(journyStartDate),
-      returnDate: dateForm(journyReturnDate),
+      pickLocationName: info?.pickLocationName,
+      dropLocationName: info?.dropLocationName,
+      journeydate: journeyDateISO,
+      returnDate: returnDateISO,
+      tripType: infoTripType,
     };
 
     dispatch(SearchInfoStore(searchInfo));
 
-    const response = await fetch(
-      `${process.env.REACT_APP_API_MODULE_DOMAIN}/triplist`,
-      {
-        method: "POST",
-        body: formData,
-      }
-    );
-    const result = await response.json();
+    const { ok, data } = await postTriplist({
+      pickLocationId: info?.pickLocation,
+      dropLocationId: info?.dropLocation,
+      journeyDate: journeyDateISO,
+      returnDate: returnDateISO || undefined,
+      lang,
+    });
 
-    if (result.status === "success") {
-      dispatch(addBusName(result.data));
-      setFilterBus(result.data);
-      // history.push("/booking");
+    if (ok) {
+      const trips = Array.isArray(data) ? data : [];
+      dispatch(addBusName(trips));
+      setFilterBus(trips);
+      if (trips.length > 0) {
+        dispatch(clearBusSearchError());
+      }
     } else {
-      dispatch(addBusName(null));
-      // toast.error(`${result?.message}`);
+      dispatch(addBusName([]));
+      setFilterBus([]);
     }
   };
 
   useEffect(() => {
-    if (searchInfo?.journeydate) {
-      setJournyStartDate(new window.Date(searchInfo?.journeydate));
-    }
+    // Only re-run a saved search — not the empty placeholder object from Booking
+    if (searchInfo?.pickLocation && searchInfo?.dropLocation && searchInfo?.journeydate) {
+      if (searchInfo?.journeydate) {
+        setJournyStartDate(parseDate(searchInfo?.journeydate));
+      }
 
-    if (searchInfo?.returnDate === "NaN-NaN-NaN") {
-    } else if (searchInfo?.returnDate) {
-      setJournyReturnDate(new window.Date(searchInfo?.returnDate));
-    }
+      if (searchInfo?.returnDate === "NaN-NaN-NaN") {
+      } else if (searchInfo?.returnDate) {
+        setJournyReturnDate(parseDate(searchInfo?.returnDate));
+      }
 
-    if (searchInfo) {
-      reloadSubmit(searchInfo);
-      // console.log("searchInfo :- ", searchInfo);
+      if (!Array.isArray(existingTrips) || existingTrips.length === 0) {
+        reloadSubmit(searchInfo);
+      }
     }
   }, []);
 
-  const cursorStyles = {
-    option: (styles) => {
-      return {
-        ...styles,
-        cursor: "pointer",
-      };
-    },
-  };
-
-  const locationData = async () => {
-    const response = await fetch(
-      `${process.env.REACT_APP_API_MODULE_DOMAIN}/locations`
-    );
-    const result = await response.json();
-    setLocation(result.data);
-
-    let locations = [];
-    result.data?.map((item) =>
-      locations.push({
-        value: item?.name,
-        label: item?.name,
-        id: item?.id,
-      })
-    );
-
-    // console.log("locations :---> ", locations);
-    setPickLocation(locations);
-    setDropLocation(locations);
-  };
-
-  let locations = [];
-  location?.map((item) =>
-    locations.push({
-      value: item?.name,
-      label: item?.name,
+  const toLocationOption = useCallback(
+    (item) => ({
       id: item?.id,
-    })
+      label: locationDisplayName(item),
+      name: locationDisplayName(item),
+      name_ar: item?.name_ar,
+      name_en: item?.name_en,
+    }),
+    []
   );
+
+  const locationData = useCallback(async () => {
+    try {
+      if (!process.env.REACT_APP_API_MODULE_DOMAIN) {
+        toast.error(
+          localLanguageData?.api_configuration_error?.[lang] ||
+            "API configuration error. Please contact support."
+        );
+        return;
+      }
+
+      const rows = await fetchLocationsCatalog(lang);
+
+      if (Array.isArray(rows) && rows.length > 0) {
+        setLocation(rows);
+
+        const locations = sortLocations(rows.map(toLocationOption));
+
+        setPickLocation(locations);
+        setDropLocation(locations);
+      } else {
+        toast.error(
+          localLanguageData?.location_data_load_failed_error?.[lang] ||
+            "Failed to load location data. Please refresh the page."
+        );
+      }
+    } catch (error) {
+      if (isNetworkFetchError(error)) {
+        toast.error(
+          localLanguageData?.payment_network_error?.[lang] ||
+            "Network error. Please check your internet connection and try again."
+        );
+      } else if (String(error?.message || "").includes("HTTP error")) {
+        toast.error(
+          localLanguageData?.common_server_error_try_later?.[lang] ||
+            "Server error. Please try again later."
+        );
+      } else {
+        toast.error(
+          localLanguageData?.location_data_load_failed_error?.[lang] ||
+            "Failed to load location data. Please refresh the page."
+        );
+      }
+    }
+  }, [lang, sortLocations, toLocationOption]);
+
+  // Memoize locations array to prevent unnecessary recalculations
+  const toSelectOptions = useCallback(
+    (items) =>
+      items
+        .map((item) => ({
+          value: String(item.id),
+          label: locationOptionLabel(item),
+          searchText: locationSearchBlob(item),
+          dir: lang === "ar" ? "rtl" : "ltr",
+        }))
+        .sort((a, b) =>
+          a.label.localeCompare(b.label, lang === "ar" ? "ar" : "en", {
+            sensitivity: "base",
+          })
+        ),
+    [lang]
+  );
+
+  const locations = useMemo(() => {
+    if (!location || !Array.isArray(location)) return [];
+    return sortLocations(location.map(toLocationOption));
+  }, [location, sortLocations, toLocationOption]);
+
 
   const [values, setValues] = useState({
     drop_location: searchInfo?.dropLocation,
@@ -149,348 +295,445 @@ const SearchForm = ({ locationRef, searchInfo, setFilterBus }) => {
   const [dropLocation, setDropLocation] = useState([]);
 
   useEffect(() => {
-    setValues({
-      ...values,
-      drop_location: searchInfo?.dropLocation,
-      pick_location: searchInfo?.pickLocation,
-    });
-  }, [searchInfo]);
+    if (!searchInfo?.pickLocation && !searchInfo?.dropLocation) return;
+    setValues((prev) => ({
+      ...prev,
+      drop_location: searchInfo?.dropLocation ?? prev.drop_location,
+      pick_location: searchInfo?.pickLocation ?? prev.pick_location,
+    }));
+  }, [searchInfo?.dropLocation, searchInfo?.pickLocation]);
 
   useEffect(() => {
+    locationData();
+    return () => {
+      setLocation([]);
+    };
+  }, [locationData]);
+
+  // After language-driven location refetch, refresh display names for selected IDs.
+  useEffect(() => {
+    if (!Array.isArray(location) || location.length === 0) return;
+    const pick = location.find(
+      (item) => String(item.id) === String(values.pick_location || searchInfo?.pickLocation)
+    );
+    const drop = location.find(
+      (item) => String(item.id) === String(values.drop_location || searchInfo?.dropLocation)
+    );
+    if (!pick && !drop) return;
+
+    const nextPickName = locationDisplayName(pick);
+    const nextDropName = locationDisplayName(drop);
+    if (
+      nextPickName === searchInfo?.pickLocationName &&
+      nextDropName === searchInfo?.dropLocationName
+    ) {
+      return;
+    }
+    if (!searchInfo?.pickLocation && !searchInfo?.dropLocation) return;
+
+    const nextInfo = {
+      ...searchInfo,
+      pickLocationName: nextPickName || searchInfo?.pickLocationName,
+      dropLocationName: nextDropName || searchInfo?.dropLocationName,
+    };
+    dispatch(SearchInfoStore(nextInfo));
     try {
-      locationData();
-      return () => {
-        setLocation({});
-      };
-    } catch (error) {
-      console.log("searchForm error", error);
+      localStorage.setItem("searchInfo", JSON.stringify(nextInfo));
+    } catch {
+      // ignore
     }
-  }, []);
+  }, [location, lang]);
 
-  const handleBoardingChange = (selectOption) => {
-    setValues({ ...values, pick_location: selectOption.id });
+  const handleBoardingChange = useCallback((nextId) => {
+    setValues((prev) => ({ ...prev, pick_location: nextId || "" }));
+    setDropLocation(
+      sortLocations(
+        location
+          .filter((item) => !nextId || String(item.id) !== String(nextId))
+          .map(toLocationOption)
+      )
+    );
+  }, [location, sortLocations, toLocationOption]);
 
-    const searchData = {
-      dropLocation: searchInfo?.dropLocation,
-      journeydate: searchInfo?.journeydate,
-      pickLocation: selectOption.id,
-      returnDate: searchInfo?.returnDate,
-    };
+  const handleDroppingChange = useCallback((nextId) => {
+    setValues((prev) => ({ ...prev, drop_location: nextId || "" }));
+    setPickLocation(
+      sortLocations(
+        location
+          .filter((item) => !nextId || String(item.id) !== String(nextId))
+          .map(toLocationOption)
+      )
+    );
+  }, [location, sortLocations, toLocationOption]);
 
-    localStorage.setItem("searchInfo", JSON.stringify(searchData));
+  // Swap handler for locations
+  const handleSwapLocations = useCallback(() => {
+    setValues((prev) => ({
+      ...prev,
+      pick_location: prev.drop_location,
+      drop_location: prev.pick_location,
+    }));
 
-    let updateLoc = [];
-    for (var i = 0; i < location.length; i++) {
-      if (selectOption.id == location[i]?.id) {
-      } else {
-        updateLoc.push({
-          value: location[i]?.name,
-          label: location[i]?.name,
-          id: location[i]?.id,
-        });
-      }
+    // Update pickLocation and dropLocation options if you filter them based on selection
+    if (location && Array.isArray(location)) {
+      const newPick = location
+        .filter((item) => !values.pick_location || String(item.id) !== String(values.pick_location))
+        .map(toLocationOption);
+      const newDrop = location
+        .filter((item) => !values.drop_location || String(item.id) !== String(values.drop_location))
+        .map(toLocationOption);
+      setPickLocation(newPick);
+      setDropLocation(newDrop);
     }
-    setDropLocation(updateLoc);
-  };
+  }, [location, values, toLocationOption]);
 
-  const handleDroppingChange = (selectOption) => {
-    setValues({ ...values, drop_location: selectOption.id });
-
-    const searchData = {
-      dropLocation: selectOption.id,
-      journeydate: searchInfo?.journeydate,
-      pickLocation: searchInfo?.pickLocation,
-      returnDate: searchInfo?.returnDate,
-    };
-
-    localStorage.setItem("searchInfo", JSON.stringify(searchData));
-
-    let updateLoc = [];
-    for (var i = 0; i < location.length; i++) {
-      if (selectOption.id == location[i]?.id) {
-      } else {
-        updateLoc.push({
-          value: location[i]?.name,
-          label: location[i]?.name,
-          id: location[i]?.id,
-        });
-      }
-    }
-    setPickLocation(updateLoc);
-  };
-
-  const handleSubmit = async (e) => {
+  const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
 
-    // Remove all old localstoreage data
+    await releaseIncompleteBookingHolds();
+
+    dispatch(clearBusSearchError());
     dispatch(regularBookingInformation(" "));
     dispatch(updateFareSummery(null));
-    localStorage.removeItem("bookingInfo");
-    localStorage.removeItem("searchInfo");
-    localStorage.removeItem("returnFirstJourneyInfo");
-    localStorage.removeItem("journeyInfo");
 
-    localStorage.removeItem("discount");
-    localStorage.removeItem("regular");
-    localStorage.removeItem("return");
-    localStorage.removeItem("bookingInfoTax");
-    localStorage.removeItem("journeyInfoTax");
-    localStorage.removeItem("subtripId");
-    localStorage.removeItem("passengerInformation");
+    prepareNewSearchCache();
 
-    // localStorage.clear();
-
-    const formData = new FormData();
-    const pickLocation = location.find(
-      (item) => item.id === values.pick_location
+    const locList = Array.isArray(location) ? location : [];
+    const pickLocation = locList.find(
+      (item) => String(item.id) === String(values.pick_location)
     );
-    const dropLocation = location.find(
-      (item) => item.id === values.drop_location
+    const dropLocation = locList.find(
+      (item) => String(item.id) === String(values.drop_location)
     );
 
+    // Validation checks
     if (!pickLocation?.id && !dropLocation?.id) {
       toast.error(
-        "Please select your pick up point and Please select your destination"
+        localLanguageData?.search_form_error_select_both[webSettingData?.language] ||
+        "Please select both pickup and destination locations"
       );
       return;
     } else if (pickLocation?.id === dropLocation?.id) {
-      toast.error("Boarding point and destination must not be the same");
+      toast.error(
+        localLanguageData?.search_form_error_same_location[
+        webSettingData?.language
+        ] || "Pickup and destination cannot be the same"
+      );
       return;
     } else if (!pickLocation?.id) {
-      toast.error("Please select your pick up point");
+      toast.error(
+        localLanguageData?.search_form_error_select_pickup[
+        webSettingData?.language
+        ] || "Please select pickup location"
+      );
       return;
     } else if (!dropLocation?.id) {
-      toast.error("Please select your destination");
+      toast.error(
+        localLanguageData?.search_form_error_select_destination[
+        webSettingData?.language
+        ] || "Please select destination location"
+      );
       return;
     } else if (!journyStartDate) {
-      toast.error("Please select your journey date");
+      toast.error(
+        localLanguageData?.search_form_error_select_date[webSettingData?.language] ||
+        "Please select journey date"
+      );
       return;
     }
 
-    formData.append("pick_location_id", pickLocation?.id);
-    formData.append("drop_location_id", dropLocation?.id);
-    formData.append("journeydate", dateForm(journyStartDate));
+    // Always use ISO format for dates
+    const journeyDateISO = dayjs(journyStartDate).format("YYYY-MM-DD");
+    const returnDateISO =
+      tripType === "round_trip" && journyReturnDate
+        ? dayjs(journyReturnDate).format("YYYY-MM-DD")
+        : "";
 
+    if (tripType === "round_trip" && !returnDateISO) {
+      toast.error(
+        localLanguageData?.search_form_error_select_date?.[lang] ||
+          "Please select return date"
+      );
+      return;
+    }
+
+    // Prepare search info — IDs for booking; localized names for display only
     const searchInfo = {
       pickLocation: pickLocation?.id,
       dropLocation: dropLocation?.id,
-      journeydate: dateForm(journyStartDate),
-      returnDate: dateForm(journyReturnDate),
+      pickLocationName: locationDisplayName(pickLocation),
+      dropLocationName: locationDisplayName(dropLocation),
+      journeydate: journeyDateISO,
+      returnDate: returnDateISO,
+      tripType,
     };
+
+    // Update search info in Redux and localStorage
     dispatch(SearchInfoStore(searchInfo));
     localStorage.setItem("searchInfo", JSON.stringify(searchInfo));
-
-    if (searchInfo?.journeydate === searchInfo?.returnDate) {
-      toast.error("journey date and return date must not be the same");
-      return;
-    }
-
-    const response = await fetch(
-      `${process.env.REACT_APP_API_MODULE_DOMAIN}/triplist`,
-      {
-        method: "POST",
-        body: formData,
+    // New OD search must not keep a previous route's coupon (e.g. SHARM10).
+    try {
+      const storedDiscount = JSON.parse(localStorage.getItem("discount") || "null");
+      if (storedDiscount && storedDiscount.source !== "round_trip") {
+        localStorage.removeItem("discount");
+        window.dispatchEvent(new Event("discountUpdated"));
       }
-    );
-    const result = await response.json();
-
-    if (result.status === "success") {
-      dispatch(addBusName(result.data));
-      console.log("new data", result.data);
-      setFilterBus(result.data);
-      history.push("/booking");
-    } else {
-      dispatch(addBusName(null));
-
-      toast.error(`${result?.message}`);
+    } catch {
+      localStorage.removeItem("discount");
     }
-  };
+
+    setSearching(true);
+    try {
+      if (!process.env.REACT_APP_API_MODULE_DOMAIN) {
+        toast.error(
+          localLanguageData?.api_configuration_error?.[lang] ||
+            "API configuration error. Please contact support."
+        );
+        return;
+      }
+
+      const { ok, data, raw, response } = await postTriplist({
+        pickLocationId: pickLocation?.id,
+        dropLocationId: dropLocation?.id,
+        journeyDate: journeyDateISO,
+        returnDate: returnDateISO || undefined,
+        lang,
+      });
+
+      if (!response?.ok) {
+        throw new Error(`HTTP error! status: ${response?.status}`);
+      }
+
+      if (ok) {
+        const trips = Array.isArray(data) ? data : [];
+        dispatch(addBusName(trips));
+        setFilterBus(trips);
+        dispatch(clearBusSearchError());
+
+        history.push("/booking");
+      } else {
+        dispatch(addBusName([]));
+        setFilterBus([]);
+        dispatch(
+          addError({
+            message:
+              raw?.message ||
+              localLanguageData?.search_form_error_no_buses?.[
+                webSettingData?.language
+              ] ||
+              "No buses found for the selected route and date",
+          })
+        );
+        toast.error(
+          raw?.message ||
+          localLanguageData?.search_form_error_no_buses[
+          webSettingData?.language
+          ] ||
+          "No buses found for the selected route and date"
+        );
+        history.push("/booking");
+      }
+    } catch (error) {
+      dispatch(addBusName([]));
+      setFilterBus([]);
+
+      // Show specific error messages based on error type
+      if (error.message.includes("Failed to fetch")) {
+        toast.error(
+          localLanguageData?.payment_network_error?.[lang] ||
+            "Network error. Please check your internet connection and try again."
+        );
+      } else if (error.message.includes("HTTP error")) {
+        toast.error(
+          localLanguageData?.common_server_error_try_later?.[lang] ||
+            "Server error. Please try again later."
+        );
+      } else {
+        toast.error(
+          localLanguageData?.search_form_error_general[webSettingData?.language] ||
+          "An error occurred while searching for buses. Please try again."
+        );
+      }
+    } finally {
+      setSearching(false);
+    }
+  }, [dispatch, history, journyReturnDate, journyStartDate, localLanguageData, lang, location, setFilterBus, values, webSettingData, tripType]);
+
+  const handleTripTypeChange = useCallback((nextType) => {
+    setTripType(nextType);
+    if (nextType !== "round_trip") {
+      setJournyReturnDate("");
+    }
+  }, []);
 
   return (
     <>
       <Form onSubmit={handleSubmit}>
-        {!isHome ? (
-          // for home page
-          <>
-            <ExchangePhoto
-              headercolor={webSettingData?.buttoncolor}
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
-              />
+        <TripTypeRow isRTL={isRTL}>
+          <TripTypeLabel>
+            {getSearchLabel("search_trip_type_label", "Trip type")}
+          </TripTypeLabel>
+          <TripTypeOption
+            type="button"
+            $active={tripType === "one_way"}
+            $color={themeColor}
+            onClick={() => handleTripTypeChange("one_way")}
+          >
+            {getSearchLabel("search_trip_type_one_way", "One way")}
+          </TripTypeOption>
+          <TripTypeOption
+            type="button"
+            $active={tripType === "round_trip"}
+            $color={themeColor}
+            onClick={() => handleTripTypeChange("round_trip")}
+          >
+            {getSearchLabel("search_trip_type_round_trip", "Round trip")}
+          </TripTypeOption>
+          <TripTypeOption
+            type="button"
+            $active={tripType === RETURN_LATER_TRIP_TYPE}
+            $color={themeColor}
+            onClick={() => handleTripTypeChange(RETURN_LATER_TRIP_TYPE)}
+            title={getSearchLabel(
+              "return_later_option_hint",
+              "Pay for both legs now; choose return date after travel."
+            )}
+          >
+            {getSearchLabel(
+              "search_trip_type_return_later",
+              "Round trip – return later"
+            )}
+          </TripTypeOption>
+        </TripTypeRow>
+        <InnerForm>
+          {/* From Segment */}
+          <Segment isRTL={isRTL}>
+            <SegmentIcon><FaBus /></SegmentIcon>
+            <SegmentContent>
+              <SegmentLabel>{localLanguageData?.search_form_from_input?.[webSettingData?.language] || "From"}</SegmentLabel>
+              <SegmentBody>
+                <ThemeSelect
+                  searchable
+                  plain
+                  isRTL={isRTL}
+                  themeColor={themeColor}
+                  name="pick-location"
+                  placeholder={getSearchLabel("search_placeholder_origin", "Select Origin")}
+                  options={toSelectOptions(pickLocation)}
+                  value={values.pick_location ? String(values.pick_location) : ""}
+                  onChange={handleBoardingChange}
+                />
+              </SegmentBody>
+            </SegmentContent>
+
+            <ExchangePhoto isRTL={isRTL} onClick={handleSwapLocations}>
+              <FaExchangeAlt />
             </ExchangePhoto>
-            <InnerForm>
-              <Location>
-                <SearchLocation
-                  styles={cursorStyles}
-                  placeholder={
-                    languageData?.search_form_from_input[
-                    webSettingData?.language
-                    ]
-                  }
-                  options={pickLocation}
-                  value={pickLocation[getPicLocation(pickLocation, values)]}
-                  onChange={handleBoardingChange}
-                  ref={locationRef}
-                  components={{
-                    DropdownIndicator: () => null,
-                    IndicatorSeparator: () => null,
-                  }}
-                />
-                <SearchLocation
-                  styles={cursorStyles}
-                  placeholder={
-                    languageData?.search_form_to_input[webSettingData?.language]
-                  }
-                  options={dropLocation}
-                  value={dropLocation[getDropLocation(dropLocation, values)]}
-                  onChange={handleDroppingChange}
-                  components={{
-                    DropdownIndicator: () => null,
-                    IndicatorSeparator: () => null,
-                  }}
-                />
-              </Location>
+          </Segment>
 
-              <Date>
-                <JourneyDate>
-                  <DateText>
-                    {
-                      languageData?.search_form_start_date[
-                      webSettingData?.language
-                      ]
-                    }
-                  </DateText>
+          {/* To Segment */}
+          <Segment isRTL={isRTL}>
+            <SegmentIcon><FaBus /></SegmentIcon>
+            <SegmentContent>
+              <SegmentLabel>{localLanguageData?.search_form_to_input?.[webSettingData?.language] || "To"}</SegmentLabel>
+              <SegmentBody>
+                <ThemeSelect
+                  searchable
+                  plain
+                  isRTL={isRTL}
+                  themeColor={themeColor}
+                  name="drop-location"
+                  placeholder={getSearchLabel("search_placeholder_destination", "Select Destination")}
+                  options={toSelectOptions(dropLocation)}
+                  value={values.drop_location ? String(values.drop_location) : ""}
+                  onChange={handleDroppingChange}
+                />
+              </SegmentBody>
+            </SegmentContent>
+          </Segment>
+
+          {/* Date of Journey Segment */}
+          <Segment $date isRTL={isRTL}>
+            <SegmentIcon><FaCalendarAlt /></SegmentIcon>
+            <SegmentContent>
+              <SegmentLabel>{localLanguageData?.search_form_start_date?.[webSettingData?.language] || "Date of Journey"}</SegmentLabel>
+              <SegmentBody>
+                <SearchFormDatePickerShell>
                   <Calendar
                     onChange={setJournyStartDate}
                     value={journyStartDate}
                     clearIcon={null}
-                    dateFormat="MM/dd/yyyy"
-                    minDate={moment().toDate()}
+                    calendarIcon={null}
+                    format="dd/MM/yyyy"
+                    minDate={dayjs().toDate()}
+                    locale={datePickerLocale}
+                    calendarType="ISO 8601"
+                    dayPlaceholder={dayDatePlaceholder}
+                    monthPlaceholder={monthDatePlaceholder}
+                    yearPlaceholder={yearDatePlaceholder}
                   />
-                </JourneyDate>
-                <ReturnDate>
-                  <DateText>
-                    {
-                      languageData?.search_form_retrurn_date[
-                      webSettingData?.language
-                      ]
-                    }
-                  </DateText>
-                  <Calendar
-                    onChange={setJournyReturnDate}
-                    valueDefault={journyStartDate}
-                    value={journyReturnDate}
-                    clearIcon={null}
-                    dateFormat="MM/dd/yyyy"
-                    minDate={journyStartDate}
-                    dayPlaceholder="dd"
-                    monthPlaceholder="mm"
-                    yearPlaceholder="yyyy"
-                  />
-                </ReturnDate>
-              </Date>
-            </InnerForm>
-            <SearchBtnArea>
-              <SearchBtn
-                searchbtnbgcolor={webSettingData?.buttoncolor}
-                searchbtnbghvcolor={webSettingData?.buttoncolorhover}
-                btntextcolor={webSettingData?.buttontextcolor}
-                type="submit"
-              >
-                {languageData?.search_form_button[webSettingData?.language]}
-              </SearchBtn>
-            </SearchBtnArea>
-          </>
-        ) : (
-          <div>
-            {/* for booking page */}
-            <BookingPageExchangePhoto src={exchangePhoto} alt="exchangePhoto" />
-            <BookingPageInnerForm>
-              <BookingPageLocation>
-                <SearchLocation
-                  styles={cursorStyles}
-                  placeholder={
-                    languageData?.search_form_from_input[
-                    webSettingData?.language
-                    ]
-                  }
-                  options={pickLocation}
-                  value={pickLocation[getPicLocation(pickLocation, values)]}
-                  onChange={handleBoardingChange}
-                  components={{
-                    DropdownIndicator: () => null,
-                    IndicatorSeparator: () => null,
-                  }}
-                />
-                <SearchLocation
-                  styles={cursorStyles}
-                  placeholder={
-                    languageData?.search_form_to_input[webSettingData?.language]
-                  }
-                  options={dropLocation}
-                  value={dropLocation[getDropLocation(dropLocation, values)]}
-                  onChange={handleDroppingChange}
-                  components={{
-                    DropdownIndicator: () => null,
-                    IndicatorSeparator: () => null,
-                  }}
-                />
-              </BookingPageLocation>
+                </SearchFormDatePickerShell>
+              </SegmentBody>
+            </SegmentContent>
+          </Segment>
 
-              <BookingPageDate>
-                <BookingPageJourneyDate>
-                  <DateText>Depart</DateText>
-                  <Calendar
-                    onChange={setJournyStartDate}
-                    value={journyStartDate}
-                    clearIcon={null}
-                    dateFormat="MM/dd/yyyy"
-                    minDate={moment().toDate()}
-                  />
-                </BookingPageJourneyDate>
-                <BookingPageReturnDate>
-                  <DateText>Return (Optional)</DateText>
-                  <Calendar
-                    onChange={setJournyReturnDate}
-                    value={journyReturnDate}
-                    clearIcon={null}
-                    dateFormat="MM/dd/yyyy"
-                    minDate={journyStartDate}
-                    valueDefault={null}
-                    dayPlaceholder="dd"
-                    monthPlaceholder="mm"
-                    yearPlaceholder="yyyy"
-                  />
-                </BookingPageReturnDate>
-              </BookingPageDate>
+          {/* Return Date Segment — only for normal round trip (pick return now) */}
+          {showReturnDate ? (
+            <Segment $date isRTL={isRTL}>
+              <SegmentIcon><FaCalendarAlt /></SegmentIcon>
+              <SegmentContent>
+                <SegmentLabel>{localLanguageData?.search_form_retrurn_date?.[webSettingData?.language] || "Return Date"}</SegmentLabel>
+                <SegmentBody>
+                  <SearchFormDatePickerShell>
+                    <Calendar
+                      onChange={setJournyReturnDate}
+                      value={journyReturnDate}
+                      clearIcon={null}
+                      calendarIcon={null}
+                      format="dd/MM/yyyy"
+                      calendarType="ISO 8601"
+                      minDate={journyStartDate}
+                      dayPlaceholder={dayDatePlaceholder}
+                      monthPlaceholder={monthDatePlaceholder}
+                      yearPlaceholder={yearDatePlaceholder}
+                      locale={datePickerLocale}
+                    />
+                  </SearchFormDatePickerShell>
+                </SegmentBody>
+              </SegmentContent>
+            </Segment>
+          ) : null}
 
-              <BookingPageSearchBtn
-                searchbtnbgcolor={webSettingData?.buttoncolor}
-                searchbtnbghvcolor={webSettingData?.buttoncolorhover}
-                btntextcolor={webSettingData?.buttontextcolor}
-                type="submit"
-              >
-                {
-                  languageData?.search_form_button_booking_page[
-                  webSettingData?.language
-                  ]
-                }
-              </BookingPageSearchBtn>
-            </BookingPageInnerForm>
-          </div>
-        )}
+          {/* Search Button Area (Overlapping) */}
+          <SearchBtnArea>
+            <SearchBtn
+              type="submit"
+              disabled={searching}
+              searchbtnbgcolor={webSettingData?.buttoncolor}
+              searchbtnbghvcolor={webSettingData?.buttoncolorhover}
+            >
+              <FaSearch size={18} />
+              {searching
+                ? (localLanguageData?.booking_page_searching_buses?.[webSettingData?.language] || "Searching...")
+                : (localLanguageData?.search_form_button?.[webSettingData?.language] || "find tickets")}
+            </SearchBtn>
+          </SearchBtnArea>
+        </InnerForm>
       </Form>
+      {searching ? (
+        <SearchOverlay role="status" aria-live="polite">
+          <div>
+            <Lottie animationData={busAnimation} loop style={{ width: 220, height: 180 }} aria-hidden />
+            <h4>
+              {localLanguageData?.booking_page_searching_buses?.[webSettingData?.language] || "Searching for the best buses..."}
+            </h4>
+          </div>
+        </SearchOverlay>
+      ) : null}
     </>
   );
-};
+});
+
+SearchForm.displayName = 'SearchForm';
 
 export default SearchForm;

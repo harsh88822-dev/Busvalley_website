@@ -11,8 +11,11 @@ import {
 } from "../../../helpers";
 import languageData from "../../../lib/lang.config.json";
 import Advertisment from "../Advertisment";
+import CheckoutWalletCard from "../CheckoutWalletCard";
 import FareSummery from "../FareSummery";
 import PromoCode from "../PromoCode";
+import { ApplyButton } from "../PromoCode/PromoCode.styles";
+import { useRTLContext } from "../../RTLProvider";
 import {
   Card,
   CheckBoxUl,
@@ -27,6 +30,42 @@ import {
   RightWrapper,
   Text,
 } from "./SideBar.styles.js";
+
+const COMPANY_API = `${process.env.REACT_APP_API_MODULE_DOMAIN}/company`;
+// Construct public base URL from API domain (replace /modules/api/v1 with /public)
+const COMPANY_LOGO_BASE = process.env.REACT_APP_API_MODULE_DOMAIN
+  ? process.env.REACT_APP_API_MODULE_DOMAIN.replace('/modules/api/v1', '') + '/public/'
+  : '';
+
+// Static filter options (English values for filtering logic)
+const STATIC_BUS_TYPES = [
+  "Hiace new design",
+  "Hiace old design",
+  "Coaster",
+  "Double decker bus",
+  "Mani bus (33)",
+  "Normal bus",
+];
+const STATIC_CATEGORY_TYPES = ["Elite", "Business", "VIP", "Economy", "Luxury"];
+
+// Language key mappings for bus types
+const BUS_TYPE_LANG_KEYS = {
+  "Hiace new design": "side_bar_bus_type_hiace_new",
+  "Hiace old design": "side_bar_bus_type_hiace_old",
+  "Coaster": "side_bar_bus_type_coaster",
+  "Double decker bus": "side_bar_bus_type_double_decker",
+  "Mani bus (33)": "side_bar_bus_type_mani",
+  "Normal bus": "side_bar_bus_type_normal",
+};
+
+// Language key mappings for category types
+const CATEGORY_TYPE_LANG_KEYS = {
+  "Elite": "side_bar_category_elite",
+  "Business": "side_bar_category_business",
+  "VIP": "side_bar_category_vip",
+  "Economy": "side_bar_category_economy",
+  "Luxury": "side_bar_category_luxury",
+};
 
 const SideBar = ({
   rangeValue,
@@ -46,19 +85,95 @@ const SideBar = ({
   setDiscountValue,
   subTripid,
   setSubtripid,
-  busTypesArray,
-  setBusTypesArray,
   departureArray,
   setDepartureArray,
   arrivalArray,
   setArrivalArray,
+  handlePayNow, // new prop for payment handler
+  validationStatus, // new prop for validation status
+  setFilterBus,
+  busLists,
+  hideCheckoutAd, // suppress checkout ad (shown above footer on mobile instead)
 }) => {
-  const { webSettingData, busLists } = useSelector((state) => state.busLists);
-  const [departure, setDeparture] = useState([]);
-  const [arrival, setArrival] = useState([]);
+  const { webSettingData } = useSelector((state) => state.busLists);
+  const { isRTL } = useRTLContext();
+  const [companyList, setCompanyList] = useState([]);
+  const [selectedCompanies, setSelectedCompanies] = useState([]);
+  const [selectedBusTypes, setSelectedBusTypes] = useState([]);
+  const [selectedCategories, setSelectedCategories] = useState([]);
+  // REMOVE dynamic busTypes/categories state
   const [advertisment, setAdvertisment] = useState(null);
   const history = useHistory();
   const isBooking = history.location.pathname === "/booking";
+
+  // Define min and max values for the slider
+  const MIN_VALUE = 100;
+  const MAX_VALUE = 3000;
+
+  // Invert the range values for RTL
+  const invertRangeValue = (value) => ({
+    min: MAX_VALUE - value.max + MIN_VALUE,
+    max: MAX_VALUE - value.min + MIN_VALUE,
+  });
+
+  // Convert inverted values back to original for parent component
+  const revertRangeValue = (value) => ({
+    min: MAX_VALUE - value.max + MIN_VALUE,
+    max: MAX_VALUE - value.min + MIN_VALUE,
+  });
+
+  // Fetch company list
+  useEffect(() => {
+    fetch(COMPANY_API)
+      .then((res) => res.json())
+      .then((result) => {
+        // Filter out companies with status === 0
+        const filteredCompanies = (result?.companyList || []).filter(
+          (company) => company.status !== 0 && company.status !== "0"
+        );
+        setCompanyList(filteredCompanies);
+      })
+      .catch((error) => {
+        console.error("Error loading companies:", error);
+        setCompanyList([]);
+      });
+  }, []);
+
+  // REMOVE dynamic extraction useEffect for busTypes/categories
+
+  // Filtering logic
+  useEffect(() => {
+    if (!busLists || !Array.isArray(busLists)) return;
+    let filtered = busLists;
+    if (selectedCompanies.length > 0) {
+      filtered = filtered.filter((bus) =>
+        selectedCompanies.includes(bus.companyId)
+      );
+    }
+    if (selectedBusTypes.length > 0) {
+      filtered = filtered.filter((bus) =>
+        selectedBusTypes.includes(bus.trip_bus_types)
+      );
+    }
+    if (selectedCategories.length > 0) {
+      filtered = filtered.filter((bus) =>
+        selectedCategories.includes(bus.trip_category)
+      );
+    }
+    // Price range filter (if needed)
+    filtered = filtered.filter(
+      (bus) =>
+        bus.adult_fair >= rangeValue.min && bus.adult_fair <= rangeValue.max
+    );
+    setFilterBus(filtered);
+  }, [
+    selectedCompanies,
+    selectedBusTypes,
+    selectedCategories,
+    rangeValue,
+    busLists,
+    setFilterBus,
+  ]);
 
   useEffect(() => {
     fetch(`${process.env.REACT_APP_API_MODULE_DOMAIN}/adds`)
@@ -71,13 +186,11 @@ const SideBar = ({
       getMaxValue(busLists) !== undefined &&
       getMinValue(busLists) !== undefined
     ) {
-      setRangeValue({
-        min: Number(getMinValue(busLists)),
-        max: Number(getMaxValue(busLists)),
-      });
+      const min = Number(getMinValue(busLists));
+      const max = Number(getMaxValue(busLists));
+      setRangeValue({ min, max });
     }
   }, []);
-
 
   const bookingAdvertisement = advertisment?.find(
     (item) => item?.pagename === "ticket"
@@ -86,145 +199,41 @@ const SideBar = ({
     (item) => item?.pagename === "checkout"
   );
 
-  useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_MODULE_DOMAIN}/filters/departures`)
-      .then((res) => res.json())
-      .then((data) => {
-        setDeparture(data.data);
-      });
-
-    fetch(`${process.env.REACT_APP_API_MODULE_DOMAIN}/filters/arrivals`)
-      .then((res) => res.json())
-      .then((data) => setArrival(data.data));
-  }, []);
-
-  const handleBusTypeChange = (e) => {
-    const value = e.target.id;
-    if (e.target.checked === true) {
-      setBusTypes([...busTypes, value]);
-      // console.log("busTypes :-", [...busTypes, value]);
-      getFilteredBusLists([...busTypes, value]);
-    } else if (e.target.checked === false) {
-      const newList = busTypes.filter((item) => item !== value);
-      setBusTypes(newList);
-      // console.log("newList :-", newList);
-      getFilteredBusLists(newList);
-    }
-  };
-
-  const handleDepartureChange = (e) => {
-    const isChecked = e.target.value.split("-");
-    if (e.target.checked === true) {
-      setDepartureDuration([
-        ...departureDuration,
-        {
-          start: convertTime12to24(isChecked[0]),
-          end: convertTime12to24(isChecked[1]),
-        },
-      ]);
-    } else if (e.target.checked === false) {
-      const newList = departureDuration.filter(
-        (item) =>
-          convertTime12to24(item.start) !== convertTime12to24(isChecked[0]) &&
-          convertTime12to24(item.end) !== convertTime12to24(isChecked[1])
-      );
-      setDepartureDuration(newList);
-    }
-  };
-
-  const handleArrivalChange = (e) => {
-    const isChecked = e.target.value.split("-");
-
-    if (e.target.checked === true) {
-      setArrivalDuration([
-        ...arrivalDuration,
-        {
-          start: convertTime12to24(isChecked[0]),
-          end: convertTime12to24(isChecked[1]),
-        },
-      ]);
-    } else if (e.target.checked === false) {
-      const newList = arrivalDuration.filter(
-        (item) =>
-          convertTime12to24(item.start) !== convertTime12to24(isChecked[0]) &&
-          convertTime12to24(item.end) !== convertTime12to24(isChecked[1])
-      );
-      setArrivalDuration(newList);
-    }
-  };
-
-  useEffect(() => {
-    if (typeof setBusTypesArray === "function") {
-      setBusTypesArray(
-        compareTime({
-          busType: true,
-          arrivalTime: false,
-          departureTime: false,
-          filterBus,
-          durationArray: busTypes,
-        })
-      );
-    }
-  }, [busTypes]);
-
-  useEffect(() => {
-    if (typeof setDepartureArray === "function") {
-      setDepartureArray(
-        compareTime({
-          busType: false,
-          arrivalTime: false,
-          departureTime: true,
-          filterBus,
-          durationArray: departureDuration,
-        })
-      );
-    }
-  }, [departureDuration]);
-
-  useEffect(() => {
-    if (typeof setArrivalArray === "function") {
-      setArrivalArray(
-        compareTime({
-          busType: false,
-          arrivalTime: true,
-          departureTime: false,
-          filterBus,
-          durationArray: arrivalDuration,
-        })
-      );
-    }
-  }, [arrivalDuration]);
-
-  const unCkeckAll = () => {
-    [...document.querySelectorAll(".form-check-input")].map((input) => {
-      if (input.checked) {
-        input.checked = !input.checked;
-      }
-      return null;
-    });
-  };
-
+  // Reset filters
   const getReset = () => {
-    setRangeValue({
-      min: 300,
-      max: 3000,
-    });
-
-    const newList = [];
-    setBusTypes(newList);
-    setDepartureDuration(newList);
-    setArrivalDuration(newList);
-    unCkeckAll();
-
+    setSelectedCompanies([]);
+    setSelectedBusTypes([]);
+    setSelectedCategories([]);
+    setRangeValue({ min: 300, max: 3000 });
     history.push("/booking");
+  };
+
+  // Handlers
+  const handleCompanyChange = (e) => {
+    const value = e.target.value;
+    setSelectedCompanies((prev) =>
+      e.target.checked ? [...prev, value] : prev.filter((id) => id !== value)
+    );
+  };
+  const handleBusTypeChange = (e) => {
+    const value = e.target.value;
+    setSelectedBusTypes((prev) =>
+      e.target.checked ? [...prev, value] : prev.filter((id) => id !== value)
+    );
+  };
+  const handleCategoryChange = (e) => {
+    const value = e.target.value;
+    setSelectedCategories((prev) =>
+      e.target.checked ? [...prev, value] : prev.filter((id) => id !== value)
+    );
   };
 
   return (
     <>
       {isBooking ? (
-        <Container>
-          <Range>
-            <Text>
+        <Container isRTL={isRTL}>
+          <Range isRTL={isRTL}>
+            <Text isRTL={isRTL}>
               <span>
                 {
                   languageData?.side_bar_price_range_start[
@@ -240,115 +249,163 @@ const SideBar = ({
                 }
               </span>
             </Text>
-            <Form>
+            <Form
+              className={
+                rangeValue.min === rangeValue.max ? "input-range--overlap" : ""
+              }
+              isRTL={isRTL}
+            >
               <InputRange
-                maxValue={3000}
-                minValue={100}
+                maxValue={MAX_VALUE}
+                minValue={MIN_VALUE}
                 formatLabel={(value) =>
-                  `${webSettingData?.currency_code} ${value}`
+                  `${webSettingData?.currency_code || 'EGP'} ${isRTL ? MAX_VALUE - value + MIN_VALUE : value}`
                 }
-                value={rangeValue}
-                onChange={(value) => setRangeValue(value)}
-                onChangeComplete={(value) => console.log("value", value)}
+                value={isRTL ? invertRangeValue(rangeValue) : rangeValue}
+                onChange={(value) =>
+                  setRangeValue(isRTL ? revertRangeValue(value) : value)
+                }
+                onChangeComplete={(value) => {
+                  // Handle value change
+                }}
               />
             </Form>
           </Range>
-          {/* end range area */}
 
-          <Card>
-            <InnerCard>
-              <Header>
+          {/* Company Name Filter */}
+          <Card isRTL={isRTL}>
+            <InnerCard isRTL={isRTL}>
+              <Header isRTL={isRTL}>
+                {
+                  languageData?.side_bar_company_name_title[
+                  webSettingData?.language
+                  ]
+                }
+              </Header>
+              <CheckBoxUl isRTL={isRTL}>
+                {companyList.map((company) => (
+                  <CommonNavItem key={company.id} isRTL={isRTL} style={{ alignItems: 'center' }}>
+                    <Input
+                      type="checkbox"
+                      className="form-check-input"
+                      value={company.id}
+                      checked={selectedCompanies.includes(company.id)}
+                      onChange={handleCompanyChange}
+                      isRTL={isRTL}
+                    />
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        width: 32,
+                        height: 32,
+                        flexShrink: 0,
+                        borderRadius: "8px",
+                        overflow: "hidden",
+                        marginRight: isRTL ? 0 : 12,
+                        marginLeft: isRTL ? 12 : 0,
+                        background: "#f9fafb",
+                        border: "1px solid #f3f4f6"
+                      }}
+                    >
+                      {company.logo ? (
+                        <img
+                          src={COMPANY_LOGO_BASE + company.logo}
+                          alt={company.name}
+                          style={{ width: "100%", height: "100%", objectFit: "contain", padding: "2px" }}
+                        />
+                      ) : (
+                        <div style={{ fontSize: '10px', color: '#9ca3af', fontWeight: 'bold' }}>
+                          {company.name?.substring(0, 2).toUpperCase()}
+                        </div>
+                      )}
+                    </div>
+                    <CommonLabel
+                      htmlFor={company.id}
+                      isRTL={isRTL}
+                      style={{
+                        margin: 0,
+                        flex: 1,
+                        cursor: 'pointer',
+                        fontSize: '14px',
+                        fontWeight: '500',
+                        color: '#374151'
+                      }}
+                    >
+                      {company.name}
+                    </CommonLabel>
+                  </CommonNavItem>
+                ))}
+              </CheckBoxUl>
+            </InnerCard>
+          </Card>
+
+          {/* Bus Type Filter */}
+          <Card isRTL={isRTL}>
+            <InnerCard isRTL={isRTL}>
+              <Header isRTL={isRTL}>
                 {
                   languageData?.side_bar_bus_types_title[
                   webSettingData?.language
                   ]
                 }
               </Header>
-              <CheckBoxUl>
-                {fleet.length &&
-                  fleet.map((item) => (
-                    <CommonNavItem key={item.id}>
-                      <Input
-                        type="checkbox"
-                        className="form-check-input"
-                        id={item.id}
-                        name="vehicle1"
-                        value={item.type}
-                        onChange={(e) => handleBusTypeChange(e)}
-                      />
-                      <CommonLabel htmlFor={item.id}>{item.type}</CommonLabel>
-                    </CommonNavItem>
-                  ))}
+              <CheckBoxUl isRTL={isRTL}>
+                {STATIC_BUS_TYPES.map((type) => (
+                  <CommonNavItem key={type} isRTL={isRTL}>
+                    <Input
+                      type="checkbox"
+                      className="form-check-input"
+                      value={type}
+                      checked={selectedBusTypes.includes(type)}
+                      onChange={handleBusTypeChange}
+                      isRTL={isRTL}
+                    />
+                    <CommonLabel htmlFor={type} isRTL={isRTL}>
+                      {languageData?.[BUS_TYPE_LANG_KEYS[type]]?.[webSettingData?.language] || type}
+                    </CommonLabel>
+                  </CommonNavItem>
+                ))}
               </CheckBoxUl>
             </InnerCard>
           </Card>
-          {/* end bustype */}
 
-          <Card>
-            <InnerCard>
-              <Header>
+          {/* Category Type Filter */}
+          <Card isRTL={isRTL}>
+            <InnerCard isRTL={isRTL}>
+              <Header isRTL={isRTL}>
                 {
-                  languageData?.side_bar_departure_time_title[
+                  languageData?.side_bar_category_type_title[
                   webSettingData?.language
                   ]
                 }
               </Header>
-              <CheckBoxUl>
-                {departure.length &&
-                  departure.map((item) => (
-                    <CommonNavItem key={item.id}>
-                      <Input
-                        type="checkbox"
-                        className="form-check-input"
-                        id={item.detail}
-                        name="departure"
-                        value={item.detail}
-                        onChange={(e) => handleDepartureChange(e)}
-                      />
-                      <CommonLabel htmlFor={item.detail}>
-                        {item.detail}
-                      </CommonLabel>
-                    </CommonNavItem>
-                  ))}
-              </CheckBoxUl>
-            </InnerCard>
-          </Card>
-          {/* end departure time */}
-
-          <Card>
-            <Header>
-              {
-                languageData?.side_bar_arrival_times_title[
-                webSettingData?.language
-                ]
-              }
-            </Header>
-            <CheckBoxUl>
-              {arrival.length &&
-                arrival.map((item) => (
-                  <CommonNavItem key={item.id}>
+              <CheckBoxUl isRTL={isRTL}>
+                {STATIC_CATEGORY_TYPES.map((cat) => (
+                  <CommonNavItem key={cat} isRTL={isRTL}>
                     <Input
                       type="checkbox"
-                      id={item.detail}
                       className="form-check-input"
-                      name="arrival"
-                      value={item.detail}
-                      onChange={(e) => handleArrivalChange(e)}
+                      value={cat}
+                      checked={selectedCategories.includes(cat)}
+                      onChange={handleCategoryChange}
+                      isRTL={isRTL}
                     />
-                    <CommonLabel htmlFor={item.detail}>
-                      {item.detail}
+                    <CommonLabel htmlFor={cat} isRTL={isRTL}>
+                      {languageData?.[CATEGORY_TYPE_LANG_KEYS[cat]]?.[webSettingData?.language] || cat}
                     </CommonLabel>
                   </CommonNavItem>
                 ))}
-            </CheckBoxUl>
+              </CheckBoxUl>
+            </InnerCard>
           </Card>
-          {/* end arrival time */}
 
           <Advertisment advertisement={bookingAdvertisement} />
-          {/* end add area */}
         </Container>
       ) : (
-        <RightWrapper>
+        <RightWrapper isRTL={isRTL}>
+          <CheckoutWalletCard />
           <FareSummery
             discountValue={
               discountValue?.discount ? discountValue?.discount : 0
@@ -356,11 +413,73 @@ const SideBar = ({
             subTripid={subTripid}
             setSubtripid={setSubtripid}
           />
-          {/* end summary */}
-          <PromoCode setDiscountValue={setDiscountValue} />
-          {/* end PromoCode */}
-          {/* <Advertisment advertisement={checkoutAdvertisement} /> */}
-          {/* end Advertisment */}
+          <Card isRTL={isRTL}>
+            <PromoCode setDiscountValue={setDiscountValue} />
+
+            {/* Validation Status Display */}
+            {validationStatus && (
+              <div
+                style={{
+                  marginBottom: 16,
+                  padding: 12,
+                  borderRadius: 8,
+                  backgroundColor: validationStatus.isValid
+                    ? "#d4edda"
+                    : "#f8d7da",
+                  border: `1px solid ${validationStatus.isValid ? "#c3e6cb" : "#f5c6cb"
+                    }`,
+                  color: validationStatus.isValid ? "#155724" : "#721c24",
+                }}
+              >
+                <div style={{ fontWeight: 600, marginBottom: 8 }}>
+                  {validationStatus.isValid
+                    ? (languageData?.checkout_page_all_fields_completed?.[webSettingData?.language] || "✓ All required fields completed")
+                    : (languageData?.checkout_page_required_fields_missing?.[webSettingData?.language] || "⚠ Required fields missing")}
+                </div>
+                <div style={{ fontSize: 14 }}>
+                  {(languageData?.checkout_page_fields_completed_template?.[webSettingData?.language] || "{completed} of {total} fields completed")
+                    .replace("{completed}", validationStatus.completedFields)
+                    .replace("{total}", validationStatus.totalFields)}
+                </div>
+                {!validationStatus.isValid &&
+                  validationStatus.missingFields.length > 0 && (
+                    <div style={{ fontSize: 12, marginTop: 4, opacity: 0.8 }}>
+                      {languageData?.checkout_page_missing_fields_label?.[webSettingData?.language] || "Missing:"} {validationStatus.missingFields.join(", ")}
+                    </div>
+                  )}
+              </div>
+            )}
+
+            {/* Advertisement after coupon code section - desktop only */}
+            {!hideCheckoutAd && <Advertisment advertisement={checkoutAdvertisement} />}
+
+            {/* <ApplyButton
+              type="button"
+              onClick={handlePayNow}
+              disabled={!validationStatus?.isValid}
+              btnbgcolor={
+                validationStatus?.isValid
+                  ? webSettingData?.buttoncolor
+                  : "#6c757d"
+              }
+              btnbghvcolor={
+                validationStatus?.isValid
+                  ? webSettingData?.buttoncolorhover
+                  : "#6c757d"
+              }
+              btntextcolor={webSettingData?.buttontextcolor}
+              style={{
+                width: "100%",
+                marginTop: 16,
+                opacity: validationStatus?.isValid ? 1 : 0.6,
+                cursor: validationStatus?.isValid ? "pointer" : "not-allowed",
+              }}
+            >
+              {validationStatus?.isValid
+                ? "Pay Now"
+                : "Complete Required Fields"}
+            </ApplyButton> */}
+          </Card>
         </RightWrapper>
       )}
     </>

@@ -1,4 +1,5 @@
 import { toast } from 'react-toastify';
+import languageData from '../../../lib/lang.config.json';
 import {
   addError,
   regularBookingInformation,
@@ -29,7 +30,9 @@ export const payNow = async (
     subTripid,
     journeyInfoTax,
     bookingInfoTax,
+    webSettingData,
   } = allBookingInformation;
+  const lang = webSettingData?.language || 'en';
 
   let firstNames = [],
     lastNames = [],
@@ -152,6 +155,15 @@ export const payNow = async (
           'drop_location_id',
           searchInfo.dropLocation
         );
+        
+        // Add location names for email display
+        const pickLocationName = searchInfo?.pickLocationName || 
+          (searchInfo?.pickLocation ? `Location ${searchInfo.pickLocation}` : "Pickup Location");
+        const dropLocationName = searchInfo?.dropLocationName || 
+          (searchInfo?.dropLocation ? `Location ${searchInfo.dropLocation}` : "Drop Location");
+        
+        bookingData.append('pick_location_name', pickLocationName);
+        bookingData.append('drop_location_name', dropLocationName);
 
         bookingData.append('pickstand', bookingInfo.pickstand);
         bookingData.append('dropstand', bookingInfo.dropstand);
@@ -204,7 +216,10 @@ export const payNow = async (
           localStorage.removeItem('returnFirstJourneyInfo');
           localStorage.removeItem('bookingInfo');
 
-          toast.success('Your booking has been done successfully');
+          toast.success(
+            languageData?.booking_done_success?.[lang] ||
+              'Your booking has been done successfully'
+          );
           return Promise.resolve(result2);
         }
         return Promise.reject(result2);
@@ -258,7 +273,10 @@ export const payNow = async (
         zip_code: '',
       });
 
-      toast.success('Your booking has been done successfully');
+      toast.success(
+        languageData?.booking_done_success?.[lang] ||
+          'Your booking has been done successfully'
+      );
       return Promise.resolve(result);
     }
     return Promise.reject(result);

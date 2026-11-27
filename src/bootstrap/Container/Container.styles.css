@@ -11,18 +11,13 @@
   margin-right: auto;
   margin-left: auto;
 }
-@media (min-width: 320px) {
+@media (max-width: 575px) {
   .container-sm,
   .container {
-    max-width: 300px;
-    padding-right: 0px;
-    padding-left: 0px;
-  }
-}
-@media (min-width: 420px) {
-  .container-sm,
-  .container {
-    max-width: 400px;
+    max-width: 100%;
+    padding-right: 16px;
+    padding-left: 16px;
+    box-sizing: border-box;
   }
 }
 @media (min-width: 576px) {

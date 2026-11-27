@@ -22,7 +22,7 @@ export const PaymentButton = styled(PaystackButton)`
   cursor: pointer;
   display: block;
   border: none;
-  border-radius: 3px;
+  border-radius: 12px;
 
   background: ${(props) => props.btnBgColor};
   transition: 0.4s;

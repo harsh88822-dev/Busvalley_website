@@ -5,6 +5,8 @@ import Ul from "../../../bootstrap/Ul";
 export const Facilities = styled.div`
   padding-bottom: 30px;
   font-size: 14px;
+  direction: ${props => props.isRTL ? 'rtl' : 'ltr'};
+  text-align: ${props => props.isRTL ? 'right' : 'left'};
   @media (max-width: 768px) {
     padding: 0;
   }
@@ -15,6 +17,7 @@ export const FacilitiesHeader = styled.div`
   padding: 20px 0px 10px;
   font-weight: 500;
   color: #172839;
+  text-align: ${props => props.isRTL ? 'right' : 'left'};
 `;
 
 export const FacilitiesUl = styled(Ul)`
@@ -27,9 +30,11 @@ export const FacilitiesUl = styled(Ul)`
   padding: 0;
 `;
 export const SingleFacilities = styled(NavItem)`
-  margin-right: auto;
+  margin-right: ${props => props.isRTL ? '0' : 'auto'};
+  margin-left: ${props => props.isRTL ? 'auto' : '0'};
   display: flex;
   align-items: center;
+  direction: ${props => props.isRTL ? 'rtl' : 'ltr'};
 `;
 export const FacilitiesText = styled.p`
   font-size: 14px;
@@ -38,5 +43,6 @@ export const CheckboxIcon = styled.img`
   width: 20px;
   height: 20px;
   display: block;
-  margin-right: 10px;
+  margin-right: ${props => props.isRTL ? '0' : '10px'};
+  margin-left: ${props => props.isRTL ? '10px' : '0'};
 `;

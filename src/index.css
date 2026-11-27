@@ -1,12 +1,283 @@
+/* ========================================
+   Modern Typography System
+   Font family is set dynamically from API
+   ======================================== */
+
+:root {
+  /* Font Sizes - Fluid Typography */
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.9rem + 0.45vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.55vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);
+  --text-3xl: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.8rem + 2vw, 3rem);
+  --text-5xl: clamp(3rem, 2.2rem + 3vw, 4rem);
+  
+  /* Font Weights */
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  
+  /* Line Heights */
+  --leading-tight: 1.2;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 1.75;
+  
+  /* Letter Spacing */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+  
+  /* Colors */
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  --text-light: #a0aec0;
+}
+
+/* Base Reset & Smooth Scrolling */
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
+
+#root {
+  overflow-x: hidden;
+  max-width: 100vw;
+  min-height: 100vh;
+}
+
+/* Body Styles - font-family set by API via JavaScript */
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
+  padding: 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background-color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: "Poppins", sans-serif;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Headings - inherit font from body (API controlled) */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 0.5em 0;
+  font-family: inherit;
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+/* Arabic cursive breaks when letter-spacing is applied */
+.arabic-safe-text,
+.ticket-company-name,
+[lang="ar"],
+[dir="rtl"] .arabic-safe-text {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-feature-settings: "liga" 1, "calt" 1;
+  font-variant-ligatures: normal;
+  unicode-bidi: plaintext;
+  font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, "Arial", sans-serif;
+}
+
+h1 {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-extrabold);
+}
+
+h2 {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+}
+
+h3 {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+}
+
+h4 {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+}
+
+h5 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-medium);
+}
+
+h6 {
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+}
+
+/* Paragraphs */
+p {
+  margin: 0 0 1em 0;
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* Lists */
+ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  line-height: var(--leading-relaxed);
+}
+
+/* Strong & Bold */
+strong, b {
+  font-weight: var(--font-semibold);
+}
+
+/* Small Text */
+small {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Form Elements - inherit font from body (API controlled) */
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  font-weight: var(--font-medium);
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+/* Placeholder Styles */
+::placeholder {
+  color: var(--text-light);
+  opacity: 1;
+}
+
+/* Selection Styles */
+::selection {
+  background-color: rgba(66, 153, 225, 0.3);
+  color: var(--text-primary);
+}
+
+/* Focus Styles - accessibility */
+:focus-visible {
+  outline: 2px solid rgba(66, 153, 225, 0.8);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Remove default focus outline for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Skip to main content - visible on focus for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  background: #1a1a2e;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  z-index: 10000;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid rgba(66, 153, 225, 0.8);
+  outline-offset: 2px;
+}
+
+/* Tables */
+table {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+th {
+  font-weight: var(--font-semibold);
+  text-align: left;
+}
+
+/* Code */
+code, pre {
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+/* Blockquote */
+blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--text-light);
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+/* Responsive Typography Adjustments */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* ============================================
+   Prevent iOS Safari auto-zoom on input focus
+   iOS zooms in when input font-size < 16px.
+   This overrides inputs to always be >= 16px
+   on mobile without changing the visual design.
+   ============================================ */
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select,
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="search"],
+  input[type="date"],
+  input[type="time"],
+  input[type="url"] {
+    font-size: 16px !important;
+  }
 }

@@ -1,7 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, memo } from "react";
+import { useSelector } from "react-redux";
 import android from "../../../assets/images/android.png";
 import apple from "../../../assets/images/ios-1.png";
 import Container from "../../../bootstrap/Container/";
+import languageData from "../../../lib/lang.config.json";
+import { resolveAssetUrl } from "../../../helpers/getOptimizedUrl";
 import {
   Details,
   Header,
@@ -14,31 +17,49 @@ import {
   Wrapper,
 } from "./MobileApp.styles.js";
 
-const MobileApp = () => {
-  const [appData, setAppData] = useState(null);
+const MobileApp = memo(({ appData: propAppData }) => {
+  const { webSettingData } = useSelector((state) => state.busLists);
+  const [localAppData, setLocalAppData] = useState(null);
+
+  // Use prop data if provided, otherwise fetch (avoids duplicate API call)
+  const appData = propAppData || localAppData;
 
   useEffect(() => {
+    // Only fetch if no prop data was provided
+    if (propAppData) return;
+
     fetch(`${process.env.REACT_APP_API_DOMAIN}/app`)
       .then((res) => res.json())
       .then((result) => {
-        if (result.status === "success") {
-          setAppData(result?.data[0]);
+        if (result.status === "success" && result.data && result.data.length > 0) {
+          setLocalAppData(result.data[0]);
         }
+      })
+      .catch((error) => {
+        console.error("Mobile app data error", error);
       });
-  }, []);
-
-  console.log("appData :-", appData);
+  }, [webSettingData?.language, propAppData]);
 
   return (
     <Wrapper>
       <Container>
         <MobileWrapper>
           <LeftSide>
-            <Photo img={appData?.image} alt="Mobile App" />
+            <Photo img={resolveAssetUrl(appData?.image)} alt="Mobile App" />
           </LeftSide>
           <RightSide>
-            <Header>{appData?.title}</Header>
-            <Details>{appData?.sub_title}</Details>
+            <Header>
+              {appData?.title ||
+                languageData?.mobile_app_section_title[
+                webSettingData?.language
+                ]}
+            </Header>
+            <Details>
+              {appData?.sub_title ||
+                languageData?.mobile_app_section_subtitle[
+                webSettingData?.language
+                ]}
+            </Details>
             <SocialMedia>
               {appData?.button_one_status == 0 ? (
                 <></>
@@ -72,6 +93,8 @@ const MobileApp = () => {
       </Container>
     </Wrapper>
   );
-};
+});
+
+MobileApp.displayName = 'MobileApp';
 
 export default MobileApp;

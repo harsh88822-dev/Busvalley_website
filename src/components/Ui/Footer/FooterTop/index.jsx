@@ -9,6 +9,7 @@ import {
   About,
   Address,
   CommonNavItem,
+  ContactItem,
   Download,
   DownloadHeader,
   FooterBottomWrapper,
@@ -16,6 +17,7 @@ import {
   InnerAbout,
   InnerPrivacy,
   Privacy,
+  SectionTitle,
   SocialImage,
   Wrapper,
 } from "./FooterBottom.styles.js";
@@ -30,11 +32,27 @@ const FooterTop = () => {
       <Container>
         <FooterBottomWrapper>
           <Address>
-            Phone: {contactInfoData?.contact} <br />
-            {contactInfoData?.opentime} <br /> {contactInfoData?.address}
+            <SectionTitle>
+              {languageData?.footer_contact_us?.[webSettingData?.language] || "Contact Us"}
+            </SectionTitle>
+            <ContactItem>
+              <span className="icon">📞</span>
+              <span>{contactInfoData?.contact}</span>
+            </ContactItem>
+            <ContactItem>
+              <span className="icon">🕐</span>
+              <span>{contactInfoData?.opentime}</span>
+            </ContactItem>
+            <ContactItem>
+              <span className="icon">📍</span>
+              <span>{contactInfoData?.address}</span>
+            </ContactItem>
           </Address>
 
           <About>
+            <SectionTitle>
+              {languageData?.footer_company?.[webSettingData?.language] || "Company"}
+            </SectionTitle>
             <InnerAbout>
               <CommonNavItem hvcolor={webSettingData?.headercolor}>
                 <Link to="/about">
@@ -76,6 +94,9 @@ const FooterTop = () => {
           </About>
 
           <Privacy>
+            <SectionTitle>
+              {languageData?.footer_legal?.[webSettingData?.language] || "Legal"}
+            </SectionTitle>
             <InnerPrivacy>
               <CommonNavItem hvcolor={webSettingData?.headercolor}>
                 <Link to="/privacy">
@@ -109,7 +130,7 @@ const FooterTop = () => {
 
           <Download>
             <DownloadHeader>
-              {languageData?.footer_top_download_app[webSettingData?.language]}
+              {languageData?.footer_top_download_app[webSettingData?.language] || "Get Our App"}
             </DownloadHeader>
             <FooterIcon>
               <a
@@ -117,20 +138,20 @@ const FooterTop = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                <SocialImage img={apple} alt="android" />
+                <SocialImage img={apple} alt="Download on App Store" />
               </a>
               <a
                 href={appDataAction?.button_two_link}
                 target="_blank"
                 rel="noreferrer"
               >
-                <SocialImage img={android} alt="apple" />
+                <SocialImage img={android} alt="Get it on Google Play" />
               </a>
             </FooterIcon>
-            <ScrollUp />
           </Download>
         </FooterBottomWrapper>
       </Container>
+      <ScrollUp />
     </Wrapper>
   );
 };

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import languageData from '../../../../lib/lang.config.json';
 import { ticketTracking } from '../../../../redux/action/busAction';
 import { PaymentHelper } from '../PaymentHelper';
 import { Button, RazorpayWrapper } from './Razorpay.styles';
@@ -17,6 +18,7 @@ const Razorpay = ({
   setLoading,
 }) => {
   const { webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || 'en';
   const history = useHistory();
   const dispatch = useDispatch();
   const fareSummery = useSelector(
@@ -43,7 +45,7 @@ const Razorpay = ({
 
       if (result?.status === 'success') {
         setReload((preState) => !preState);
-        toast.success(result?.status);
+        toast.success(result?.status || languageData?.common_success_message?.[lang] || 'Success');
       }
     } catch (error) {
       console.error('anik', error);
@@ -84,7 +86,7 @@ const Razorpay = ({
     if (result?.status === 'success') {
       dispatch(ticketTracking(result?.data));
       history.push('/ticket-traking');
-      toast.success('success');
+      toast.success(languageData?.common_success_message?.[lang] || 'Success');
     }
   };
 
@@ -94,7 +96,10 @@ const Razorpay = ({
     );
 
     if (!res) {
-      alert('Razorpay SDK failed to load. Are you online?');
+      toast.error(
+        languageData?.payment_sdk_load_failed?.[lang] ||
+          'Payment SDK failed to load. Please check your internet connection.'
+      );
       return;
     }
 

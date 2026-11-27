@@ -25,11 +25,13 @@ export const InnerFormArea = styled.div`
   }
 `;
 export const FormLogo = styled.img`
-  width: 145px;
-  height: 66px;
+  height: 110px;
+  width: auto;
+  display: block;
+  margin: 0 auto;
   @media (max-width: 576px) {
-    width: 110px;
-    height: 50px;
+    height: 110px;
+    width: auto;
   }
 `;
 export const FormHeader = styled.h5`

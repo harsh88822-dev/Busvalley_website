@@ -24,7 +24,7 @@ export const ViewMoreButtonWrapper = styled.div`
   }
 `;
 export const ViewMoreButton = styled(Link)`
-  border-radius: 3px;
+  border-radius: 12px;
   cursor: pointer;
   text-transform: capitalize;
 

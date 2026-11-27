@@ -2,7 +2,11 @@ import styled from "styled-components";
 import { Color } from "../../color";
 
 export const SpinnerWrapper = styled.div`
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
 `;
 export const SingleSpinner = styled.div`
   @-webkit-keyframes spinner-border {

@@ -114,7 +114,7 @@ const SslCommerz = ({
   return (
     <SslCommerzWrapper>
       <Button onClick={getSslCommerzData}>
-        <img src="/img/sslcommerz.png" alt="" style={{ width: "150px" }} />
+        <img src="/img/sslcommerz.png" alt="SSL Commerz payment" style={{ width: "150px" }} />
       </Button>
     </SslCommerzWrapper>
   );

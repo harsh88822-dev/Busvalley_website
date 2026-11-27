@@ -1,14 +1,16 @@
 import { useSelector } from "react-redux";
+import { FaMapMarkerAlt, FaMapPin } from "react-icons/fa";
 import languageData from "../../../lib/lang.config.json";
+import { useRTLContext } from "../../RTLProvider";
 import {
   BorddingAndDroppingPoint,
   CommonHeader,
   Container,
-  LocationFrom,
-  LocationFromName,
+  IconWrapper,
+  LocationInfo,
+  LocationItem,
   LocationName,
-  LocationRoadName,
-  LocationTo,
+  PointSection,
   Time,
 } from "./SelectedBoardingAndDropping.styles.js";
 
@@ -17,35 +19,44 @@ const SelectedBoardingAndDropping = ({
   droppingInformation,
 }) => {
   const { webSettingData } = useSelector((state) => state.busLists);
+  const { isRTL } = useRTLContext();
+
+  if (!boardingInfromation?.standName && !droppingInformation?.standName) {
+    return null;
+  }
 
   return (
-    <Container>
-      <BorddingAndDroppingPoint>
-        <div>
-          <CommonHeader>
+    <Container isRTL={isRTL}>
+      <BorddingAndDroppingPoint isRTL={isRTL}>
+        <PointSection>
+          <CommonHeader isRTL={isRTL}>
             {languageData?.selected_boarding_title[webSettingData?.language]}
           </CommonHeader>
-          <LocationFrom>
-            <LocationFromName>
-              <LocationName>{boardingInfromation.standName}</LocationName>
-              <LocationRoadName>{boardingInfromation.detail}</LocationRoadName>
-            </LocationFromName>
-            <Time>{boardingInfromation.time}</Time>
-          </LocationFrom>
-        </div>
+          <LocationItem>
+            <IconWrapper type="boarding">
+              <FaMapMarkerAlt />
+            </IconWrapper>
+            <LocationInfo>
+              <LocationName>{boardingInfromation.standName || "---"}</LocationName>
+            </LocationInfo>
+            <Time isRTL={isRTL}>{boardingInfromation.time}</Time>
+          </LocationItem>
+        </PointSection>
 
-        <div>
-          <CommonHeader>
+        <PointSection>
+          <CommonHeader isRTL={isRTL}>
             {languageData?.selected_dropping_title[webSettingData?.language]}
           </CommonHeader>
-          <LocationTo>
-            <LocationFromName>
-              <LocationName>{droppingInformation.standName}</LocationName>
-              <LocationRoadName>{droppingInformation.detail}</LocationRoadName>
-            </LocationFromName>
-            <Time>{droppingInformation.time}</Time>
-          </LocationTo>
-        </div>
+          <LocationItem>
+            <IconWrapper type="dropping">
+              <FaMapPin />
+            </IconWrapper>
+            <LocationInfo>
+              <LocationName>{droppingInformation.standName || "---"}</LocationName>
+            </LocationInfo>
+            <Time isRTL={isRTL}>{droppingInformation.time}</Time>
+          </LocationItem>
+        </PointSection>
       </BorddingAndDroppingPoint>
     </Container>
   );

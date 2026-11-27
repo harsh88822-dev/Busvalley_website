@@ -1,0 +1,1024 @@
+/* ===== GLOBAL RTL/LTR STYLES ===== */
+
+/* Root Direction - Default to LTR */
+:root {
+  direction: ltr;
+  text-align: left;
+}
+
+/* HTML and Body - Default to LTR */
+html {
+  direction: ltr;
+  text-align: left;
+}
+
+body {
+  direction: ltr;
+  text-align: left;
+  font-family: "Poppins", sans-serif;
+}
+
+/* RTL Direction Override */
+html[dir="rtl"],
+body[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL Container Class */
+.rtl-container {
+  direction: rtl;
+  text-align: right;
+}
+
+/* LTR Container Class */
+.ltr-container {
+  direction: ltr;
+  text-align: left;
+}
+
+/* ===== HEADER SPECIFIC RTL/LTR STYLES ===== */
+
+/* Header Container RTL/LTR */
+html[dir="rtl"] .header-container {
+  direction: rtl;
+}
+
+html[dir="ltr"] .header-container {
+  direction: ltr;
+}
+
+/* Header Layout Ordering */
+html[dir="rtl"] .header-bottom-wrapper {
+  flex-direction: row-reverse !important;
+}
+
+html[dir="ltr"] .header-bottom-wrapper {
+  flex-direction: row !important;
+}
+
+/* Logo Position RTL/LTR */
+html[dir="rtl"] .logo-container {
+  order: 3 !important;
+}
+
+html[dir="ltr"] .logo-container {
+  order: 1 !important;
+}
+
+/* Language Switch Position RTL/LTR */
+html[dir="rtl"] .language-switch {
+  order: 1 !important;
+}
+
+html[dir="ltr"] .language-switch {
+  order: 3 !important;
+}
+
+/* Navigation Center Position */
+html[dir="rtl"] .navigation-wrapper,
+html[dir="ltr"] .navigation-wrapper {
+  order: 2 !important;
+}
+
+/* Navigation RTL/LTR */
+html[dir="rtl"] .navigation-menu {
+  flex-direction: row-reverse;
+}
+
+html[dir="ltr"] .navigation-menu {
+  flex-direction: row;
+}
+
+/* Navigation Menu Items RTL/LTR */
+html[dir="rtl"] .navigation-without-res {
+  flex-direction: row-reverse !important;
+}
+
+html[dir="ltr"] .navigation-without-res {
+  flex-direction: row !important;
+}
+
+html[dir="rtl"] .navigation-ul {
+  flex-direction: row-reverse !important;
+}
+
+html[dir="ltr"] .navigation-ul {
+  flex-direction: row !important;
+}
+
+/* Force RTL/LTR navigation ordering */
+.navigation-rtl {
+  flex-direction: row-reverse !important;
+}
+
+.navigation-ltr {
+  flex-direction: row !important;
+}
+
+/* ===== FLEXBOX RTL UTILITIES ===== */
+
+/* Flex Direction RTL */
+.flex-row-rtl {
+  flex-direction: row-reverse !important;
+}
+
+.flex-column-rtl {
+  flex-direction: column !important;
+}
+
+/* Justify Content RTL */
+.justify-start-rtl {
+  justify-content: flex-end !important;
+}
+
+.justify-end-rtl {
+  justify-content: flex-start !important;
+}
+
+.justify-center-rtl {
+  justify-content: center !important;
+}
+
+.justify-between-rtl {
+  justify-content: space-between !important;
+}
+
+.justify-around-rtl {
+  justify-content: space-around !important;
+}
+
+/* Align Items RTL */
+.align-start-rtl {
+  align-items: flex-start !important;
+}
+
+.align-end-rtl {
+  align-items: flex-end !important;
+}
+
+.align-center-rtl {
+  align-items: center !important;
+}
+
+/* ===== TEXT ALIGNMENT RTL ===== */
+
+.text-start-rtl {
+  text-align: right !important;
+}
+
+.text-end-rtl {
+  text-align: left !important;
+}
+
+.text-center-rtl {
+  text-align: center !important;
+}
+
+/* ===== MARGIN RTL UTILITIES ===== */
+
+/* Margin Left/Right RTL */
+.ml-rtl {
+  margin-left: 0 !important;
+  margin-right: 0.25rem !important;
+}
+
+.ml-1-rtl {
+  margin-left: 0 !important;
+  margin-right: 0.25rem !important;
+}
+
+.ml-2-rtl {
+  margin-left: 0 !important;
+  margin-right: 0.5rem !important;
+}
+
+.ml-3-rtl {
+  margin-left: 0 !important;
+  margin-right: 1rem !important;
+}
+
+.ml-4-rtl {
+  margin-left: 0 !important;
+  margin-right: 1.5rem !important;
+}
+
+.ml-5-rtl {
+  margin-left: 0 !important;
+  margin-right: 3rem !important;
+}
+
+.ml-auto-rtl {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* Margin Right/Left RTL */
+.mr-rtl {
+  margin-right: 0 !important;
+  margin-left: 0.25rem !important;
+}
+
+.mr-1-rtl {
+  margin-right: 0 !important;
+  margin-left: 0.25rem !important;
+}
+
+.mr-2-rtl {
+  margin-right: 0 !important;
+  margin-left: 0.5rem !important;
+}
+
+.mr-3-rtl {
+  margin-right: 0 !important;
+  margin-left: 1rem !important;
+}
+
+.mr-4-rtl {
+  margin-right: 0 !important;
+  margin-left: 1.5rem !important;
+}
+
+.mr-5-rtl {
+  margin-right: 0 !important;
+  margin-left: 3rem !important;
+}
+
+.mr-auto-rtl {
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+/* ===== PADDING RTL UTILITIES ===== */
+
+/* Padding Left/Right RTL */
+.pl-rtl {
+  padding-left: 0 !important;
+  padding-right: 0.25rem !important;
+}
+
+.pl-1-rtl {
+  padding-left: 0 !important;
+  padding-right: 0.25rem !important;
+}
+
+.pl-2-rtl {
+  padding-left: 0 !important;
+  padding-right: 0.5rem !important;
+}
+
+.pl-3-rtl {
+  padding-left: 0 !important;
+  padding-right: 1rem !important;
+}
+
+.pl-4-rtl {
+  padding-left: 0 !important;
+  padding-right: 1.5rem !important;
+}
+
+.pl-5-rtl {
+  padding-left: 0 !important;
+  padding-right: 3rem !important;
+}
+
+/* Padding Right/Left RTL */
+.pr-rtl {
+  padding-right: 0 !important;
+  padding-left: 0.25rem !important;
+}
+
+.pr-1-rtl {
+  padding-right: 0 !important;
+  padding-left: 0.25rem !important;
+}
+
+.pr-2-rtl {
+  padding-right: 0 !important;
+  padding-left: 0.5rem !important;
+}
+
+.pr-3-rtl {
+  padding-right: 0 !important;
+  padding-left: 1rem !important;
+}
+
+.pr-4-rtl {
+  padding-right: 0 !important;
+  padding-left: 1.5rem !important;
+}
+
+.pr-5-rtl {
+  padding-right: 0 !important;
+  padding-left: 3rem !important;
+}
+
+/* ===== BORDER RTL UTILITIES ===== */
+
+/* Border Left/Right RTL */
+.border-left-rtl {
+  border-left: none !important;
+  border-right: 1px solid #dee2e6 !important;
+}
+
+.border-right-rtl {
+  border-right: none !important;
+  border-left: 1px solid #dee2e6 !important;
+}
+
+/* ===== POSITION RTL UTILITIES ===== */
+
+/* Float RTL */
+.float-left-rtl {
+  float: right !important;
+}
+
+.float-right-rtl {
+  float: left !important;
+}
+
+/* ===== GRID RTL UTILITIES ===== */
+
+/* Grid Template Columns RTL */
+.grid-rtl {
+  direction: rtl;
+}
+
+/* Override for bus seat map components - always keep LTR */
+html[dir="rtl"] .BusSeatMapWrapper .LeftSide,
+html[dir="rtl"] .BusSeatMapWrapper .LeftSideWrapper,
+html[dir="rtl"] .BusSeatMapWrapper .Steering,
+html[dir="rtl"] .BusSeatMapWrapper .SeatWrapper,
+html[dir="rtl"] .BusSeatMapWrapper .SeatUl,
+html[dir="rtl"] .BusSeatMapWrapper .SingleSeat {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Force seat legend to maintain 3 columns in RTL */
+html[dir="rtl"] .BusSeatMapWrapper .SeatLegend {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px 15px !important;
+}
+
+/* More specific overrides for bus seat map - higher priority */
+html[dir="rtl"] div[class*="BusSeatMapWrapper"] div[class*="LeftSide"],
+html[dir="rtl"] div[class*="BusSeatMapWrapper"] div[class*="LeftSideWrapper"],
+html[dir="rtl"] div[class*="BusSeatMapWrapper"] div[class*="Steering"],
+html[dir="rtl"] div[class*="BusSeatMapWrapper"] div[class*="SeatWrapper"],
+html[dir="rtl"] div[class*="BusSeatMapWrapper"] ul[class*="SeatUl"],
+html[dir="rtl"] div[class*="BusSeatMapWrapper"] li[class*="SingleSeat"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Force seat legend grid in RTL - higher priority */
+html[dir="rtl"] div[class*="BusSeatMapWrapper"] ul[class*="SeatLegend"] {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px 15px !important;
+  direction: rtl !important;
+}
+
+/* Override any global grid RTL styles for bus seat map */
+html[dir="rtl"] [class*="BusSeatMap"] [class*="LeftSide"],
+html[dir="rtl"] [class*="BusSeatMap"] [class*="LeftSideWrapper"],
+html[dir="rtl"] [class*="BusSeatMap"] [class*="Steering"],
+html[dir="rtl"] [class*="BusSeatMap"] [class*="SeatWrapper"],
+html[dir="rtl"] [class*="BusSeatMap"] [class*="SeatUl"],
+html[dir="rtl"] [class*="BusSeatMap"] [class*="SingleSeat"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Override global grid styles for seat legend */
+html[dir="rtl"] [class*="BusSeatMap"] [class*="SeatLegend"] {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px 15px !important;
+}
+
+/* Most specific overrides using class names */
+html[dir="rtl"] .bus-seat-map-wrapper .bus-layout-left-wrapper,
+html[dir="rtl"] .bus-seat-map-wrapper .bus-layout-left,
+html[dir="rtl"] .bus-seat-map-wrapper .bus-steering,
+html[dir="rtl"] .bus-seat-map-wrapper .bus-seat-wrapper,
+html[dir="rtl"] .bus-seat-map-wrapper .bus-seat-ul,
+html[dir="rtl"] .bus-seat-map-wrapper .bus-single-seat {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Force seat legend to maintain 3 columns using class name */
+html[dir="rtl"] .bus-seat-map-wrapper .bus-seat-legend {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px 15px !important;
+  direction: rtl !important;
+}
+
+/* Additional overrides for any remaining issues */
+html[dir="rtl"] .bus-layout-left-wrapper,
+html[dir="rtl"] .bus-layout-left,
+html[dir="rtl"] .bus-steering,
+html[dir="rtl"] .bus-seat-wrapper,
+html[dir="rtl"] .bus-seat-ul,
+html[dir="rtl"] .bus-single-seat {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html[dir="rtl"] .bus-seat-legend {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px 15px !important;
+}
+
+/* ===== FORM ELEMENTS RTL ===== */
+
+/* Input RTL - Only apply when RTL is active */
+html[dir="rtl"] input[type="text"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="password"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="search"],
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Input Group RTL */
+.input-group-rtl {
+  direction: rtl;
+}
+
+.input-group-rtl .input-group-text {
+  border-radius: 0 0.375rem 0.375rem 0 !important;
+  border-left: 1px solid #ced4da !important;
+  border-right: none !important;
+}
+
+.input-group-rtl .form-control {
+  border-radius: 0.375rem 0 0 0.375rem !important;
+  border-right: 1px solid #ced4da !important;
+  border-left: none !important;
+}
+
+/* ===== NAVIGATION RTL ===== */
+
+/* Navbar RTL */
+.navbar-nav-rtl {
+  direction: rtl;
+  flex-direction: row-reverse;
+}
+
+.navbar-nav-rtl .nav-link {
+  text-align: right;
+}
+
+/* ===== CARD RTL ===== */
+
+/* Card Header RTL */
+.card-header-rtl {
+  text-align: right;
+}
+
+/* Card Body RTL */
+.card-body-rtl {
+  text-align: right;
+}
+
+/* ===== TABLE RTL ===== */
+
+/* Table RTL */
+.table-rtl {
+  direction: rtl;
+}
+
+.table-rtl th,
+.table-rtl td {
+  text-align: right;
+}
+
+/* ===== LIST RTL ===== */
+
+/* List RTL */
+.list-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.list-rtl li {
+  text-align: right;
+}
+
+/* ===== BUTTON RTL ===== */
+
+/* Button Group RTL */
+.btn-group-rtl {
+  direction: rtl;
+  flex-direction: row-reverse;
+}
+
+/* ===== MODAL RTL ===== */
+
+/* Modal Header RTL */
+.modal-header-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.modal-header-rtl .btn-close {
+  margin: -0.5rem auto -0.5rem -0.5rem !important;
+}
+
+/* Modal Body RTL */
+.modal-body-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Modal Footer RTL */
+.modal-footer-rtl {
+  direction: rtl;
+  flex-direction: row-reverse;
+}
+
+/* ===== DROPDOWN RTL ===== */
+
+/* Dropdown Menu RTL */
+.dropdown-menu-rtl {
+  direction: rtl;
+  text-align: right;
+  right: 0 !important;
+  left: auto !important;
+}
+
+.dropdown-menu-rtl .dropdown-item {
+  text-align: right;
+}
+
+/* ===== TOOLTIP RTL ===== */
+
+/* Tooltip RTL */
+.tooltip-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ===== POPOVER RTL ===== */
+
+/* Popover RTL */
+.popover-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ===== ALERT RTL ===== */
+
+/* Alert RTL */
+.alert-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ===== BREADCRUMB RTL ===== */
+
+/* Breadcrumb RTL */
+.breadcrumb-rtl {
+  direction: rtl;
+  flex-direction: row-reverse;
+}
+
+.breadcrumb-rtl .breadcrumb-item {
+  text-align: right;
+}
+
+.breadcrumb-rtl .breadcrumb-item + .breadcrumb-item::before {
+  content: var(--bs-breadcrumb-divider, "/");
+  float: right;
+  padding-left: 0.5rem;
+  padding-right: 0;
+}
+
+/* ===== PAGINATION RTL ===== */
+
+/* Pagination RTL */
+.pagination-rtl {
+  direction: rtl;
+  flex-direction: row-reverse;
+}
+
+/* ===== PROGRESS RTL ===== */
+
+/* Progress RTL */
+.progress-rtl {
+  direction: rtl;
+}
+
+/* ===== BADGE RTL ===== */
+
+/* Badge RTL */
+.badge-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ===== SPINNER RTL ===== */
+
+/* Spinner RTL */
+.spinner-rtl {
+  direction: rtl;
+}
+
+/* ===== UTILITY CLASSES FOR SPECIFIC COMPONENTS ===== */
+
+/* Grid Layout RTL */
+.grid-template-rtl {
+  direction: rtl;
+}
+
+/* Flex Layout RTL */
+.flex-layout-rtl {
+  direction: rtl;
+  flex-direction: row-reverse;
+}
+
+/* Text Layout RTL */
+.text-layout-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ===== RESPONSIVE RTL ===== */
+
+/* Mobile RTL */
+@media (max-width: 576px) {
+  .mobile-rtl {
+    direction: rtl;
+    text-align: right;
+  }
+
+  .mobile-flex-rtl {
+    flex-direction: column !important;
+  }
+}
+
+/* Tablet RTL */
+@media (max-width: 768px) {
+  .tablet-rtl {
+    direction: rtl;
+    text-align: right;
+  }
+}
+
+/* Desktop RTL */
+@media (min-width: 769px) {
+  .desktop-rtl {
+    direction: rtl;
+    text-align: right;
+  }
+}
+
+/* ===== PRINT RTL ===== */
+
+@media print {
+  .print-rtl {
+    direction: rtl;
+    text-align: right;
+  }
+}
+
+/* ===== ACCESSIBILITY RTL ===== */
+
+/* Screen Reader RTL */
+.sr-only-rtl {
+  direction: rtl;
+}
+
+/* ===== ANIMATION RTL ===== */
+
+/* Slide RTL */
+@keyframes slideInRight-rtl {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.slide-in-right-rtl {
+  animation: slideInRight-rtl 0.3s ease-in-out;
+}
+
+.slide-out-right-rtl {
+  animation: slideOutRight-rtl 0.3s ease-in-out;
+}
+
+/* ===== CUSTOM RTL OVERRIDES ===== */
+
+/* Override Bootstrap RTL */
+html[dir="rtl"] .ms-auto {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+html[dir="rtl"] .me-auto {
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+html[dir="rtl"] .ms-1,
+html[dir="rtl"] .ms-2,
+html[dir="rtl"] .ms-3,
+html[dir="rtl"] .ms-4,
+html[dir="rtl"] .ms-5 {
+  margin-left: 0 !important;
+}
+
+html[dir="rtl"] .me-1,
+html[dir="rtl"] .me-2,
+html[dir="rtl"] .me-3,
+html[dir="rtl"] .me-4,
+html[dir="rtl"] .me-5 {
+  margin-right: 0 !important;
+}
+
+html[dir="rtl"] .ps-1,
+html[dir="rtl"] .ps-2,
+html[dir="rtl"] .ps-3,
+html[dir="rtl"] .ps-4,
+html[dir="rtl"] .ps-5 {
+  padding-left: 0 !important;
+}
+
+html[dir="rtl"] .pe-1,
+html[dir="rtl"] .pe-2,
+html[dir="rtl"] .pe-3,
+html[dir="rtl"] .pe-4,
+html[dir="rtl"] .pe-5 {
+  padding-right: 0 !important;
+}
+
+/* ===== RTL HELPER CLASSES ===== */
+
+/* RTL Container */
+.rtl-container {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL Text */
+.rtl-text {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL Layout */
+.rtl-layout {
+  direction: rtl;
+}
+
+/* RTL Flex */
+.rtl-flex {
+  direction: rtl;
+  flex-direction: row-reverse;
+}
+
+/* RTL Grid */
+.rtl-grid {
+  direction: rtl;
+}
+
+/* RTL Form */
+.rtl-form {
+  direction: rtl;
+}
+
+.rtl-form input,
+.rtl-form textarea,
+.rtl-form select {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL Navigation */
+.rtl-nav {
+  direction: rtl;
+  flex-direction: row-reverse;
+}
+
+/* RTL List */
+.rtl-list {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL Table */
+.rtl-table {
+  direction: rtl;
+}
+
+.rtl-table th,
+.rtl-table td {
+  text-align: right;
+}
+
+/* RTL Button */
+.rtl-button {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL Card */
+.rtl-card {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL Modal */
+.rtl-modal {
+  direction: rtl;
+}
+
+.rtl-modal .modal-header,
+.rtl-modal .modal-body,
+.rtl-modal .modal-footer {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL Dropdown */
+.rtl-dropdown {
+  direction: rtl;
+}
+
+.rtl-dropdown .dropdown-menu {
+  direction: rtl;
+  text-align: right;
+  right: 0 !important;
+  left: auto !important;
+}
+
+/* RTL Alert */
+.rtl-alert {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL Badge */
+.rtl-badge {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL Progress */
+.rtl-progress {
+  direction: rtl;
+}
+
+/* RTL Spinner */
+.rtl-spinner {
+  direction: rtl;
+}
+
+/* RTL Pagination */
+.rtl-pagination {
+  direction: rtl;
+  flex-direction: row-reverse;
+}
+
+/* RTL Breadcrumb */
+.rtl-breadcrumb {
+  direction: rtl;
+  flex-direction: row-reverse;
+}
+
+/* RTL Tooltip */
+.rtl-tooltip {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL Popover */
+.rtl-popover {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ===== WEBSITE-WIDE RTL/LTR STYLES ===== */
+
+/* Main Content Container */
+html[dir="rtl"] .main-content {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="ltr"] .main-content {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Sidebar */
+html[dir="rtl"] .sidebar {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="ltr"] .sidebar {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Footer */
+html[dir="rtl"] .footer {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="ltr"] .footer {
+  direction: ltr;
+  text-align: left;
+}
+
+/* All Text Elements */
+html[dir="rtl"] p,
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] h5,
+html[dir="rtl"] h6,
+html[dir="rtl"] span,
+html[dir="rtl"] div {
+  text-align: right;
+}
+
+html[dir="ltr"] p,
+html[dir="ltr"] h1,
+html[dir="ltr"] h2,
+html[dir="ltr"] h3,
+html[dir="ltr"] h4,
+html[dir="ltr"] h5,
+html[dir="ltr"] h6,
+html[dir="ltr"] span,
+html[dir="ltr"] div {
+  text-align: left;
+}
+
+/* Lists */
+html[dir="rtl"] ul,
+html[dir="rtl"] ol {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="ltr"] ul,
+html[dir="ltr"] ol {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Buttons */
+html[dir="rtl"] button,
+html[dir="rtl"] .btn {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="ltr"] button,
+html[dir="ltr"] .btn {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Cards */
+html[dir="rtl"] .card {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="ltr"] .card {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Forms */
+html[dir="rtl"] form {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="ltr"] form {
+  direction: ltr;
+  text-align: left;
+}

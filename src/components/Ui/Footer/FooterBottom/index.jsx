@@ -1,7 +1,8 @@
 import { useSelector } from "react-redux";
 import { useHistory } from "react-router";
 import Container from "../../../../bootstrap/Container/";
-import languageData from "../../../../lib/lang.config.json";
+import localLanguageData from "../../../../lib/lang.config.json";
+import { useRTLContext } from "../../../RTLProvider";
 import SocialMedia from "../../SocialMedia";
 import {
   CopyRight,
@@ -15,6 +16,7 @@ import {
 
 const FooterBottom = () => {
   const { webSettingData } = useSelector((state) => state.busLists);
+  const { isRTL } = useRTLContext();
   const currentYear = new Date().getFullYear();
   const history = useHistory();
 
@@ -25,23 +27,31 @@ const FooterBottom = () => {
   return (
     <Wrapper bgColor={webSettingData?.bottomfootercolor}>
       <Container>
-        <InnerFooterBottom>
-          <FooterBottomLeft>
+        <InnerFooterBottom isRTL={isRTL}>
+          <FooterBottomLeft isRTL={isRTL}>
             <FooterLogo
               img={webSettingData?.footerlogo}
               alt="logo"
               onClick={handelarClick}
             />
-            <CopyRight>
-              &copy; {currentYear} {webSettingData?.copyright}
+            <CopyRight isRTL={isRTL}>
+              {isRTL ? (
+                <>
+                  {localLanguageData?.footer_copyright?.[webSettingData?.language || "en"] || webSettingData?.copyright || "جميع الحقوق محفوظة باص فالى"} {currentYear} ©️
+                </>
+              ) : (
+                <>
+                  BusValley - All Rights Reserved {currentYear} ©️
+                </>
+              )}
             </CopyRight>
           </FooterBottomLeft>
 
           {/* end footer left */}
 
-          <FooterBottomRight>
-            <FollowTitle>
-              {languageData?.footer_bottom_title[webSettingData?.language]}
+          <FooterBottomRight isRTL={isRTL}>
+            <FollowTitle isRTL={isRTL}>
+              {localLanguageData?.footer_bottom_title?.[webSettingData?.language || "en"]}
             </FollowTitle>
             <SocialMedia />
           </FooterBottomRight>

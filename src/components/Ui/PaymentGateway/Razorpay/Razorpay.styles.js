@@ -4,7 +4,7 @@ export const RazorpayWrapper = styled.div``;
 export const Button = styled.button`
   cursor: pointer;
   padding: 10px;
-  border-radius: 5px;
+  border-radius: 12px;
   background: blue;
   color: white;
   border: none;

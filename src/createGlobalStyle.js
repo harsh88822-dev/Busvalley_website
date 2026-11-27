@@ -4,6 +4,6 @@ import styled from "styled-components";
 export const CustomBtn = styled(Link)`
   padding: 8px 20px;
   color: white;
-  border-radius: 3px;
+  border-radius: 12px;
   font-size: 14px;
 `;

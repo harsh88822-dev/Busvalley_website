@@ -5,11 +5,31 @@
     "afr": "Tuis",
     "ar": "الصفحة الرئيسية"
   },
+  "booking_page_filters_mobile_title": {
+    "en": "Filters",
+    "ar": "الفلتر"
+  },
+  "booking_page_filters_reset_btn": {
+    "en": "Reset",
+    "ar": "إعادة ضبط"
+  },
+  "booking_page_filters_apply_btn": {
+    "en": "Apply Filters",
+    "ar": "تطبيق الفلتر"
+  },
+  "booking_page_booked_status": {
+    "en": "✓ Booked",
+    "ar": "✓ تم الحجز"
+  },
+  "booking_page_now_booking_status": {
+    "en": "(Booking Now)",
+    "ar": "(احجز الآن)"
+  },
   "navigation_work_button": {
-    "en": "how to work",
-    "fr": "comment travailler",
-    "afr": "hoe om te werk",
-    "ar": "كيف تعمل"
+    "en": "Our Partners",
+    "fr": "Nos Partenaires",
+    "afr": "Ons Partner",
+    "ar": "شركائنا"
   },
   "navigation_blog_button": {
     "en": "blog",
@@ -18,15 +38,15 @@
     "ar": "مقالات"
   },
   "navigation_track_button": {
-    "en": "track",
-    "fr": "Piste",
-    "afr": "spoor",
-    "ar": "مسار"
+    "en": "Print Ticket",
+    "fr": "Imprimer le billet",
+    "afr": "Druk kaartjie",
+    "ar": "طباعة التذكرة"
   },
   "navigation_login_button": {
-    "en": "login",
-    "fr": "connexion",
-    "afr": "teken aan",
+    "en": "Login",
+    "fr": "Connexion",
+    "afr": "Aanmelding",
     "ar": "تسجيل الدخول"
   },
   "hero_button": {
@@ -35,53 +55,161 @@
     "afr": "Boek",
     "ar": "الكتاب"
   },
+  "hero_title": {
+    "en": "Book Your Trip",
+    "fr": "Réservez Votre Voyage",
+    "afr": "Besprek Jou Reis",
+    "ar": "احجز رحلتك"
+  },
+  "hero_subtitle": {
+    "en": "Choose Your Destinations And Dates To Reserve",
+    "fr": "Choisissez Vos Destinations Et Dates Pour Réserver",
+    "afr": "Kies Jou Bestemmings En Datums Om Te Bespreek",
+    "ar": "اختر وجهاتك والتواريخ للحجز"
+  },
   "search_form_from_input": {
-    "en": "from",
-    "fr": "de",
-    "afr": "van",
-    "ar": "من"
+    "en": "From",
+    "fr": "De",
+    "afr": "Van",
+    "ar": "سفر من"
   },
   "search_form_to_input": {
-    "en": "to",
-    "fr": "à",
-    "afr": "aan",
-    "ar": "إلى"
+    "en": "To",
+    "fr": "À",
+    "afr": "Aan",
+    "ar": "سفر إلى"
   },
   "search_form_start_date": {
-    "en": "depart",
-    "fr": "partir",
-    "afr": "vertrek",
-    "ar": "تغادر"
+    "en": "Departure Date",
+    "fr": "Date de Départ",
+    "afr": "Vertrek Datum",
+    "ar": "تاريخ السفر"
   },
   "search_form_retrurn_date": {
-    "en": "return (optional)",
-    "fr": "revenir (optionnelle)",
-    "afr": "terugkeer (opsioneel)",
-    "ar": "إرجاع"
+    "en": "Return Date (optional)",
+    "fr": "Date de Retour (optionnelle)",
+    "afr": "Terugkeer Datum (opsioneel)",
+    "ar": "تاريخ العودة (اختياري)"
+  },
+  "search_form_date_placeholder_day": {
+    "en": "dd",
+    "fr": "jj",
+    "afr": "dd",
+    "ar": "٠٠"
+  },
+  "search_form_date_placeholder_month": {
+    "en": "mm",
+    "fr": "mm",
+    "afr": "mm",
+    "ar": "٠٠"
+  },
+  "search_form_date_placeholder_year": {
+    "en": "yyyy",
+    "fr": "aaaa",
+    "afr": "yyyy",
+    "ar": "٠٠٠٠"
   },
   "search_form_button": {
-    "en": "find tickets",
-    "fr": "trouver des billets",
-    "afr": "kaartjies vind",
-    "ar": "وجدنا دليلا لكل وجهات النظر من هذه الدراسات"
+    "en": "Find Tickets",
+    "fr": "Trouver des Billets",
+    "afr": "Kaartjies Vind",
+    "ar": "البحث عن تذاكر"
   },
   "search_form_button_booking_page": {
-    "en": "search again",
-    "fr": "chercher à nouveau",
-    "afr": "soek weer",
-    "ar": "ابحث ثانيا"
+    "en": "Search Again",
+    "fr": "Chercher à Nouveau",
+    "afr": "Soek Weer",
+    "ar": "البحث مرة أخرى"
+  },
+  "search_form_error_select_both": {
+    "en": "Please select your pick up point and destination",
+    "fr": "Veuillez sélectionner votre point de ramassage et votre destination",
+    "afr": "Kies asseblief jou ophaalpunt en bestemming",
+    "ar": "يرجى تحديد نقطة الانطلاق والوجهة"
+  },
+  "search_form_error_same_location": {
+    "en": "Boarding point and destination must not be the same",
+    "fr": "Le point d'embarquement et la destination ne doivent pas être identiques",
+    "afr": "Instap punt en bestemming moet nie dieselfde wees nie",
+    "ar": "نقطة الانطلاق والوجهة يجب ألا تكونا متطابقتين"
+  },
+  "search_form_error_select_pickup": {
+    "en": "Please select your pick up point",
+    "fr": "Veuillez sélectionner votre point de ramassage",
+    "afr": "Kies asseblief jou ophaalpunt",
+    "ar": "يرجى تحديد نقطة الانطلاق"
+  },
+  "search_form_error_select_destination": {
+    "en": "Please select your destination",
+    "fr": "Veuillez sélectionner votre destination",
+    "afr": "Kies asseblief jou bestemming",
+    "ar": "يرجى تحديد وجهتك"
+  },
+  "search_form_error_select_date": {
+    "en": "Please select your journey date",
+    "fr": "Veuillez sélectionner la date de votre voyage",
+    "afr": "Kies asseblief jou reisdatum",
+    "ar": "يرجى تحديد تاريخ رحلتك"
+  },
+  "search_form_error_same_dates": {
+    "en": "Journey date and return date must not be the same",
+    "fr": "La date de voyage et la date de retour ne doivent pas être identiques",
+    "afr": "Reisdatum en terugkeerdatum moet nie dieselfde wees nie",
+    "ar": "تاريخ الرحلة وتاريخ العودة يجب ألا يكونا متطابقين"
+  },
+  "search_form_error_no_buses": {
+    "en": "No buses found for this route",
+    "fr": "Aucun bus trouvé pour cet itinéraire",
+    "afr": "Geen busse gevind vir hierdie roete",
+    "ar": "لم يتم العثور على رحلات لهذا المسار"
+  },
+  "search_form_error_general": {
+    "en": "An error occurred while searching for buses",
+    "fr": "Une erreur s'est produite lors de la recherche de bus",
+    "afr": "N fout het voorgekom tydens die soek na busse",
+    "ar": "حدث خطأ أثناء البحث عن الرحلات"
+  },
+  "loading_text": {
+    "en": "Loading...",
+    "fr": "Chargement...",
+    "afr": "Laai...",
+    "ar": "جاري التحميل..."
+  },
+  "payment_error_data_loading": {
+    "en": "Something went wrong in data loading!",
+    "fr": "Quelque chose s'est mal passé lors du chargement des données !",
+    "afr": "Iets het verkeerd gegaan tydens die laai van data!",
+    "ar": "حدث خطأ أثناء تحميل البيانات!"
+  },
+  "payment_error_seat_booked": {
+    "en": "Your selected seat is already booked! Please try another...",
+    "fr": "Votre siège sélectionné est déjà réservé ! Veuillez en essayer un autre...",
+    "afr": "Jou gekose sitplek is reeds bespreek! Probeer asseblief 'n ander...",
+    "ar": "المقعد المحدد محجوز بالفعل! يرجى تجربة مقعد آخر..."
+  },
+  "payment_error_no_seats": {
+    "en": "No seats available or something went wrong in data loading!",
+    "fr": "Aucun siège disponible ou quelque chose s'est mal passé lors du chargement des données !",
+    "afr": "Geen sitplekke beskikbaar of iets het verkeerd gegaan tydens die laai van data!",
+    "ar": "لا توجد مقاعد متاحة أو حدث خطأ أثناء تحميل البيانات!"
   },
   "journey_page_booking_price": {
-    "en": "price",
+    "en": "Price",
     "fr": "le prix",
-    "afr": "prys",
-    "ar": "سعر"
+    "afr": "Prys",
+    "ar": "السعر"
   },
   "journey_page_booking_btn": {
-    "en": "book now",
-    "fr": "Reserve maintenant",
-    "afr": "bespreek nou",
+    "en": "Book Now",
+    "fr": "Réserver Maintenant",
+    "afr": "Bespreek Nou",
     "ar": "احجز الآن"
+  },
+  "journey_page_one_trip": {
+    "en": "One Trip",
+    "fr": "Un Voyage",
+    "afr": "Een Reis",
+    "ar": "رحلة واحدة"
   },
   "card_read_more_btn": {
     "en": "Read More",
@@ -96,180 +224,316 @@
     "ar": "عنوان البريد الالكترونى"
   },
   "subscribe_component_bnt": {
-    "en": "subscribe",
-    "fr": "s'abonner",
-    "afr": "inteken",
+    "en": "Subscribe",
+    "fr": "S'abonner",
+    "afr": "Inteken",
     "ar": "الإشتراك"
   },
+  "subscribe_success_message": {
+    "en": "Successfully subscribed!",
+    "fr": "Abonnement réussi !",
+    "afr": "Suksesvol ingeteken!",
+    "ar": "تم الاشتراك بنجاح!"
+  },
+  "footer_contact_us": {
+    "en": "Contact Us",
+    "fr": "Contactez-nous",
+    "afr": "Kontak Ons",
+    "ar": "اتصل بنا"
+  },
+  "footer_company": {
+    "en": "Company",
+    "fr": "Entreprise",
+    "afr": "Maatskappy",
+    "ar": "الشركة"
+  },
+  "footer_legal": {
+    "en": "Legal",
+    "fr": "Juridique",
+    "afr": "Wettig",
+    "ar": "قانوني"
+  },
   "footer_top_about_button": {
-    "en": "about",
-    "fr": "sur",
-    "afr": "oor",
-    "ar": "حول"
+    "en": "About Us",
+    "fr": "À propos",
+    "afr": "Oor Ons",
+    "ar": "معلومات عنا"
   },
   "footer_top_blog_button": {
-    "en": "blog",
-    "fr": "blog",
-    "afr": "blog",
+    "en": "Blog",
+    "fr": "Blog",
+    "afr": "Blog",
     "ar": "مقالات"
   },
   "footer_top_FAQ_button": {
     "en": "FAQ",
     "fr": "FAQ",
     "afr": "Gereelde vrae",
-    "ar": "التعليمات"
+    "ar": "الأسئلة الشائعة"
   },
   "footer_top_contact_button": {
-    "en": "contact",
-    "fr": "Contactez",
-    "afr": "Kontak",
-    "ar": "اتصل"
+    "en": "Contact Us",
+    "fr": "Contactez-nous",
+    "afr": "Kontak Ons",
+    "ar": "تواصل معنا"
   },
   "footer_top_privacy_button": {
-    "en": "privacy",
-    "fr": "intimité",
-    "afr": "privaatheid",
-    "ar": "الإجمالية"
+    "en": "Privacy",
+    "fr": "Confidentialité",
+    "afr": "Privaatheid",
+    "ar": "سياسةالخصوصية"
   },
   "footer_top_cookies_button": {
-    "en": "cookies",
-    "fr": "biscuits",
-    "afr": "koekies",
-    "ar": "بسكويت"
+    "en": "Cookies",
+    "fr": "Biscuits",
+    "afr": "Koekies",
+    "ar": "كوكيز"
   },
   "footer_top_terms_button": {
-    "en": "terms and condition",
-    "fr": "termes et conditions",
-    "afr": "terme en voorwaarde",
-    "ar": "أحكام وشروط"
+    "en": "Terms and Conditions",
+    "fr": "Termes et Conditions",
+    "afr": "Terme en Voorwaarde",
+    "ar": "الأحكام والشروط"
   },
   "footer_top_download_app": {
-    "en": "Download the app",
-    "fr": "Téléchargez l'application",
-    "afr": "Laai die toepassing af",
+    "en": "Download Our App",
+    "fr": "Téléchargez Notre Application",
+    "afr": "Laai Ons Toepassing Af",
     "ar": "قم بتنزيل التطبيق"
   },
-
   "footer_bottom_title": {
     "en": "Follow us on :",
     "fr": " Suivez-nous sur:",
     "afr": " Volg ons op :",
-    "ar": "اتبعنا"
+    "ar": "تابعنا"
   },
   "blog_page_title": {
-    "en": "blog",
-    "fr": "blog",
-    "afr": "blog",
+    "en": "Blog",
+    "fr": "Blog",
+    "afr": "Blog",
     "ar": "مقالات"
   },
   "blog_page_sub_title": {
-    "en": "home - blog",
-    "fr": "domicile - blog",
-    "afr": "tuis - blog",
+    "en": "Home - Blog",
+    "fr": "Accueil - Blog",
+    "afr": "Tuis - Blog",
     "ar": "مقالات - الصفحة الرئيسية"
   },
   "track_title": {
-    "en": "track my ticket",
-    "fr": "suivre mon billet",
-    "afr": "volg my kaartjie",
-    "ar": "تتبع تذكرتي"
+    "en": "Track My Ticket",
+    "fr": "Suivre Mon Billet",
+    "afr": "Volg My Kaartjie",
+    "ar": "طباعة تذكرتي"
   },
   "track_sub_title": {
-    "en": "ticket booking number:",
-    "fr": "numéro de réservation du billet:",
-    "afr": "kaartjiebesprekingsnommer:",
+    "en": "Ticket Booking Number:",
+    "fr": "Numéro de Réservation du Billet:",
+    "afr": "Kaartjiebesprekingsnommer:",
     "ar": "رقم حجز التذكرة:"
   },
   "track_button_text": {
-    "en": "go",
-    "fr": "aller",
-    "afr": "gaan",
-    "ar": "يذهب"
+    "en": "Go",
+    "fr": "Aller",
+    "afr": "Gaan",
+    "ar": "أذهب"
   },
-
+  "print_ticket_page_title": {
+    "en": "Print Ticket",
+    "fr": "Imprimer le billet",
+    "afr": "Druk kaartjie",
+    "ar": "طباعة التذكرة"
+  },
+  "print_ticket_hero_subtitle": {
+    "en": "Enter your booking ID to view or print your ticket.",
+    "fr": "Entrez votre numéro de réservation pour voir ou imprimer votre billet.",
+    "afr": "Voer jou besprekingsnommer in om jou kaartjie te sien of te druk.",
+    "ar": "أدخل رقم الحجز لعرض التذكرة أو طباعتها."
+  },
+  "print_ticket_submit": {
+    "en": "Submit",
+    "fr": "Soumettre",
+    "afr": "Indien",
+    "ar": "إرسال"
+  },
+  "print_ticket_error_not_found": {
+    "en": "Ticket not found",
+    "fr": "Billet introuvable",
+    "afr": "Kaartjie nie gevind nie",
+    "ar": "التذكرة غير موجودة"
+  },
+  "print_ticket_error_generic": {
+    "en": "Something went wrong",
+    "fr": "Une erreur s'est produite",
+    "afr": "Iets het verkeerd geloop",
+    "ar": "حدث خطأ ما"
+  },
+  "print_ticket_enter_id": {
+    "en": "Please enter your booking ID",
+    "fr": "Veuillez entrer votre numéro de réservation",
+    "afr": "Voer asseblief jou besprekingsnommer in",
+    "ar": "يرجى إدخال رقم الحجز"
+  },
   "login_page_title": {
-    "en": "sing in",
-    "fr": "s'identifier",
-    "afr": "teken aan",
+    "en": "Sign In",
+    "fr": "Se Connecter",
+    "afr": "Teken Aan",
     "ar": "تسجيل الدخول"
   },
   "login_page_email_input": {
-    "en": "email or phone number",
-    "fr": "email ou numéro de téléphone",
-    "afr": "e-pos of telefoonnommer",
+    "en": "Email or Phone Number",
+    "fr": "Email ou Numéro de Téléphone",
+    "afr": "E-pos of Telefoonnommer",
     "ar": "البريد الإلكتروني أو رقم الهاتف"
   },
   "login_page_password_input": {
-    "en": "password",
-    "fr": "le mot de passe",
-    "afr": "wagwoord",
+    "en": "Password",
+    "fr": "Mot de Passe",
+    "afr": "Wagwoord",
     "ar": "كلمه السر"
   },
   "login_page_checkbox_text": {
-    "en": "remember me",
-    "fr": "souviens-toi de moi",
-    "afr": "onthou my",
+    "en": "Remember Me",
+    "fr": "Souviens-toi de moi",
+    "afr": "Onthou My",
     "ar": "تذكرنى"
   },
   "login_page_forgot_password_link_text": {
     "en": "Forgot Password?",
-    "fr": "Mot de passe oublié?",
-    "afr": "Wagwoord vergeet?",
+    "fr": "Mot de Passe Oublié",
+    "afr": "Wagwoord Vergeet?",
     "ar": "هل نسيت كلمة السر؟"
   },
   "login_page_submit_button": {
-    "en": "sign in",
-    "fr": "s'identifier",
-    "afr": "teken aan",
+    "en": "Sign In",
+    "fr": "S'identifier",
+    "afr": "Teken Aan",
     "ar": "تسجيل الدخول"
   },
+  "login_page_welcome_back": {
+    "en": "Hello! Welcome back",
+    "fr": "Bonjour ! Bon retour",
+    "afr": "Hallo! Welkom terug",
+    "ar": "مرحباً! أهلاً بعودتك"
+  },
+  "login_page_subtitle": {
+    "en": "Please sign in with your email or phone to continue.",
+    "fr": "Veuillez vous connecter avec votre e-mail ou téléphone pour continuer.",
+    "afr": "Meld aan met jou e-pos of foon om voort te gaan.",
+    "ar": "يرجى تسجيل الدخول باستخدام بريدك الإلكتروني أو هاتفك للمتابعة."
+  },
   "login_page_question_text": {
-    "en": "Don’t have an account?",
+    "en": "Don't Have an Account?",
     "fr": "Vous n'avez pas de compte ?",
     "afr": "Het jy nie 'n rekening nie?",
     "ar": "ليس لديك حساب؟"
   },
   "login_page_sign_up_link_text": {
-    "en": "sign up",
+    "en": "Sign Up",
     "fr": "S'inscrire",
-    "afr": "teken aan",
+    "afr": "Teken Aan",
     "ar": "اشتراك"
   },
   "forgot_page_title": {
-    "en": "forgot password?",
-    "fr": "mot de passe oublié?",
+    "en": "Forgot Password?",
+    "fr": "Mot de Passe Oublié?",
     "afr": "Wagwoord vergeet?",
     "ar": "هل نسيت كلمة السر؟"
   },
   "forgot_page_sub_title": {
-    "en": "Please enter your email address and we will send you a link to reset your password.",
-    "fr": "Veuillez saisir votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
-    "afr": "Voer asseblief jou e-posadres in en ons sal vir jou 'n skakel stuur om jou wagwoord terug te stel.",
-    "ar": "يرجى إدخال عنوان بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور الخاصة بك."
+    "en": "Please enter your email address and we will send you a code to reset your password.",
+    "fr": "Veuillez saisir votre adresse e-mail et nous vous enverrons un code pour réinitialiser votre mot de passe.",
+    "afr": "Voer asseblief jou e-posadres in en ons sal vir jou 'n kode stuur om jou wagwoord terug te stel.",
+    "ar": "يرجى إدخال عنوان بريدك الإلكتروني وسنرسل لك رمزًا لإعادة تعيين كلمة المرور الخاصة بك."
   },
   "forgot_page_email_input": {
-    "en": "email",
-    "fr": "e-mail",
-    "afr": "e-pos",
+    "en": "Email",
+    "fr": "Email",
+    "afr": "E-pos",
     "ar": "البريد الإلكتروني"
   },
   "forgot_page_submit_button": {
     "en": "Apply",
     "fr": "Appliquer",
     "afr": "Doen aansoek",
-    "ar": "يتقدم"
+    "ar": "طبق"
+  },
+  "forgot_page_back_to_login_btn": {
+    "en": "Back to Login",
+    "fr": "Retour à la connexion",
+    "afr": "Terug na Teken Aan",
+    "ar": "العودة لتسجيل الدخول"
+  },
+  "booking_reset_page_title": {
+    "en": "Reset Password?",
+    "fr": "Réinitialiser le mot de passe ?",
+    "afr": "Stel wagwoord terug?",
+    "ar": "إعادة تعيين كلمة المرور؟"
+  },
+  "booking_reset_page_sub_title": {
+    "en": "We will use this account email to reset your password.",
+    "fr": "Nous utiliserons cet e-mail de compte pour réinitialiser votre mot de passe.",
+    "afr": "Ons sal hierdie rekening-e-pos gebruik om jou wagwoord terug te stel.",
+    "ar": "سنستخدم بريد الحساب هذا لإعادة تعيين كلمة المرور الخاصة بك."
+  },
+  "booking_reset_page_submit_button": {
+    "en": "Reset Password",
+    "fr": "Réinitialiser le mot de passe",
+    "afr": "Stel wagwoord terug",
+    "ar": "إعادة تعيين كلمة المرور"
+  },
+  "booking_reset_page_email_locked_hint": {
+    "en": "This email is your username and cannot be changed here.",
+    "fr": "Cet e-mail est votre nom d'utilisateur et ne peut pas être modifié ici.",
+    "afr": "Hierdie e-pos is jou gebruikersnaam en kan nie hier verander word nie.",
+    "ar": "هذا البريد الإلكتروني هو اسم المستخدم الخاص بك ولا يمكن تغييره هنا."
+  },
+  "booking_login_toast_message": {
+    "en": "Please login to access your booking. Your username is the email you entered while booking.",
+    "fr": "Veuillez vous connecter pour accéder à votre réservation. Votre nom d'utilisateur est l'e-mail saisi lors de la réservation.",
+    "afr": "Meld asseblief aan om toegang tot jou bespreking te kry. Jou gebruikersnaam is die e-pos wat jy tydens bespreking ingevoer het.",
+    "ar": "يرجى تسجيل الدخول للوصول إلى حجزك. اسم المستخدم الخاص بك هو البريد الإلكتروني الذي أدخلته أثناء الحجز."
+  },
+  "booking_login_alert_title": {
+    "en": "Important",
+    "fr": "Important",
+    "afr": "Belangrik",
+    "ar": "مهم"
+  },
+  "booking_login_username_label": {
+    "en": "Your username:",
+    "fr": "Votre nom d'utilisateur :",
+    "afr": "Jou gebruikersnaam:",
+    "ar": "اسم المستخدم الخاص بك:"
+  },
+  "booking_login_username_fallback": {
+    "en": "the email you entered while booking",
+    "fr": "l'e-mail que vous avez saisi lors de la réservation",
+    "afr": "die e-pos wat jy tydens bespreking ingevoer het",
+    "ar": "البريد الإلكتروني الذي أدخلته أثناء الحجز"
+  },
+  "booking_login_reset_instruction_prefix": {
+    "en": "For your password, click",
+    "fr": "Pour votre mot de passe, cliquez sur",
+    "afr": "Vir jou wagwoord, klik",
+    "ar": "لإعادة تعيين كلمة المرور، انقر على"
+  },
+  "booking_login_reset_link_text": {
+    "en": "Reset Password",
+    "fr": "Réinitialiser le mot de passe",
+    "afr": "Stel wagwoord terug",
+    "ar": "إعادة تعيين كلمة المرور"
   },
   "sign_up_page_title": {
-    "en": "sign up",
+    "en": "Sign Up",
     "fr": "S'inscrire",
-    "afr": "teken aan",
+    "afr": "Teken Aan",
     "ar": "اشتراك"
   },
   "sign_up_page_sub_title": {
     "en": "Create an account to easily use Busvally services",
     "fr": "Créez un compte pour utiliser facilement les services Busvally",
     "afr": "Skep 'n rekening om Busvally-dienste maklik te gebruik",
-    "ar": "قم بإنشاء حساب لاستخدام خدمات Busvally بسهولة"
+    "ar": "بسهولة Busvally قم بإنشاء حساب لاستخدام خدمات "
   },
   "sign_up_page_input_email": {
     "en": "Email",
@@ -296,16 +560,16 @@
     "ar": "إعادة كلمة المرور"
   },
   "sign_up_page_input_name": {
-    "en": "first Name",
-    "fr": "prénom",
-    "afr": "eerste naam",
+    "en": "First Name",
+    "fr": "Prénom",
+    "afr": "Eerste Naam",
     "ar": "الاسم الاول"
   },
   "sign_up_page_input_last_name": {
-    "en": "last name",
-    "fr": "nom de famille",
-    "afr": "van",
-    "ar": "اللقب"
+    "en": "Last Name",
+    "fr": "Nom de Famille",
+    "afr": "Van",
+    "ar": "الاسم الثاني"
   },
   "sign_up_page_checkbox_text": {
     "en": "By creating an account you agree to our",
@@ -314,15 +578,15 @@
     "ar": "من خلال إنشاء حساب فإنك توافق على"
   },
   "sign_up_page_terms_link_text": {
-    "en": "terms and condition",
-    "fr": "termes et conditions",
+    "en": "Terms and Conditions",
+    "fr": "Termes et Conditions",
     "afr": "terme en voorwaarde",
-    "ar": "أحكام وشروط"
+    "ar": "الأحكام والشروط"
   },
   "sign_up_page_submit_button": {
-    "en": "sign up",
+    "en": "Sign Up",
     "fr": "S'inscrire",
-    "afr": "teken aan",
+    "afr": "Teken Aan",
     "ar": "اشتراك"
   },
   "sign_up_page_qustion_text": {
@@ -332,34 +596,202 @@
     "ar": "هل لديك حساب؟"
   },
   "sign_up_page_sign_in_link_text": {
-    "en": "sing in",
-    "fr": "s'identifier",
-    "afr": "teken aan",
+    "en": "Sign In",
+    "fr": "S'identifier",
+    "afr": "Teken Aan",
+    "ar": "تسجيل الدخول"
+  },
+  "sign_up_page_id_taken_error": {
+    "en": "ID number is taken",
+    "fr": "Le numero d'identification est deja utilise",
+    "afr": "ID-nommer is reeds gebruik",
+    "ar": "رقم الهوية مستخدم بالفعل"
+  },
+  "sign_up_page_email_taken_error": {
+    "en": "Email is taken",
+    "fr": "L'e-mail est deja utilise",
+    "afr": "E-pos is reeds gebruik",
+    "ar": "البريد الإلكتروني مستخدم بالفعل"
+  },
+  "seo_reset_password_title": {
+    "en": "Reset Password - BusValley",
+    "fr": "Reinitialiser le mot de passe - BusValley",
+    "afr": "Stel wagwoord terug - BusValley",
+    "ar": "إعادة تعيين كلمة المرور - باص فالي"
+  },
+  "reset_password_page_title": {
+    "en": "Reset Password",
+    "fr": "Reinitialiser le mot de passe",
+    "afr": "Stel wagwoord terug",
+    "ar": "إعادة تعيين كلمة المرور"
+  },
+  "reset_password_page_code_placeholder": {
+    "en": "Code",
+    "fr": "Code",
+    "afr": "Kode",
+    "ar": "الكود"
+  },
+  "reset_password_page_password_placeholder": {
+    "en": "Password",
+    "fr": "Mot de passe",
+    "afr": "Wagwoord",
+    "ar": "كلمة المرور"
+  },
+  "reset_password_page_repassword_placeholder": {
+    "en": "Re-password",
+    "fr": "Confirmer le mot de passe",
+    "afr": "Herhaal wagwoord",
+    "ar": "تأكيد كلمة المرور"
+  },
+  "reset_password_page_submit_button": {
+    "en": "Submit",
+    "fr": "Soumettre",
+    "afr": "Dien in",
+    "ar": "إرسال"
+  },
+  "auth_panel_headline": {
+    "en": "Your journey starts here",
+    "fr": "Votre voyage commence ici",
+    "afr": "Jou reis begin hier",
+    "ar": "رحلتك تبدأ من هنا"
+  },
+  "auth_panel_subtitle": {
+    "en": "Create an account to book buses and join our community",
+    "fr": "Créez un compte pour réserver des bus et rejoindre notre communauté",
+    "afr": "Skep 'n rekening om busse te boek en by ons gemeenskap aan te sluit",
+    "ar": "أنشئ حساباً لحجز رحلاتك والانضمام إلى مجتمعنا"
+  },
+  "auth_panel_visit_site": {
+    "en": "Visit site",
+    "fr": "Visiter le site",
+    "afr": "Besoek webwerf",
+    "ar": "زيارة الموقع"
+  },
+  "auth_welcome_strip": {
+    "en": "Welcome to your journey",
+    "fr": "Bienvenue dans votre voyage",
+    "afr": "Welkom by jou reis",
+    "ar": "مرحباً بك في الرحلة"
+  },
+  "auth_account_title": {
+    "en": "Your Account",
+    "fr": "Votre compte",
+    "afr": "Jou rekening",
+    "ar": "حسابك"
+  },
+  "auth_account_subtitle": {
+    "en": "Sign in to book buses and manage your trips",
+    "fr": "Connectez-vous pour réserver des bus et gérer vos trajets",
+    "afr": "Meld aan om busse te boek en jou reise te bestuur",
+    "ar": "سجّل الدخول لحجز الحافلات وإدارة رحلاتك"
+  },
+  "auth_or_continue_with": {
+    "en": "Or continue with",
+    "fr": "Ou continuer avec",
+    "afr": "Of gaan voort met",
+    "ar": "أو تابع باستخدام"
+  },
+  "auth_feature_1_title": {
+    "en": "Book in minutes",
+    "fr": "Réservez en quelques minutes",
+    "afr": "Boek binne minute",
+    "ar": "احجز خلال دقائق"
+  },
+  "auth_feature_1_desc": {
+    "en": "Find routes and reserve seats easily",
+    "fr": "Trouvez des trajets et réservez facilement",
+    "afr": "Vind roetes en bespreek sitplekke maklik",
+    "ar": "اعثر على المسارات واحجز المقاعد بسهولة"
+  },
+  "auth_feature_2_title": {
+    "en": "Track your trip",
+    "fr": "Suivez votre trajet",
+    "afr": "Volg jou reis",
+    "ar": "تحقق من تذكرتك"
+  },
+  "auth_feature_2_desc": {
+    "en": "Real-time updates and e-tickets",
+    "fr": "Mises à jour en temps réel et e-billets",
+    "afr": "Intydse opdaterings en e-kaartjies",
+    "ar": "تحديثات فورية وتذاكر إلكترونية"
+  },
+  "auth_feature_3_title": {
+    "en": "24/7 Support",
+    "fr": "Assistance 24h/24",
+    "afr": "24/7 Ondersteuning",
+    "ar": "دعم على مدار الساعة"
+  },
+  "auth_feature_3_desc": {
+    "en": "We're here whenever you need us",
+    "fr": "Nous sommes là quand vous en avez besoin",
+    "afr": "Ons is hier wanneer jy ons nodig het",
+    "ar": "نحن هنا متي احتجت إلينا"
+  },
+  "auth_continue_google": {
+    "en": "Continue with Google",
+    "fr": "Continuer avec Google",
+    "afr": "Gaan voort met Google",
+    "ar": "متابعة مع جوجل"
+  },
+  "auth_register_tab": {
+    "en": "Register",
+    "fr": "S'inscrire",
+    "afr": "Registreer",
+    "ar": "التسجيل"
+  },
+  "auth_login_tab": {
+    "en": "Login",
+    "fr": "Connexion",
+    "afr": "Teken aan",
     "ar": "تسجيل الدخول"
   },
   "booking_page_departure_title": {
-    "en": "departure",
+    "en": "Departure",
     "fr": "Départ",
-    "afr": "vertrek",
-    "ar": "الاقلاع"
+    "afr": "Vertrek",
+    "ar": "الذهاب"
   },
   "booking_page_return_title": {
-    "en": "return",
-    "fr": "revenir",
-    "afr": "terugkeer",
-    "ar": "إرجاع"
+    "en": "Return",
+    "fr": "Retour",
+    "afr": "Terugkeer",
+    "ar": "العودة"
+  },
+  "booking_page_other_dates": {
+    "en": "Other dates:",
+    "fr": "Autres dates :",
+    "afr": "Ander datums:",
+    "ar": "تواريخ أخرى:"
+  },
+  "booking_page_card_title_company": {
+    "en": "Company",
+    "fr": "Entreprise",
+    "afr": "Maatskappy",
+    "ar": "الشركة"
   },
   "booking_page_card_title_buses_found": {
-    "en": "buses found",
-    "fr": "bus trouvés",
-    "afr": "busse gevind",
-    "ar": "وجدت الحافلات"
+    "en": "Buses Found",
+    "fr": "Buses Trouvés",
+    "afr": "Busse Gevind",
+    "ar": "الرحلات المتاحة"
+  },
+  "booking_page_card_title_company_category": {
+    "en": "Category Type",
+    "fr": "Type de Catégorie",
+    "afr": "Kategorie Tipe",
+    "ar": "نوع الفئة"
+  },
+  "booking_page_card_title_bus_type": {
+    "en": "Bus Type",
+    "fr": "Type de Bus",
+    "afr": "Bus Tipe",
+    "ar": "نوع الباص"
   },
   "booking_page_card_title_departure": {
     "en": "departure",
     "fr": "Départ",
     "afr": "vertrek",
-    "ar": "الاقلاع"
+    "ar": "الذهاب"
   },
   "booking_page_card_title_duration": {
     "en": "duration",
@@ -383,20 +815,37 @@
     "en": "fare",
     "fr": "tarif",
     "afr": "tarief",
-    "ar": "أجرة"
+    "ar": "السعر"
   },
-
   "booking_page_card_title_seat_available": {
     "en": "seat available",
     "fr": "siège disponible",
     "afr": "sitplek beskikbaar",
     "ar": "المقعد متاح"
   },
+  "booking_page_seats_label": {
+    "en": "Seats",
+    "fr": "Places",
+    "afr": "Sitplekke",
+    "ar": "مقاعد"
+  },
+  "booking_page_luggage_service_label": {
+    "en": "Luggage service",
+    "fr": "Service bagages",
+    "afr": "Bagasi diens",
+    "ar": "خدمة الأمتعة"
+  },
+  "booking_page_luggage_service_short": {
+    "en": "Luggage",
+    "fr": "Bagages",
+    "afr": "Bagasi",
+    "ar": "أمتعة"
+  },
   "booking_page_card_bus_photos_btn": {
     "en": "bus photos",
     "fr": "photos d'autobus",
     "afr": "bus foto's",
-    "ar": "صور الحافلة"
+    "ar": "صور الباص"
   },
   "booking_page_card_reviews_btn": {
     "en": "reviews",
@@ -410,11 +859,59 @@
     "afr": "besprekingsbeleide",
     "ar": "سياسات الحجز"
   },
+  "booking_page_cancellation_policy_title": {
+    "en": "Cancellation policy",
+    "fr": "Politique d'annulation",
+    "afr": "Kansellasiebeleid",
+    "ar": "سياسة الإلغاء"
+  },
+  "booking_page_cancellation_time_col": {
+    "en": "Cancellation Time",
+    "fr": "Délai d'annulation",
+    "afr": "Kansellasietyd",
+    "ar": "وقت الإلغاء"
+  },
+  "booking_page_refund_percentage_col": {
+    "en": "Refund percentage",
+    "fr": "Pourcentage de remboursement",
+    "afr": "Terugbetalingspersentasie",
+    "ar": "نسبة الاسترداد"
+  },
+  "booking_page_cancel_hours_before_until": {
+    "en": "{hours}h before departure",
+    "fr": "{hours}h avant le départ",
+    "afr": "{hours}u voor vertrek",
+    "ar": "{hours} ساعة قبل المغادرة"
+  },
+  "booking_page_cancel_less_than_until": {
+    "en": "less than {hours}h before departure",
+    "fr": "moins de {hours}h avant le départ",
+    "afr": "minder as {hours}u voor vertrek",
+    "ar": "أقل من {hours} ساعة قبل المغادرة"
+  },
+  "booking_page_refund_percent": {
+    "en": "{percent}% Refund",
+    "fr": "{percent}% de remboursement",
+    "afr": "{percent}% terugbetaling",
+    "ar": "استرداد {percent}%"
+  },
+  "booking_page_no_refund": {
+    "en": "No refund",
+    "fr": "Aucun remboursement",
+    "afr": "Geen terugbetaling",
+    "ar": "لا استرداد"
+  },
+  "booking_page_no_cancellation_policy": {
+    "en": "No cancellation policy available for this trip.",
+    "fr": "Aucune politique d'annulation disponible pour ce voyage.",
+    "afr": "Geen kansellasiebeleid beskikbaar vir hierdie rit nie.",
+    "ar": "لا توجد سياسة إلغاء متاحة لهذه الرحلة."
+  },
   "booking_page_card_reveiw_btn": {
     "en": "review",
     "fr": "examen",
     "afr": "resensie",
-    "ar": "إعادة النظر"
+    "ar": "التقييم"
   },
   "booking_page_card_view_seats_btn": {
     "en": "view seat",
@@ -438,25 +935,73 @@
     "en": "seat legend",
     "fr": "légende du siège",
     "afr": "sitplek legende",
-    "ar": "أسطورة المقعد"
+    "ar": "تصميم المقاعد"
   },
   "booking_page_unavailable": {
-    "en": "unavailable",
+    "en": "Unavailable",
     "fr": "indisponible",
     "afr": "nie beskikbaar nie",
     "ar": "غير متوفره"
   },
   "booking_page_available": {
-    "en": "available",
+    "en": "Available",
     "fr": "disponible",
     "afr": "beskikbaar",
     "ar": "متوفرة"
   },
   "booking_page_book": {
-    "en": "book",
+    "en": "Book",
     "fr": "livre",
     "afr": "boek",
-    "ar": "الكتاب"
+    "ar": "حجز"
+  },
+  "booking_page_economy_class": {
+    "en": "Economy Class",
+    "fr": "Classe économique",
+    "afr": "Ekonomiese klas",
+    "ar": "الدرجة الاقتصادية"
+  },
+  "booking_page_economy_class_hold": {
+    "en": "Economy class under booking",
+    "fr": "Classe économique en cours de réservation",
+    "afr": "Ekonomiese klas besig om bespreek te word",
+    "ar": "الدرجة الاقتصادية قيد الحجز"
+  },
+  "booking_page_other_class": {
+    "en": "Other class",
+    "fr": "autre classe",
+    "afr": "ander klas",
+    "ar": "فئة أخرى"
+  },
+  "booking_page_other_class_hold": {
+    "en": "Other class under booking",
+    "fr": "Autre classe en cours de réservation",
+    "afr": "Ander klas besig om bespreek te word",
+    "ar": "فئة أخرى قيد الحجز"
+  },
+  "booking_page_wc": {
+    "en": "WC ",
+    "fr": "toilettes",
+    "afr": "toilet",
+    "ar": "دورة المياه"
+  },
+  "booking_page_booked_for_all": {
+    "en": "Booked for all",
+    "fr": "réservé pour tous",
+    "afr": "bespreek vir almal",
+    "ar": "محجوز للجميع"
+  },
+  "booking_page_stairs_up": {
+    "en": "stairs up",
+    "fr": "escaliers en haut",
+    "afr": "trappe op",
+    "ar": "سلالم لأعلى"
+  },
+  "booking_page_stairs_down": {
+    "en": "stairs down",
+    "fr": "escaliers en bas",
+    "afr": "trappe af",
+    "ar": "سلالم لأسفل"
   },
   "booking_page_adul_seat": {
     "en": "adult seat",
@@ -480,37 +1025,67 @@
     "en": "Bus Facilities",
     "fr": "Installations d'autobus",
     "afr": "Busfasiliteite",
-    "ar": "مرافق الحافلات"
+    "ar": "خدمات بالباص"
   },
   "booking_page_boarding_title": {
     "en": "boarding point",
     "fr": "point d'embarquement",
     "afr": "instappunt",
-    "ar": "نقطة الصعود"
+    "ar": "نقطة الركوب"
   },
   "booking_page_dropping_title": {
     "en": "dropping point",
     "fr": "point de chute",
     "afr": "valpunt",
-    "ar": "نقطة اسقاط"
+    "ar": "نقطة النزول"
+  },
+  "booking_page_boarding_placeholder": {
+    "en": "-- Select Boarding Point --",
+    "fr": "-- Sélectionnez un point d'embarquement --",
+    "afr": "-- Kies 'n instappunt --",
+    "ar": "-- اختر نقطة الركوب --"
+  },
+  "booking_page_dropping_placeholder": {
+    "en": "-- Select Dropping Point --",
+    "fr": "-- Sélectionnez un point de chute --",
+    "afr": "-- Kies 'n valpunt --",
+    "ar": "-- اختر نقطة النزول --"
   },
   "selected_boarding_title": {
     "en": "boarding point ",
     "fr": "point d'embarquement ",
     "afr": "instappunt",
-    "ar": "نقطة الصعود"
+    "ar": "نقطة الركوب"
   },
   "selected_dropping_title": {
     "en": "dropping point",
     "fr": "point de chute",
     "afr": "valpunt",
-    "ar": "نقطة اسقاط"
+    "ar": "نقطة النزول"
   },
   "booking_page_fare_details_title": {
     "en": "fare details",
     "fr": "détails du tarif",
     "afr": "tarief besonderhede",
-    "ar": "تفاصيل الأجرة"
+    "ar": "تفاصيل السعر"
+  },
+  "booking_page_seat_no_label": {
+    "en": "Seat No",
+    "fr": "Numéro de siège",
+    "afr": "Sitplek nommer",
+    "ar": "رقم المقعد"
+  },
+  "booking_page_selected_seats_title": {
+    "en": "SELECTED SEATS",
+    "fr": "SIÈGES SÉLECTIONNÉS",
+    "afr": "GESELEKTEERDE SITPLEKKE",
+    "ar": "المقاعد المحددة"
+  },
+  "booking_page_no_seats_selected": {
+    "en": "No seats selected yet. Please tap on a seat to select.",
+    "fr": "Aucun siège sélectionné. Veuillez appuyer sur un siège pour le sélectionner.",
+    "afr": "Geen sitplekke gekies nie. Tik asseblief op 'n sitplek om te kies.",
+    "ar": "لم يتم تحديد مقاعد بعد. يرجى النقر على مقعد للاختيار."
   },
   "booking_page_child_price_title": {
     "en": "child price",
@@ -534,7 +1109,7 @@
     "en": "amount",
     "fr": "montante",
     "afr": "bedrag",
-    "ar": "مقدار"
+    "ar": "المبلغ"
   },
   "booing_page_total_ammount_currency": {
     "en": "Tk",
@@ -542,8 +1117,38 @@
     "afr": "Tk",
     "ar": ""
   },
+  "currency_code_display": {
+    "en": "EGP",
+    "fr": "EGP",
+    "afr": "EGP",
+    "ar": "ج.م"
+  },
+  "booking_page_safe_comfortable_journey": {
+    "en": "Safe & Comfortable Journey",
+    "fr": "Trajet sûr et confortable",
+    "afr": "Veilige en gemaklike reis",
+    "ar": "رحلة آمنة ومريحة"
+  },
+  "booking_page_hour_abbr": {
+    "en": "hr",
+    "fr": "h",
+    "afr": "uur",
+    "ar": "س"
+  },
+  "booking_page_km": {
+    "en": "Km",
+    "fr": "km",
+    "afr": "km",
+    "ar": "كم"
+  },
+  "booking_page_total_ammount_title": {
+    "en": "Total Amount",
+    "fr": "Montant total",
+    "afr": "Totale bedrag",
+    "ar": "المبلغ الإجمالي"
+  },
   "booking_page_Proccess_to_book_btn": {
-    "en": "proccess to book",
+    "en": "Process To Book",
     "fr": "processus de réservation",
     "afr": "proses om te bespreek",
     "ar": "عملية للحجز"
@@ -567,10 +1172,88 @@
     "ar": "إعادة ضبط"
   },
   "side_bar_bus_types_title": {
-    "en": "bus types",
+    "en": "Bus Types",
     "fr": "type d'autobus",
     "afr": "bus tipes",
-    "ar": "أنواع الحافلات"
+    "ar": "أنواع الباصات"
+  },
+  "side_bar_company_name_title": {
+    "en": "Company Name",
+    "fr": "Nom de l'entreprise",
+    "afr": "Maatskappy Naam",
+    "ar": "اسم الشركة"
+  },
+  "side_bar_category_type_title": {
+    "en": "Category Type",
+    "fr": "Type de catégorie",
+    "afr": "Kategorie Tipe",
+    "ar": "نوع الفئة"
+  },
+  "side_bar_bus_type_hiace_new": {
+    "en": "Hiace new design",
+    "fr": "Hiace nouveau design",
+    "afr": "Hiace nuwe ontwerp",
+    "ar": "هايس التصميم الجديد"
+  },
+  "side_bar_bus_type_hiace_old": {
+    "en": "Hiace old design",
+    "fr": "Hiace ancien design",
+    "afr": "Hiace ou ontwerp",
+    "ar": "هايس التصميم القديم"
+  },
+  "side_bar_bus_type_coaster": {
+    "en": "Coaster",
+    "fr": "Coaster",
+    "afr": "Coaster",
+    "ar": "كوستر"
+  },
+  "side_bar_bus_type_double_decker": {
+    "en": "Double decker bus",
+    "fr": "Bus à impériale",
+    "afr": "Dubbeldekkers bus",
+    "ar": "حافلة ذات طابقين"
+  },
+  "side_bar_bus_type_mani": {
+    "en": "Mani bus (33)",
+    "fr": "Bus Mani (33)",
+    "afr": "Mani bus (33)",
+    "ar": "حافلة ماني (33)"
+  },
+  "side_bar_bus_type_normal": {
+    "en": "Normal bus",
+    "fr": "Bus normal",
+    "afr": "Normale bus",
+    "ar": "حافلة عادية"
+  },
+  "side_bar_category_elite": {
+    "en": "Elite",
+    "fr": "Élite",
+    "afr": "Elite",
+    "ar": "النخبة"
+  },
+  "side_bar_category_business": {
+    "en": "Business",
+    "fr": "Affaires",
+    "afr": "Besigheid",
+    "ar": "رجال الأعمال"
+  },
+  "side_bar_category_vip": {
+    "en": "VIP",
+    "fr": "VIP",
+    "afr": "VIP",
+    "ar": "في اي بي"
+  },
+  "side_bar_category_economy": {
+    "en": "Economy",
+    "fr": "Économie",
+    "afr": "Ekonomie",
+    "ar": "اقتصادي"
+  },
+  "side_bar_category_luxury": {
+    "en": "Luxury",
+    "fr": "Luxe",
+    "afr": "Luukse",
+    "ar": "فاخر"
   },
   "side_bar_departure_time_title": {
     "en": "departure time",
@@ -585,16 +1268,22 @@
     "ar": "وقت الوصول"
   },
   "side_bar_fare_summery_title": {
-    "en": "fare summery",
-    "fr": "récapitulatif des tarifs",
-    "afr": "tarief opsomming",
-    "ar": "ملخص الأجرة"
+    "en": "Price Details",
+    "fr": "Détails du prix",
+    "afr": "Prys besonderhede",
+    "ar": "تفاصيل السعر"
+  },
+  "side_bar_seats_label": {
+    "en": "Seats:",
+    "fr": "Sièges:",
+    "afr": "Sitplekke:",
+    "ar": "المقاعد:"
   },
   "side_bar_base_fare_title": {
     "en": "base fare",
     "fr": "tarif de base",
     "afr": "basis tarief",
-    "ar": "الاجرة الاساسية"
+    "ar": "السعر الاساسية"
   },
   "side_bar_tax_title": {
     "en": "tax",
@@ -606,7 +1295,7 @@
     "en": "return ticket fare",
     "fr": "billet aller-retour",
     "afr": "retoerkaartjie tarief",
-    "ar": "أجرة تذكرة العودة"
+    "ar": "سعر تذكرة العودة"
   },
   "side_bar_return_ticket_tax_title": {
     "en": "return ticket tax",
@@ -615,10 +1304,10 @@
     "ar": "ضريبة تذكرة العودة"
   },
   "side_bar_sub_total_ammount_title": {
-    "en": "subtotal amount",
-    "fr": "montant du sous-total",
-    "afr": "subtotale bedrag",
-    "ar": "المبلغ الاجمالي"
+    "en": "Subtotal Amount",
+    "fr": "Montant du sous-total",
+    "afr": "Subtotale bedrag",
+    "ar": "المبلغ الإجمالي الفرعي"
   },
   "side_bar_total_discount": {
     "en": "discount",
@@ -627,9 +1316,9 @@
     "ar": "تخفيض"
   },
   "side_bar_total_ammount": {
-    "en": "total amount",
-    "fr": "montant total",
-    "afr": "totale bedrag",
+    "en": "Total Amount",
+    "fr": "Montant total",
+    "afr": "Totale bedrag",
     "ar": "المبلغ الإجمالي"
   },
   "side_bar_dicount_title": {
@@ -639,23 +1328,100 @@
     "ar": "تطبيق الخصم"
   },
   "side_bar_dicount_sub_title": {
-    "en": "Have a Discount/ Promio code to Redeem",
+    "en": "Have a Discount/ Promo code to Redeem",
     "fr": "Avoir un rabais/ Code promo à utiliser",
     "afr": "Het 'n afslag/ Promio-kode om te gebruik",
-    "ar": "احصل على كود خصم / بروميو للاسترداد"
+    "ar": "احصل على كود خصم / برومو للاسترداد"
   },
-
+  "payment_timer_notice": {
+    "en": "You have 10 minutes to complete your payment. Please do not refresh or leave this page while your payment is in process. If your payment is not completed or is cancelled, you will be redirected to the home page and your selected seats will be released.",
+    "ar": "لديك 10 دقائق لإكمال الدفع. يرجى عدم تحديث أو مغادرة هذه الصفحة أثناء معالجة الدفع. إذا لم يتم إكمال الدفع أو تم الإلغاء، سيتم إعادتك إلى الصفحة الرئيسية وسيتم تحرير المقاعد المحددة.",
+    "fr": "Vous disposez de 10 minutes pour finaliser votre paiement. Veuillez ne pas actualiser ou quitter cette page pendant le traitement de votre paiement. Si le paiement n'est pas effectué ou est annulé, vous serez redirigé vers la page d'accueil et vos sièges sélectionnés seront libérés.",
+    "afr": "U het 10 minute om u betaling te voltooi. Moet asseblief nie hierdie bladsy verfris of verlaat terwyl u betaling verwerk word nie. As betaling nie voltooi word of gekanselleer word nie, sal u na die tuisblad herlei word en u gekose sitplekke sal vrygestel word."
+  },
+  "checkout_page_payment_method_title": {
+    "en": "Select Payment Method",
+    "ar": "اختر طريقة الدفع",
+    "fr": "Sélectionner le mode de paiement",
+    "afr": "Kies Betalingsmetode"
+  },
+  "checkout_page_card_payment": {
+    "en": "Bank Payment",
+    "ar": "الدفع البنكي",
+    "fr": "Paiement bancaire",
+    "afr": "Bankbetaling"
+  },
+  "checkout_page_card_payment_desc": {
+    "en": "Pay with your credit or debit card or mobile wallet",
+    "ar": "ادفع ببطاقة الائتمان أو الخصم أو المحفظة الإلكترونية",
+    "fr": "Payez avec votre carte ou portefeuille mobile",
+    "afr": "Betaal met jou krediet- of debietkaart of mobiele beursie"
+  },
+  "checkout_page_wallet_payment": {
+    "en": "Wallet Payment",
+    "ar": "دفع بالمحفظة",
+    "fr": "Paiement par portefeuille",
+    "afr": "Beursie Betaling"
+  },
+  "checkout_page_wallet_payment_desc": {
+    "en": "Pay using your digital wallet",
+    "ar": "ادفع باستخدام محفظتك الرقمية",
+    "fr": "Payez en utilisant votre portefeuille numérique",
+    "afr": "Betaal met jou digitale beursie"
+  },
+  "checkout_page_card_details_title": {
+    "en": "Bank Payment Details",
+    "ar": "تفاصيل الدفع البنكي",
+    "fr": "Détails du paiement bancaire",
+    "afr": "Bankbetalingsbesonderhede"
+  },
+  "checkout_page_wallet_details_title": {
+    "en": "Wallet Details",
+    "ar": "تفاصيل المحفظة",
+    "fr": "Détails du portefeuille",
+    "afr": "Beursie Besonderhede"
+  },
+  "checkout_page_complete_fields_message": {
+    "en": "Please complete all required fields above to enable payment options",
+    "ar": "يرجى إكمال جميع الحقول المطلوبة أعلاه لتمكين خيارات الدفع",
+    "fr": "Veuillez remplir tous les champs requis ci-dessus pour activer les options de paiement",
+    "afr": "Voltooi asseblief alle vereiste velde hierbo om betalingsopsies te aktiveer"
+  },
+  "checkout_page_complete_required_fields": {
+    "en": "Complete Required Fields ({completed}/{total})",
+    "ar": "أكمل الحقول المطلوبة ({completed}/{total})",
+    "fr": "Remplir les champs requis ({completed}/{total})",
+    "afr": "Voltooi vereiste velde ({completed}/{total})"
+  },
+  "checkout_page_payment_method_info": {
+    "en": "Select a payment method below to proceed with payment",
+    "ar": "اختر طريقة الدفع أدناه للمتابعة",
+    "fr": "Sélectionnez un mode de paiement ci-dessous pour procéder au paiement",
+    "afr": "Kies 'n betalingsmetode hieronder om voort te gaan"
+  },
   "side_bar_promo_code_text": {
     "en": "promo code",
     "fr": "code promo",
     "afr": "promosie kode",
-    "ar": "رمز ترويجي"
+    "ar": "كودالخصم"
   },
   "side_bar_promo_code_btn": {
     "en": "apply",
     "fr": "appliquer",
     "afr": " aansoek doen",
-    "ar": "يتقدم"
+    "ar": "طبق"
+  },
+  "coupon_applied_success": {
+    "en": "Discount applied",
+    "fr": "Discount applied",
+    "afr": "Discount applied",
+    "ar": "تم تطبيق الخصم"
+  },
+  "coupon_invalid_error": {
+    "en": "coupon not valid",
+    "fr": "coupon not valid",
+    "afr": "coupon not valid",
+    "ar": "كود الخصم غير صالح"
   },
   "checkout_page_sub_title": {
     "en": "travel details",
@@ -711,11 +1477,41 @@
     "afr": "passasier",
     "ar": "راكب"
   },
+  "checkout_page_note_title": {
+    "en": "Note",
+    "fr": "Note",
+    "afr": "Nota",
+    "ar": "ملاحظة"
+  },
+  "checkout_page_note_input_text": {
+    "en": "Enter any additional notes or comments",
+    "fr": "Entrez des notes ou commentaires supplémentaires",
+    "afr": "Voer enige bykomende notas of opmerkings in",
+    "ar": "أدخل أي ملاحظات أو تعليقات إضافية"
+  },
   "checkout_page_passenger_input_text": {
-    "en": "Given name",
+    "en": "First Name",
     "fr": "Prénom",
-    "afr": "Noemnaam",
-    "ar": "الاسم المعطى"
+    "afr": "Voornaam",
+    "ar": "الاسم الأول"
+  },
+  "checkout_page_passenger_last_name_input_text": {
+    "en": "Last Name",
+    "fr": "Nom de famille",
+    "afr": "Van",
+    "ar": "الاسم الثاني"
+  },
+  "checkout_page_gender_mr": {
+    "en": "Mr",
+    "fr": "M.",
+    "afr": "Mnr",
+    "ar": "السيد"
+  },
+  "checkout_page_gender_ms": {
+    "en": "Ms",
+    "fr": "Mme",
+    "afr": "Mev",
+    "ar": "السيدة"
   },
   "checkout_page_nid_title": {
     "en": "NID / Passport",
@@ -727,7 +1523,7 @@
     "en": "Ducoment No",
     "fr": "Document n°",
     "afr": "Dokument No",
-    "ar": "رقم الوثيقة"
+    "ar": "الرقم القومي"
   },
   "checkout_page_zip_title": {
     "en": "zip code",
@@ -751,13 +1547,13 @@
     "en": "address",
     "fr": "adresse",
     "afr": "adres",
-    "ar": "تبوك"
+    "ar": "العنوان"
   },
   "checkout_page_address_input_text": {
     "en": "Address",
     "fr": "adresse",
     "afr": "adres",
-    "ar": "تبوك"
+    "ar": "العنوان"
   },
   "checkout_page_country_title": {
     "en": "country name",
@@ -775,7 +1571,7 @@
     "en": "Create Account?",
     "fr": "Créer un compte?",
     "afr": "Skep rekening?",
-    "ar": "إصنع حساب؟"
+    "ar": "إنشاء حساب؟"
   },
   "checkout_page_payNow_radio_btn": {
     "en": "Pay Now",
@@ -795,6 +1591,12 @@
     "afr": "Kanselleer",
     "ar": "إلغاء"
   },
+  "checkout_page_back_btn": {
+    "en": "Back",
+    "fr": "Retour",
+    "afr": "Terug",
+    "ar": "رجوع"
+  },
   "checkout_page_make_payment_btn": {
     "en": "Make Payment",
     "fr": "Effectuer Le Paiement",
@@ -807,17 +1609,89 @@
     "afr": "bespreek jou kaartjie",
     "ar": "احجز تذكرتك"
   },
+  "checkout_page_mandatory_checklist": {
+    "en": "Mandatory check-list for passengers:",
+    "fr": "Liste de contrôle obligatoire pour les passagers :",
+    "afr": "Verpligte kontrolelys vir passasiers:",
+    "ar": "قائمة التحقق الإلزامية للمسافرين:"
+  },
+  "checkout_page_no_policies_available": {
+    "en": "No booking policies available.",
+    "fr": "Aucune politique de réservation disponible.",
+    "afr": "Geen besprekingsbeleide beskikbaar nie.",
+    "ar": "لا توجد سياسات حجز متاحة."
+  },
+  "checkout_page_loading_policies": {
+    "en": "Loading booking policies...",
+    "fr": "Chargement des politiques de réservation...",
+    "afr": "Laai besprekingsbeleide...",
+    "ar": "جاري تحميل سياسات الحجز..."
+  },
+  "checkout_page_policy_acceptance": {
+    "en": "I have read and agree to the booking policy for this specific bus service.",
+    "fr": "J'ai lu et accepté la politique de réservation pour ce service de bus spécifique.",
+    "afr": "Ek het die besprekingsbeleid vir hierdie spesifieke busdiens gelees en aanvaar.",
+    "ar": "لقد قرأت ووافقت على سياسة الحجز لهذه الخدمة الحافلة المحددة."
+  },
   "tickets_page_navigation_laguess_btn": {
     "en": "laguess",
     "fr": "lagues",
     "afr": "lag",
-    "ar": "لاغوس"
+    "ar": "اللغه"
   },
   "tickets_page_navigation_profile_btn": {
     "en": "profile",
     "fr": "profile",
     "afr": "profiel",
     "ar": "الملف الشخصي"
+  },
+  "tickets_page_navigation_wallet_btn": {
+    "en": "Wallet",
+    "fr": "Portefeuille",
+    "afr": "Beursie",
+    "ar": "المحفظة"
+  },
+  "tickets_page_navigation_notifications_btn": {
+    "en": "Notifications",
+    "fr": "Notifications",
+    "afr": "Kennisgewings",
+    "ar": "الإشعارات"
+  },
+  "notifications_page_empty": {
+    "en": "No notifications yet",
+    "fr": "Aucune notification",
+    "afr": "Geen kennisgewings nie",
+    "ar": "لا توجد إشعارات"
+  },
+  "notifications_page_mark_all": {
+    "en": "Mark all read",
+    "fr": "Tout marquer comme lu",
+    "afr": "Merk alles as gelees",
+    "ar": "تعليم الكل كمقروء"
+  },
+  "notifications_page_load_more": {
+    "en": "Load more",
+    "fr": "Charger plus",
+    "afr": "Laai meer",
+    "ar": "عرض المزيد"
+  },
+  "notifications_page_error": {
+    "en": "Could not load notifications",
+    "fr": "Impossible de charger les notifications",
+    "afr": "Kon nie kennisgewings laai nie",
+    "ar": "تعذر تحميل الإشعارات"
+  },
+  "notifications_page_delete_all": {
+    "en": "Delete all",
+    "fr": "Tout supprimer",
+    "afr": "Vee alles uit",
+    "ar": "حذف الكل"
+  },
+  "notifications_page_delete_confirm": {
+    "en": "Delete all notifications?",
+    "fr": "Supprimer toutes les notifications ?",
+    "afr": "Alle kennisgewings uitvee?",
+    "ar": "حذف كل الإشعارات؟"
   },
   "tickets_page_navigation_change_password_btn": {
     "en": "change password",
@@ -831,17 +1705,143 @@
     "afr": "teken uit",
     "ar": "تسجيل خروج"
   },
+  "logout_confirmation_message": {
+    "en": "Are you sure you want to log out?",
+    "fr": "Êtes-vous sûr de vouloir vous déconnecter?",
+    "afr": "Is jy seker jy wil uitteken?",
+    "ar": "هل أنت متأكد أنك تريد تسجيل الخروج؟"
+  },
+  "logout_cancel_btn": {
+    "en": "Cancel",
+    "fr": "Annuler",
+    "afr": "Kanselleer",
+    "ar": "إلغاء"
+  },
+  "logout_confirm_btn": {
+    "en": "Log out",
+    "fr": "Se déconnecter",
+    "afr": "Teken uit",
+    "ar": "تسجيل الخروج"
+  },
+  "tickets_page_navigation_delete_account_btn": {
+    "en": "Delete Account",
+    "fr": "Supprimer le compte",
+    "afr": "Verwyder rekening",
+    "ar": "حذف الحساب"
+  },
+  "delete_account_title": {
+    "en": "Delete Account",
+    "fr": "Supprimer le compte",
+    "afr": "Verwyder rekening",
+    "ar": "حذف الحساب"
+  },
+  "delete_account_description": {
+    "en": "We're sorry to see you go. Please let us know why you're deleting your account so we can improve our service.",
+    "fr": "Nous sommes désolés de vous voir partir. Veuillez nous faire savoir pourquoi vous supprimez votre compte afin que nous puissions améliorer notre service.",
+    "afr": "Ons is jammer om te sien dat jy gaan. Laat ons asseblief weet waarom jy jou rekening verwyder sodat ons ons diens kan verbeter.",
+    "ar": "نأسف لرؤيتك تغادر. يرجى إخبارنا عن سبب حذف حسابك حتى نتمكن من تحسين خدمتنا."
+  },
+  "delete_account_warning": {
+    "en": "⚠️ Warning: This action cannot be undone. All your data will be permanently deleted.",
+    "fr": "⚠️ Avertissement: Cette action ne peut pas être annulée. Toutes vos données seront définitivement supprimées.",
+    "afr": "⚠️ Waarskuwing: Hierdie aksie kan nie ongedaan gemaak word nie. Al jou data sal permanent verwyder word.",
+    "ar": "⚠️ تحذير: لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع بياناتك بشكل دائم."
+  },
+  "delete_account_reason_not_many_trips": {
+    "en": "There aren't many trips.",
+    "fr": "Il n'y a pas beaucoup de voyages.",
+    "afr": "Daar is nie baie reise nie.",
+    "ar": "لا توجد رحلات كثيرة."
+  },
+  "delete_account_reason_too_complicated": {
+    "en": "The app is too complicated/difficult to use.",
+    "fr": "L'application est trop compliquée/difficile à utiliser.",
+    "afr": "Die app is te ingewikkeld/moeilik om te gebruik.",
+    "ar": "الموقع معقد جدًا / صعب الاستخدام."
+  },
+  "delete_account_reason_too_many_notifications": {
+    "en": "I am receiving too many notifications/emails.",
+    "fr": "Je reçois trop de notifications/emails.",
+    "afr": "Ek ontvang te veel kennisgewings/e-posse.",
+    "ar": "أتلقى الكثير من الإشعارات / رسائل البريد الإلكتروني."
+  },
+  "delete_account_reason_no_longer_need": {
+    "en": "I no longer need this type of service.",
+    "fr": "Je n'ai plus besoin de ce type de service.",
+    "afr": "Ek het nie meer hierdie tipe diens nodig nie.",
+    "ar": "لم أعد بحاجة إلى هذا النوع من الخدمة."
+  },
+  "delete_account_reason_performance_slow": {
+    "en": "The performance is too slow.",
+    "fr": "Les performances sont trop lentes.",
+    "afr": "Die prestasie is te stadig.",
+    "ar": "الأداء بطيء جدًا."
+  },
+  "delete_account_reason_other": {
+    "en": "Other (please specify below).",
+    "fr": "Autre (veuillez préciser ci-dessous).",
+    "afr": "Ander (spesifiseer asseblief hieronder).",
+    "ar": "أخرى (يرجى التحديد أدناه)."
+  },
+  "delete_account_loading_reasons": {
+    "en": "Loading deletion reasons...",
+    "fr": "Chargement des raisons de suppression...",
+    "afr": "Laai uitvee redes...",
+    "ar": "جاري تحميل أسباب الحذف..."
+  },
+  "delete_account_error_load_reasons": {
+    "en": "Failed to load deletion reasons",
+    "fr": "Échec du chargement des raisons de suppression",
+    "afr": "Kon nie uitvee redes laai nie",
+    "ar": "تعذر تحميل أسباب الحذف"
+  },
+  "delete_account_other_placeholder": {
+    "en": "Please specify your reason...",
+    "fr": "Veuillez préciser votre raison...",
+    "afr": "Spesifiseer asseblief jou rede...",
+    "ar": "يرجى تحديد سببك..."
+  },
+  "delete_account_submit_btn": {
+    "en": "Submit",
+    "fr": "Soumettre",
+    "afr": "Dien in",
+    "ar": "إرسال"
+  },
+  "delete_account_confirm_title": {
+    "en": "Are you sure you want to permanently delete your account?",
+    "fr": "Êtes-vous sûr de vouloir supprimer définitivement votre compte?",
+    "afr": "Is jy seker jy wil jou rekening permanent verwyder?",
+    "ar": "هل أنت متأكد أنك تريد حذف حسابك نهائيًا؟"
+  },
+  "delete_account_confirm_subtitle": {
+    "en": "This action cannot be undone. All your data will be permanently deleted.",
+    "fr": "Cette action ne peut pas être annulée. Toutes vos données seront définitivement supprimées.",
+    "afr": "Hierdie aksie kan nie ongedaan gemaak word nie. Al jou data sal permanent verwyder word.",
+    "ar": "لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع بياناتك بشكل دائم."
+  },
+  "delete_account_confirm_cancel": {
+    "en": "Cancel",
+    "fr": "Annuler",
+    "afr": "Kanselleer",
+    "ar": "إلغاء"
+  },
+  "delete_account_confirm_confirm": {
+    "en": "Yes, delete my account",
+    "fr": "Oui, supprimer mon compte",
+    "afr": "Ja, verwyder my rekening",
+    "ar": "نعم ، احذف حسابي"
+  },
   "tickets_page_navigation_tickets_btn": {
     "en": "tickets",
     "fr": "des billets",
     "afr": "kaartjies",
-    "ar": "تذاكر"
+    "ar": "التذاكر"
   },
   "tickets_page_booking_id": {
     "en": "Booking Id",
     "fr": "Identifiant de réservation",
     "afr": "Besprekings-ID",
-    "ar": "معرف الحجز"
+    "ar": "كود الحجز"
   },
   "tickets_page_payment_btn": {
     "en": "payment",
@@ -853,7 +1853,199 @@
     "en": "view",
     "fr": "voir",
     "afr": "beskou",
-    "ar": "رأي"
+    "ar": "أظهر"
+  },
+  "tickets_page_review_btn": {
+    "en": "review",
+    "fr": "examen",
+    "afr": "hersien",
+    "ar": "مراجعة"
+  },
+  "tickets_page_invoice_btn": {
+    "en": "Invoice",
+    "fr": "Facture",
+    "afr": "Faktuur",
+    "ar": "الفاتورة"
+  },
+  "tickets_page_cancel_btn": {
+    "en": "Cancel",
+    "fr": "Annuler",
+    "afr": "Kanselleer",
+    "ar": "إلغاء"
+  },
+  "tickets_cancel_confirm_message": {
+    "en": "Review the amounts below before you cancel.",
+    "fr": "Vérifiez les montants ci-dessous avant d'annuler.",
+    "afr": "Hersien die bedrae hieronder voordat jy kanselleer.",
+    "ar": "راجع المبالغ أدناه قبل الإلغاء."
+  },
+  "tickets_cancel_confirm_no": {
+    "en": "No, keep booking",
+    "fr": "Non, conserver la réservation",
+    "afr": "Nee, behou bespreking",
+    "ar": "لا، احتفظ بالحجز"
+  },
+  "tickets_cancel_confirm_yes": {
+    "en": "Yes, cancel booking",
+    "fr": "Oui, annuler la réservation",
+    "afr": "Ja, kanselleer bespreking",
+    "ar": "نعم، إلغاء الحجز"
+  },
+  "tickets_cancel_success": {
+    "en": "Ticket cancelled",
+    "fr": "Billet annulé",
+    "afr": "Kaartjie gekanselleer",
+    "ar": "تم إلغاء التذكرة"
+  },
+  "tickets_cancel_error_generic": {
+    "en": "Could not cancel the ticket. Please try again.",
+    "fr": "Impossible d'annuler le billet. Veuillez réessayer.",
+    "afr": "Kon nie die kaartjie kanselleer nie. Probeer weer.",
+    "ar": "تعذر إلغاء التذكرة. حاول مرة أخرى."
+  },
+  "tickets_cancel_error_login": {
+    "en": "Please log in to cancel your booking.",
+    "fr": "Veuillez vous connecter pour annuler votre réservation.",
+    "afr": "Meld aan om jou bespreking te kanselleer.",
+    "ar": "يرجى تسجيل الدخول لإلغاء الحجز."
+  },
+  "tickets_cancel_submitting": {
+    "en": "Cancelling…",
+    "fr": "Annulation…",
+    "afr": "Kanselleer tans…",
+    "ar": "جاري الإلغاء…"
+  },
+  "tickets_cancel_loading_preview": {
+    "en": "Loading…",
+    "fr": "Chargement…",
+    "afr": "Laai tans…",
+    "ar": "جاري التحميل…"
+  },
+  "tickets_cancel_modal_title": {
+    "en": "Cancel ticket",
+    "fr": "Annuler le billet",
+    "afr": "Kanselleer kaartjie",
+    "ar": "إلغاء التذكرة"
+  },
+  "tickets_cancel_disclaimer": {
+    "en": "Fees depend on time remaining at trip depart; waiting may increase the cancellation fee.",
+    "fr": "Les frais dépendent du temps restant avant le départ ; attendre peut augmenter les frais.",
+    "afr": "Fooie hang af van tyd oor voor vertrek; wag kan die kansellasiefooi verhoog.",
+    "ar": "الرسوم تعتمد على الوقت المتبقي قبل مغادرة الرحلة؛ الانتظار قد يزيد من رسوم الإلغاء."
+  },
+  "tickets_cancel_policy_title": {
+    "en": "Cancellation policy",
+    "fr": "Politique d'annulation",
+    "afr": "Kansellasiebeleid",
+    "ar": "سياسة الإلغاء"
+  },
+  "tickets_cancel_amount_paid": {
+    "en": "Amount paid",
+    "fr": "Montant payé",
+    "afr": "Bedrag betaal",
+    "ar": "المبلغ المدفوع"
+  },
+  "tickets_cancel_fee": {
+    "en": "Cancellation fee",
+    "fr": "Frais d'annulation",
+    "afr": "Kansellasiefooi",
+    "ar": "رسوم الإلغاء"
+  },
+  "tickets_cancel_refund": {
+    "en": "Refund amount",
+    "fr": "Montant du remboursement",
+    "afr": "Terugbetalingsbedrag",
+    "ar": "مبلغ الاسترداد"
+  },
+  "tickets_cancel_detail_placeholder": {
+    "en": "Optional note",
+    "fr": "Note facultative",
+    "afr": "Opsionele nota",
+    "ar": "ملاحظة اختيارية"
+  },
+  "tickets_cancel_fee_updated_title": {
+    "en": "Fee updated",
+    "fr": "Frais mis à jour",
+    "afr": "Fooi opgedateer",
+    "ar": "تم تحديث الرسوم"
+  },
+  "tickets_cancel_fee_updated_message": {
+    "en": "The cancellation fee or refund amount has changed. Please review the updated amounts.",
+    "fr": "Les frais ou le remboursement ont changé. Veuillez vérifier les nouveaux montants.",
+    "afr": "Die kansellasiefooi of terugbetaling het verander. Hersien die nuwe bedrae.",
+    "ar": "تغيرت رسوم الإلغاء أو مبلغ الاسترداد. يرجى مراجعة المبالغ المحدثة."
+  },
+  "tickets_cancel_confirm_final": {
+    "en": "Confirm cancellation",
+    "fr": "Confirmer l'annulation",
+    "afr": "Bevestig kansellasie",
+    "ar": "تأكيد الإلغاء"
+  },
+  "tickets_cancel_success_detail": {
+    "en": "Your ticket has been cancelled.",
+    "fr": "Votre billet a été annulé.",
+    "afr": "Jou kaartjie is gekanselleer.",
+    "ar": "تم إلغاء تذكرتك."
+  },
+  "tickets_cancel_already_done": {
+    "en": "This ticket has already been cancelled.",
+    "fr": "Ce billet a déjà été annulé.",
+    "afr": "Hierdie kaartjie is reeds gekanselleer.",
+    "ar": "تم إلغاء هذه التذكرة مسبقاً."
+  },
+  "tickets_cancel_refund_status": {
+    "en": "Refund status",
+    "fr": "Statut du remboursement",
+    "afr": "Terugbetalingsstatus",
+    "ar": "حالة الاسترداد"
+  },
+  "tickets_cancel_done_btn": {
+    "en": "Done",
+    "fr": "Terminé",
+    "afr": "Klaar",
+    "ar": "تم"
+  },
+  "tickets_cancel_reason_journey_passed": {
+    "en": "This journey has already passed and cannot be cancelled.",
+    "fr": "Ce voyage est déjà passé et ne peut pas être annulé.",
+    "afr": "Hierdie reis het reeds verby en kan nie gekanselleer word nie.",
+    "ar": "انتهت هذه الرحلة ولا يمكن إلغاؤها."
+  },
+  "tickets_cancel_reason_already_cancelled": {
+    "en": "This ticket has already been cancelled.",
+    "fr": "Ce billet a déjà été annulé.",
+    "afr": "Hierdie kaartjie is reeds gekanselleer.",
+    "ar": "تم إلغاء هذه التذكرة مسبقاً."
+  },
+  "tickets_cancel_reason_not_online": {
+    "en": "Only online passenger bookings can be cancelled here.",
+    "fr": "Seules les réservations en ligne peuvent être annulées ici.",
+    "afr": "Slegs aanlyn passasierbesprekings kan hier gekanselleer word.",
+    "ar": "يمكن إلغاء حجوزات الركاب عبر الإنترنت فقط من هنا."
+  },
+  "tickets_cancel_error_journey_passed": {
+    "en": "This journey has already passed.",
+    "fr": "Ce voyage est déjà passé.",
+    "afr": "Hierdie reis het reeds verby.",
+    "ar": "انتهت هذه الرحلة."
+  },
+  "tickets_cancel_error_not_online": {
+    "en": "This booking cannot be cancelled online.",
+    "fr": "Cette réservation ne peut pas être annulée en ligne.",
+    "afr": "Hierdie bespreking kan nie aanlyn gekanselleer word nie.",
+    "ar": "لا يمكن إلغاء هذا الحجز عبر الإنترنت."
+  },
+  "tickets_cancel_error_not_found": {
+    "en": "Ticket or booking not found.",
+    "fr": "Billet ou réservation introuvable.",
+    "afr": "Kaartjie of bespreking nie gevind nie.",
+    "ar": "لم يتم العثور على التذكرة أو الحجز."
+  },
+  "tickets_cancellable_badge": {
+    "en": "Cancellable",
+    "fr": "Annulable",
+    "afr": "Kanselleerbaar",
+    "ar": "قابل للإلغاء"
   },
   "tickets_page_new_password_title": {
     "en": "new password",
@@ -889,91 +2081,163 @@
     "en": "confirm",
     "fr": "confirmer",
     "afr": "bevestig",
-    "ar": "تؤكد"
+    "ar": "تأكيد"
   },
   "ticket_traking_page_name": {
-    "en": "name",
+    "en": "Customer Name",
     "fr": "Nom",
     "afr": "naam",
-    "ar": "اسم"
+    "ar": "اسم العميل"
   },
   "ticket_traking_page_phone": {
-    "en": "phone",
+    "en": "Mobile",
     "fr": "téléphoner",
     "afr": "foon",
-    "ar": "هاتف"
+    "ar": "رقم الجوال"
   },
   "ticket_traking_page_booking_id": {
-    "en": "booking id",
+    "en": "Ticket ID",
     "fr": "identifiant de réservation",
     "afr": "bespreking ID",
-    "ar": "معرف الحجز"
+    "ar": "رقم التذكرة"
+  },
+  "ticket_traking_page_e_ticket": {
+    "en": "e-Ticket",
+    "fr": "e-Billet",
+    "afr": "e-kaartjie",
+    "ar": "تذكرة إلكترونية"
   },
   "ticket_traking_page_pick_laction": {
-    "en": "pickup location",
+    "en": "Boarding Point",
     "fr": "lieu de ramassage",
     "afr": "afhaalplek",
-    "ar": "اختر موقعا"
+    "ar": "نقطة الصعود"
   },
   "ticket_traking_page_drop_laction": {
-    "en": "drop location",
+    "en": "Dropping Point",
     "fr": "lieu de dépôt",
     "afr": "val plek",
-    "ar": "إسقاط الموقع"
+    "ar": "نقطة النزول"
+  },
+  "ticket_traking_page_departure_place": {
+    "en": "Departure Place",
+    "fr": "Lieu de départ",
+    "afr": "Vertrekplek",
+    "ar": "مكان المغادرة"
+  },
+  "ticket_traking_page_arrival_place": {
+    "en": "Arrival Place",
+    "fr": "Lieu d'arrivée",
+    "afr": "Aankomsplek",
+    "ar": "مكان الوصول"
+  },
+  "ticket_traking_page_departure_date": {
+    "en": "Departure Date",
+    "fr": "Date de départ",
+    "afr": "Vertrekdatum",
+    "ar": "تاريخ المغادرة"
+  },
+  "ticket_traking_page_arrival_date": {
+    "en": "Arrival Date",
+    "fr": "Date d'arrivée",
+    "afr": "Aankomsdatum",
+    "ar": "تاريخ الوصول"
+  },
+  "ticket_traking_page_departure_time": {
+    "en": "Departure Time",
+    "fr": "Heure de départ",
+    "afr": "Vertrektyd",
+    "ar": "وقت المغادرة"
+  },
+  "ticket_traking_page_arrival_time": {
+    "en": "Arrival Time",
+    "fr": "Heure d'arrivée",
+    "afr": "Aankomstyd",
+    "ar": "وقت الوصول"
   },
   "ticket_traking_page_booking_date": {
-    "en": "booking date",
+    "en": "Book Date",
     "fr": "date de réservation",
     "afr": "besprekingsdatum",
     "ar": "تاريخ الحجز"
   },
   "ticket_traking_page_journey_date": {
-    "en": "journey date",
+    "en": "Journey Date",
     "fr": "date du voyage",
     "afr": "reis datum",
     "ar": "تاريخ الرحلة"
   },
+  "ticket_traking_page_journey_details": {
+    "en": "Journey Details",
+    "fr": "Détails du voyage",
+    "afr": "Reisbesonderhede",
+    "ar": "تفاصيل الرحلة"
+  },
+  "ticket_traking_page_payment_summary": {
+    "en": "Payment Summary",
+    "fr": "Récapitulatif du paiement",
+    "afr": "Betaling opsomming",
+    "ar": "ملخص الدفع"
+  },
+  "ticket_traking_page_tax_inclusive": {
+    "en": "Inclusive of all taxes",
+    "fr": "Toutes taxes comprises",
+    "afr": "Insluitend alle belasting",
+    "ar": "شامل جميع الضرائب"
+  },
   "ticket_traking_page_seat_number": {
-    "en": "seat number",
+    "en": "Seat Numbers",
     "fr": "numéro de siège",
     "afr": "sitpleknommer",
-    "ar": "رقم المقعد"
+    "ar": "أرقام المقاعد"
+  },
+  "ticket_traking_page_seat_class": {
+    "en": "seat class",
+    "fr": "classe de siège",
+    "afr": "sitplek klas",
+    "ar": "فئة المقعد"
   },
   "ticket_traking_page_ammount": {
-    "en": "amount",
+    "en": "Amount",
     "fr": "montante",
     "afr": "bedrag",
-    "ar": "مقدار"
+    "ar": "المبلغ"
   },
   "ticket_traking_page_discount": {
-    "en": "discount",
+    "en": "Discount",
     "fr": "remise",
     "afr": "afslag",
-    "ar": "تخفيض"
+    "ar": "الخصم"
+  },
+  "ticket_traking_page_round_trip_discount": {
+    "en": "Round Trip Discount",
+    "fr": "Remise aller-retour",
+    "afr": "Heen-en-weer afslag",
+    "ar": "خصم الرحلة ذهاب وإياب"
   },
   "ticket_traking_page_total_tax": {
-    "en": "total tax",
+    "en": "Total Tax",
     "fr": "taxe total",
     "afr": "totale belasting",
     "ar": "مجموع الضريبة"
   },
   "ticket_traking_page_total": {
-    "en": "total",
+    "en": "Paid Amount",
     "fr": "totale",
     "afr": "totaal",
-    "ar": "المجموع"
+    "ar": "المبلغ المدفوع"
   },
   "ticket_traking_page_due": {
-    "en": "due",
+    "en": "Amount Due",
     "fr": "exigible",
     "afr": "verskuldig",
-    "ar": "بسبب"
+    "ar": "المبلغ المستحق"
   },
   "ticket_traking_page_print_btn": {
     "en": "print",
     "fr": "imprimer",
     "afr": "druk",
-    "ar": "مطبعة"
+    "ar": "طباعة"
   },
   "ticket_traking_page_download_btn": {
     "en": "download",
@@ -1003,6 +2267,3138 @@
     "en": "Follow Us On :",
     "fr": "Suivez-nous sur :",
     "afr": "Volg ons op :",
-    "ar": "اتبعنا :"
+    "ar": "تابعنا :"
+  },
+  "contact_page_hero_title": {
+    "en": "Contact Us",
+    "fr": "Contactez-nous",
+    "afr": "Kontak Ons",
+    "ar": "اتصل بنا"
+  },
+  "contact_page_hero_subtitle": {
+    "en": "We'd love to hear from you",
+    "fr": "Nous aimerions avoir de vos nouvelles",
+    "afr": "Ons sal graag van u hoor",
+    "ar": "نحن نحب أن نسمع منك"
+  },
+  "contact_form_title": {
+    "en": "Send a message",
+    "fr": "Envoyer un message",
+    "afr": "Stuur 'n boodskap",
+    "ar": "أرسل رسالة"
+  },
+  "contact_form_subtitle": {
+    "en": "Fill out the form and we'll get back to you shortly.",
+    "fr": "Remplissez le formulaire et nous vous répondrons sous peu.",
+    "afr": "Vul die vorm in en ons sal binnekort by u terugkom.",
+    "ar": "املأ النموذج وسنعاود الاتصال بك قريبا."
+  },
+  "contact_placeholder_name": {
+    "en": "Full name",
+    "fr": "Nom complet",
+    "afr": "Volledige naam",
+    "ar": "الاسم الكامل"
+  },
+  "contact_placeholder_subject": {
+    "en": "Subject",
+    "fr": "Sujet",
+    "afr": "Onderwerp",
+    "ar": "الموضوع"
+  },
+  "contact_placeholder_mobile": {
+    "en": "Phone number",
+    "fr": "Numéro de téléphone",
+    "afr": "Telefoonnommer",
+    "ar": "رقم الهاتف"
+  },
+  "contact_placeholder_message": {
+    "en": "Your message",
+    "fr": "Votre message",
+    "afr": "Jou boodskap",
+    "ar": "رسالتك"
+  },
+  "contact_btn_send": {
+    "en": "Send message",
+    "fr": "Envoyer le message",
+    "afr": "Stuur boodskap",
+    "ar": "إرسال الرسالة"
+  },
+  "contact_success_toast": {
+    "en": "Message sent successfully",
+    "fr": "Message envoyé avec succès",
+    "afr": "Boodskap suksesvol gestuur",
+    "ar": "تم إرسال الرسالة بنجاح"
+  },
+  "contact_info_title": {
+    "en": "Get in touch",
+    "fr": "Restez en contact",
+    "afr": "Kontak ons",
+    "ar": "تواصل معنا"
+  },
+  "contact_address_label": {
+    "en": "Address",
+    "fr": "Adresse",
+    "afr": "Adres",
+    "ar": "العنوان"
+  },
+  "testimonial_section_title": {
+    "en": "What Our Customers Say",
+    "fr": "Ce que disent nos clients",
+    "afr": "Wat ons kliënte sê",
+    "ar": "ماذا يقول عملاؤنا"
+  },
+  "testimonial_section_subtitle": {
+    "en": "Read testimonials from our satisfied customers",
+    "fr": "Lisez les témoignages de nos clients satisfaits",
+    "afr": "Lees getuienisse van ons tevrede kliënte",
+    "ar": "اقرأ شهادات عملائنا الراضين"
+  },
+  "work_section_title": {
+    "en": "Our Services",
+    "fr": "Nos Services",
+    "afr": "Ons Dienste",
+    "ar": "خدماتنا"
+  },
+  "work_section_subtitle": {
+    "en": "Discover what we offer for your travel needs",
+    "fr": "Découvrez ce que nous offrons pour vos besoins de voyage",
+    "afr": "Ontdek wat ons bied vir jou reisbehoeftes",
+    "ar": "اكتشف ما نقدمه لاحتياجات سفرك"
+  },
+  "partners_page_title": {
+    "en": "Our Partners",
+    "fr": "Nos Partenaires",
+    "afr": "Ons Vennote",
+    "ar": "شركاؤنا"
+  },
+  "partners_page_subtitle": {
+    "en": "Brands we work with",
+    "fr": "Marques avec lesquelles nous travaillons",
+    "afr": "Handelsmerke waarmee ons werk",
+    "ar": "شركات النقل المتواجدة على المنصه"
+  },
+  "blog_section_title": {
+    "en": "Latest News & Updates",
+    "fr": "Dernières nouvelles et mises à jour",
+    "afr": "Nuutste nuus en opdaterings",
+    "ar": "أحدث الأخبار والتحديثات"
+  },
+  "blog_section_subtitle": {
+    "en": "Stay updated with our latest articles",
+    "fr": "Restez informé de nos derniers articles",
+    "afr": "Bly op hoogte van ons nuutste artikels",
+    "ar": "ابق على اطلاع بأحدث مقالاتنا"
+  },
+  "journey_section_title": {
+    "en": "Popular Routes",
+    "fr": "Routes populaires",
+    "afr": "Populêre roetes",
+    "ar": "الرحلات الاكثر طلبا"
+  },
+  "journey_section_subtitle": {
+    "en": "Discover our most popular travel routes",
+    "fr": "Découvrez nos routes de voyage les plus populaires",
+    "afr": "Ontdek ons gewildste reisroetes",
+    "ar": "اكتشف أكثر طرق السفر شعبية لدينا"
+  },
+  "mobile_app_section_title": {
+    "en": "Download Our Mobile App",
+    "fr": "Téléchargez notre application mobile",
+    "afr": "Laai ons mobiele toepassing af",
+    "ar": "حمل تطبيقنا المحمول"
+  },
+  "mobile_app_section_subtitle": {
+    "en": "Book tickets on the go with our mobile app",
+    "fr": "Réservez des billets en déplacement avec notre application mobile",
+    "afr": "Besprek kaartjies onderweg met ons mobiele toepassing",
+    "ar": "احجز التذاكر أثناء التنقل مع تطبيقنا المحمول"
+  },
+  "how_it_works_section_title": {
+    "en": "How It Works",
+    "fr": "Comment ça marche",
+    "afr": "Hoe dit werk",
+    "ar": "كيف يعمل"
+  },
+  "how_it_works_section_subtitle": {
+    "en": "Simple steps to book your journey",
+    "fr": "Étapes simples pour réserver votre voyage",
+    "afr": "Eenvoudige stappe om jou reis te bespreek",
+    "ar": "خطوات بسيطة لحجز رحلتك"
+  },
+  "subscribe_section_title": {
+    "en": "Stay Updated",
+    "fr": "Restez informé",
+    "afr": "Bly op hoogte",
+    "ar": "ابق على اطلاع"
+  },
+  "subscribe_section_subtitle": {
+    "en": "Subscribe to our newsletter for latest updates and offers",
+    "fr": "Abonnez-vous à notre newsletter pour les dernières mises à jour et offres",
+    "afr": "Teken in op ons nuusbrief vir nuutste opdaterings en aanbiedinge",
+    "ar": "اشترك في نشرتنا الإخبارية للحصول على أحدث التحديثات والعروض"
+  },
+  "checkout_page_all_fields_completed": {
+    "en": "✓ All required fields completed",
+    "fr": "✓ Tous les champs requis sont remplis",
+    "afr": "✓ Alle vereiste velde is voltooi",
+    "ar": "✓ تم إكمال جميع الحقول المطلوبة"
+  },
+  "checkout_page_required_fields_missing": {
+    "en": "⚠ Required fields missing",
+    "fr": "⚠ Champs requis manquants",
+    "afr": "⚠ Vereiste velde ontbreek",
+    "ar": "⚠ الحقول المطلوبة مفقودة"
+  },
+  "checkout_page_fields_completed_template": {
+    "en": "{completed} of {total} fields completed",
+    "fr": "{completed} sur {total} champs remplis",
+    "afr": "{completed} van {total} velde voltooi",
+    "ar": "{completed} من {total} حقول مكتملة"
+  },
+  "checkout_page_missing_fields_label": {
+    "en": "Missing:",
+    "fr": "Manquant:",
+    "afr": "Ontbreek:",
+    "ar": "مفقود:"
+  },
+  "checkout_page_payment_instruction": {
+    "en": "Select your preferred payment method below to complete your booking.",
+    "fr": "Sélectionnez votre mode de paiement préféré ci-dessous pour finaliser votre réservation.",
+    "afr": "Kies jou voorkeur betalingsmetode hieronder om jou bespreking te voltooi.",
+    "ar": "اختر طريقة الدفع المفضلة لديك أدناه لإكمال حجزك."
+  },
+  "checkout_complete_fields_prefix": {
+    "en": "Please complete: {fields}",
+    "fr": "Veuillez compléter : {fields}",
+    "afr": "Voltooi asseblief: {fields}",
+    "ar": "يرجى إكمال: {fields}"
+  },
+  "payment_success_message": {
+    "en": "Payment successful!",
+    "fr": "Paiement reussi !",
+    "afr": "Betaling suksesvol!",
+    "ar": "تم الدفع بنجاح!"
+  },
+  "payment_cancelled_message": {
+    "en": "Payment was cancelled",
+    "fr": "Le paiement a ete annule",
+    "afr": "Betaling is gekanselleer",
+    "ar": "تم إلغاء الدفع"
+  },
+  "payment_init_failed_message": {
+    "en": "Failed to initialize payment. Please try again.",
+    "fr": "Echec de l'initialisation du paiement. Veuillez reessayer.",
+    "afr": "Kon betaling nie initialiseer nie. Probeer asseblief weer.",
+    "ar": "فشل تهيئة الدفع. يرجى المحاولة مرة أخرى."
+  },
+  "checkout_payment_success_booking_fetch_failed": {
+    "en": "Payment successful but failed to retrieve booking details. Please contact support.",
+    "fr": "Paiement reussi mais impossible de recuperer les details de la reservation. Veuillez contacter le support.",
+    "afr": "Betaling suksesvol maar kon nie besprekingsbesonderhede kry nie. Kontak asseblief ondersteuning.",
+    "ar": "تم الدفع بنجاح ولكن تعذر استرجاع تفاصيل الحجز. يرجى التواصل مع الدعم."
+  },
+  "checkout_payment_success_session_missing": {
+    "en": "Payment successful but no session ID found. Please contact support.",
+    "fr": "Paiement reussi mais aucun identifiant de session n'a ete trouve. Veuillez contacter le support.",
+    "afr": "Betaling suksesvol maar geen sessie-ID gevind nie. Kontak asseblief ondersteuning.",
+    "ar": "تم الدفع بنجاح ولكن لم يتم العثور على معرف الجلسة. يرجى التواصل مع الدعم."
+  },
+  "checkout_finalizing_booking_message": {
+    "en": "Finalizing your booking, please wait...",
+    "fr": "Finalisation de votre reservation, veuillez patienter...",
+    "afr": "Finaliseer jou bespreking, wag asseblief...",
+    "ar": "جارٍ إتمام حجزك، يرجى الانتظار..."
+  },
+  "checkout_booking_still_finalizing_message": {
+    "en": "Payment successful. Your ticket is still being finalized. Please check Track Ticket in a few seconds.",
+    "fr": "Paiement reussi. Votre billet est encore en cours de finalisation. Veuillez verifier le suivi du billet dans quelques secondes.",
+    "afr": "Betaling suksesvol. Jou kaartjie word nog gefinaliseer. Gaan asseblief Oor Kaartjie na oor 'n paar sekondes.",
+    "ar": "تم الدفع بنجاح. لا يزال يتم الانتهاء من تذكرتك. يرجى التحقق من تتبع التذكرة بعد بضع ثوانٍ."
+  },
+  "checkout_no_active_hold_error": {
+    "en": "Your seat hold has expired or is missing. Please select your seats again.",
+    "fr": "Votre reservation de siege a expire ou est manquante. Veuillez selectionner vos sieges a nouveau.",
+    "afr": "Jou sitplekhou het verval of ontbreek. Kies asseblief weer jou sitplekke.",
+    "ar": "انتهت صلاحية حجز المقاعد أو لم يتم العثور عليه. يرجى اختيار مقاعدك مرة أخرى."
+  },
+  "checkout_hold_expired_error": {
+    "en": "Your seat hold time has ended. The seats have been released.",
+    "fr": "Le delai de reservation de vos sieges est termine. Les sieges ont ete liberes.",
+    "afr": "Jou sitplekhou-tyd het verstryk. Die sitplekke is vrygestel.",
+    "ar": "انتهى وقت حجز مقاعدك. تم تحرير المقاعد."
+  },
+  "checkout_no_booking_info_error": {
+    "en": "No booking information found. Please select seats first.",
+    "fr": "Aucune information de reservation trouvee. Veuillez d'abord selectionner des sieges.",
+    "afr": "Geen besprekingsinligting gevind nie. Kies asseblief eers sitplekke.",
+    "ar": "لم يتم العثور على معلومات الحجز. يرجى اختيار المقاعد أولاً."
+  },
+  "payment_no_search_info_error": {
+    "en": "No search information found. Please search for a trip first.",
+    "fr": "Aucune information de recherche trouvee. Veuillez d'abord rechercher un trajet.",
+    "afr": "Geen soekinligting gevind nie. Soek asseblief eers vir 'n reis.",
+    "ar": "لم يتم العثور على معلومات البحث. يرجى البحث عن رحلة أولاً."
+  },
+  "booking_round_trip_not_found_checkout_fallback": {
+    "en": "No return trips found for the selected date. Proceeding to checkout with departure trip only.",
+    "fr": "Aucun trajet retour trouve pour la date selectionnee. Passage au paiement avec le trajet aller uniquement.",
+    "afr": "Geen terugreis vir die geselekteerde datum gevind nie. Gaan voort na afhandeling met slegs die vertrekreis.",
+    "ar": "لم يتم العثور على رحلات عودة للتاريخ المحدد. سيتم المتابعة إلى الدفع برحلة الذهاب فقط."
+  },
+  "booking_round_trip_discount_applied": {
+    "en": "Round trip discount of {discount}% applied for same company booking!",
+    "fr": "Remise aller-retour de {discount}% appliquee pour la reservation chez la meme compagnie !",
+    "afr": "{discount}% retoer-afslag is toegepas vir bespreking by dieselfde maatskappy!",
+    "ar": "تم تطبيق خصم رحلة ذهاب وعودة بنسبة {discount}% عند الحجز مع نفس الشركة!"
+  },
+  "booking_round_trip_both_booked_success": {
+    "en": "Both departure and return trips booked successfully!",
+    "fr": "Les trajets aller et retour ont ete reserves avec succes !",
+    "afr": "Beide vertrek- en terugreise is suksesvol bespreek!",
+    "ar": "تم حجز رحلتي الذهاب والعودة بنجاح!"
+  },
+  "booking_save_failed_error": {
+    "en": "Failed to save booking information. Please try again.",
+    "fr": "Echec de l'enregistrement des informations de reservation. Veuillez reessayer.",
+    "afr": "Kon nie besprekingsinligting stoor nie. Probeer asseblief weer.",
+    "ar": "فشل حفظ معلومات الحجز. يرجى المحاولة مرة أخرى."
+  },
+  "booking_select_seat_first_error": {
+    "en": "Please select seat first",
+    "fr": "Veuillez d'abord selectionner un siege",
+    "afr": "Kies asseblief eers 'n sitplek",
+    "ar": "يرجى اختيار المقعد أولاً"
+  },
+  "booking_selected_total_seat_mismatch_error": {
+    "en": "Selected seat and total seat must be equal",
+    "fr": "Le nombre de sieges selectionnes doit etre egal au total des sieges",
+    "afr": "Geselekteerde sitplekke en totale sitplekke moet gelyk wees",
+    "ar": "يجب أن يكون عدد المقاعد المختارة مساويًا لإجمالي المقاعد"
+  },
+  "booking_special_seat_limit_error": {
+    "en": "Only {count} seats are available",
+    "fr": "Seulement {count} sieges sont disponibles",
+    "afr": "Slegs {count} sitplekke is beskikbaar",
+    "ar": "فقط {count} مقاعد متاحة"
+  },
+  "booking_select_boarding_point_error": {
+    "en": "Please select boarding point",
+    "fr": "Veuillez selectionner le point d'embarquement",
+    "afr": "Kies asseblief 'n instappunt",
+    "ar": "يرجى اختيار نقطة الركوب"
+  },
+  "booking_select_boarding_before_seats": {
+    "en": "Please select a boarding point first.",
+    "fr": "Veuillez d'abord selectionner un point d'embarquement.",
+    "afr": "Kies asseblief eers 'n instappunt.",
+    "ar": "يرجى اختيار نقطة الركوب أولاً."
+  },
+  "booking_select_dropping_before_seats": {
+    "en": "Please select a dropping point to view seats.",
+    "fr": "Veuillez selectionner un point de debarquement pour voir les sieges.",
+    "afr": "Kies 'n afklim punt om sitplekke te sien.",
+    "ar": "يرجى اختيار نقطة النزول لعرض المقاعد."
+  },
+  "booking_select_boarding_dropping_before_seats": {
+    "en": "Select boarding and dropping points above to view available seats.",
+    "fr": "Selectionnez les points d'embarquement et de debarquement ci-dessus pour voir les sieges.",
+    "afr": "Kies instap- en afklim punte hierbo om beskikbare sitplekke te sien.",
+    "ar": "اختر نقاط الركوب والنزول أعلاه لعرض المقاعد المتاحة."
+  },
+  "booking_boards_date_suffix": {
+    "en": " – boards {date}",
+    "fr": " – embarquement {date}",
+    "afr": " – instap {date}",
+    "ar": " – صعود {date}"
+  },
+  "booking_select_dropping_point_error": {
+    "en": "Please select dropping point",
+    "fr": "Veuillez selectionner le point de debarquement",
+    "afr": "Kies asseblief 'n afklim punt",
+    "ar": "يرجى اختيار نقطة النزول"
+  },
+  "common_server_error_try_later": {
+    "en": "Server error. Please try again later.",
+    "fr": "Erreur serveur. Veuillez reessayer plus tard.",
+    "afr": "Bedienerfout. Probeer asseblief later weer.",
+    "ar": "خطأ في الخادم. يرجى المحاولة لاحقًا."
+  },
+  "booking_generic_error": {
+    "en": "An error occurred during booking. Please try again.",
+    "fr": "Une erreur s'est produite pendant la reservation. Veuillez reessayer.",
+    "afr": "'n Fout het tydens bespreking voorgekom. Probeer asseblief weer.",
+    "ar": "حدث خطأ أثناء الحجز. يرجى المحاولة مرة أخرى."
+  },
+  "common_success_message": {
+    "en": "Success",
+    "fr": "Succes",
+    "afr": "Sukses",
+    "ar": "تم بنجاح"
+  },
+  "common_error_occurred": {
+    "en": "Error occurred",
+    "fr": "Une erreur s'est produite",
+    "afr": "'n Fout het voorgekom",
+    "ar": "حدث خطأ"
+  },
+  "common_comment_required": {
+    "en": "Please add comments",
+    "fr": "Veuillez ajouter des commentaires",
+    "afr": "Voeg asseblief kommentaar by",
+    "ar": "يرجى إضافة تعليق"
+  },
+  "common_something_went_wrong": {
+    "en": "Something went wrong",
+    "fr": "Quelque chose s'est mal passe",
+    "afr": "Iets het verkeerd gegaan",
+    "ar": "حدث خطأ ما"
+  },
+  "common_try_again_error": {
+    "en": "An error occurred. Please try again.",
+    "fr": "Une erreur s'est produite. Veuillez reessayer.",
+    "afr": "'n Fout het voorgekom. Probeer asseblief weer.",
+    "ar": "حدث خطأ. يرجى المحاولة مرة أخرى."
+  },
+  "api_configuration_error": {
+    "en": "API configuration error. Please contact support.",
+    "fr": "Erreur de configuration API. Veuillez contacter le support.",
+    "afr": "API-konfigurasiefout. Kontak asseblief ondersteuning.",
+    "ar": "خطأ في إعدادات API. يرجى التواصل مع الدعم."
+  },
+  "location_data_load_failed_error": {
+    "en": "Failed to load location data. Please refresh the page.",
+    "fr": "Echec du chargement des donnees d'emplacement. Veuillez actualiser la page.",
+    "afr": "Kon nie liggingdata laai nie. Herlaai asseblief die bladsy.",
+    "ar": "فشل تحميل بيانات الموقع. يرجى تحديث الصفحة."
+  },
+  "payment_network_error": {
+    "en": "Network error. Please check your internet connection.",
+    "fr": "Erreur reseau. Veuillez verifier votre connexion internet.",
+    "afr": "Netwerkfout. Gaan asseblief jou internetverbinding na.",
+    "ar": "خطأ في الشبكة. يرجى التحقق من اتصال الإنترنت."
+  },
+  "payment_window_closed_info": {
+    "en": "Payment window was closed.",
+    "fr": "La fenetre de paiement a ete fermee.",
+    "afr": "Betalingsvenster is gesluit.",
+    "ar": "تم إغلاق نافذة الدفع."
+  },
+  "payment_system_load_failed": {
+    "en": "Failed to load payment system. Please try again.",
+    "fr": "Echec du chargement du systeme de paiement. Veuillez reessayer.",
+    "afr": "Kon nie betalingstelsel laai nie. Probeer asseblief weer.",
+    "ar": "فشل تحميل نظام الدفع. يرجى المحاولة مرة أخرى."
+  },
+  "payment_gateway_load_failed": {
+    "en": "Failed to load payment gateway. Please try again.",
+    "fr": "Echec du chargement de la passerelle de paiement. Veuillez reessayer.",
+    "afr": "Kon nie betaalpoort laai nie. Probeer asseblief weer.",
+    "ar": "فشل تحميل بوابة الدفع. يرجى المحاولة مرة أخرى."
+  },
+  "payment_sdk_load_failed": {
+    "en": "Payment SDK failed to load. Please check your internet connection.",
+    "fr": "Le SDK de paiement n'a pas pu etre charge. Veuillez verifier votre connexion internet.",
+    "afr": "Betaling SDK kon nie laai nie. Gaan asseblief jou internetverbinding na.",
+    "ar": "فشل تحميل SDK للدفع. يرجى التحقق من اتصال الإنترنت."
+  },
+  "payment_select_method_required": {
+    "en": "Please select your payment method",
+    "fr": "Veuillez selectionner votre methode de paiement",
+    "afr": "Kies asseblief jou betaalmetode",
+    "ar": "يرجى اختيار طريقة الدفع"
+  },
+  "payment_select_gateway_required": {
+    "en": "Select payment gateway",
+    "fr": "Selectionnez la passerelle de paiement",
+    "afr": "Kies betaalpoort",
+    "ar": "اختر بوابة الدفع"
+  },
+  "payment_invalid_amount_error": {
+    "en": "Invalid payment amount. Please check your booking details.",
+    "fr": "Montant de paiement invalide. Veuillez verifier les details de votre reservation.",
+    "afr": "Ongeldige betalingsbedrag. Gaan asseblief jou besprekingsbesonderhede na.",
+    "ar": "قيمة الدفع غير صالحة. يرجى التحقق من تفاصيل الحجز."
+  },
+  "payment_request_timeout_error": {
+    "en": "Request timeout. Please check your internet connection and try again.",
+    "fr": "Delai depasse. Veuillez verifier votre connexion internet et reessayer.",
+    "afr": "Versoek het uitgetyd. Gaan asseblief jou internetverbinding na en probeer weer.",
+    "ar": "انتهت مهلة الطلب. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى."
+  },
+  "payment_endpoint_not_found_error": {
+    "en": "Payment endpoint not found. Please check if the backend is running.",
+    "fr": "Point de terminaison de paiement introuvable. Veuillez verifier que le backend est en cours d'execution.",
+    "afr": "Betaal-endpunt nie gevind nie. Maak asseblief seker die backend loop.",
+    "ar": "لم يتم العثور على نقطة نهاية الدفع. يرجى التحقق من تشغيل الخادم الخلفي."
+  },
+  "payment_auth_failed_error": {
+    "en": "Authentication failed. Please check your API credentials.",
+    "fr": "Echec d'authentification. Veuillez verifier vos informations d'identification API.",
+    "afr": "Verifikasie het misluk. Gaan asseblief jou API-bewyse na.",
+    "ar": "فشل التحقق من الهوية. يرجى التحقق من بيانات اعتماد API."
+  },
+  "payment_invalid_data_error": {
+    "en": "Invalid payment data. Please check your booking information.",
+    "fr": "Donnees de paiement invalides. Veuillez verifier vos informations de reservation.",
+    "afr": "Ongeldige betalingsdata. Gaan asseblief jou besprekingsinligting na.",
+    "ar": "بيانات الدفع غير صالحة. يرجى التحقق من معلومات الحجز."
+  },
+  "payment_cors_error": {
+    "en": "CORS error. Please contact administrator to enable CORS for this domain.",
+    "fr": "Erreur CORS. Veuillez contacter l'administrateur pour activer CORS pour ce domaine.",
+    "afr": "CORS-fout. Kontak asseblief die administrateur om CORS vir hierdie domein te aktiveer.",
+    "ar": "خطأ CORS. يرجى التواصل مع المسؤول لتفعيل CORS لهذا النطاق."
+  },
+  "booking_done_success": {
+    "en": "Your booking has been done successfully",
+    "fr": "Votre reservation a ete effectuee avec succes",
+    "afr": "Jou bespreking is suksesvol voltooi",
+    "ar": "تم إتمام حجزك بنجاح"
+  },
+  "track_order_ticket_id_required": {
+    "en": "Please provide your ticket ID",
+    "fr": "Veuillez fournir votre identifiant de billet",
+    "afr": "Verskaf asseblief jou kaartjie-ID",
+    "ar": "يرجى إدخال رقم التذكرة"
+  },
+  "ticket_header_invalid_image_type": {
+    "en": "You can only upload .jpg, .jpeg, .png, .gif etc",
+    "fr": "Vous pouvez telecharger uniquement des fichiers .jpg, .jpeg, .png, .gif, etc.",
+    "afr": "Jy kan slegs .jpg, .jpeg, .png, .gif ens oplaai",
+    "ar": "يمكنك رفع ملفات .jpg و.jpeg و.png و.gif فقط"
+  },
+  "ticket_header_image_size_error": {
+    "en": "Image size must be less than 1000000 Byte",
+    "fr": "La taille de l'image doit etre inferieure a 1000000 octets",
+    "afr": "Beeldgrootte moet minder as 1000000 grepe wees",
+    "ar": "يجب أن يكون حجم الصورة أقل من 1000000 بايت"
+  },
+  "ticket_pdf_generate_unavailable_error": {
+    "en": "Unable to generate PDF. Please try again.",
+    "fr": "Impossible de generer le PDF. Veuillez reessayer.",
+    "afr": "Kan nie PDF genereer nie. Probeer asseblief weer.",
+    "ar": "تعذر إنشاء PDF. يرجى المحاولة مرة أخرى."
+  },
+  "ticket_pdf_generate_failed_error": {
+    "en": "Failed to generate PDF. Please try printing instead.",
+    "fr": "Echec de generation du PDF. Veuillez essayer d'imprimer a la place.",
+    "afr": "Kon nie PDF genereer nie. Probeer asseblief eerder druk.",
+    "ar": "فشل إنشاء PDF. يرجى محاولة الطباعة بدلاً من ذلك."
+  },
+  "ticket_pdf_preparing": {
+    "en": "Preparing PDF...",
+    "fr": "Preparation du PDF...",
+    "afr": "PDF word voorberei...",
+    "ar": "جارٍ تجهيز PDF..."
+  },
+  "ticket_pdf_open": {
+    "en": "Open PDF",
+    "fr": "Ouvrir le PDF",
+    "afr": "Maak PDF oop",
+    "ar": "افتح PDF"
+  },
+  "ticket_pdf_ios_hint": {
+    "en": "On iPhone, tap the share icon in the print sheet, then Save to Files.",
+    "fr": "Sur iPhone, touchez l'icone de partage dans la feuille d'impression, puis Enregistrer dans Fichiers.",
+    "afr": "Op iPhone, tik die deel-ikoon in die drukblad, en kies dan Stoor in Lêers.",
+    "ar": "على iPhone، اضغط أيقونة المشاركة في ورقة الطباعة، ثم اختر حفظ في الملفات."
+  },
+  "ticket_pdf_tap_to_open": {
+    "en": "PDF is ready. Tap Open PDF to save it.",
+    "fr": "Le PDF est pret. Touchez Ouvrir le PDF pour l'enregistrer.",
+    "afr": "Die PDF is gereed. Tik Maak PDF oop om dit te stoor.",
+    "ar": "ملف PDF جاهز. اضغط افتح PDF لحفظه."
+  },
+  "review_rating_required_error": {
+    "en": "Please set rating",
+    "fr": "Veuillez definir une note",
+    "afr": "Stel asseblief 'n gradering",
+    "ar": "يرجى تحديد التقييم"
+  },
+  "review_comment_required_error": {
+    "en": "Please set comment",
+    "fr": "Veuillez ajouter un commentaire",
+    "afr": "Voeg asseblief kommentaar by",
+    "ar": "يرجى إضافة تعليق"
+  },
+  "change_password_mismatch_error": {
+    "en": "Passwords do not match",
+    "fr": "Les mots de passe ne correspondent pas",
+    "afr": "Wagwoorde stem nie ooreen nie",
+    "ar": "كلمتا المرور غير متطابقتين"
+  },
+  "contact_name_letters_only_error": {
+    "en": "Name must contain only letters",
+    "fr": "Le nom doit contenir uniquement des lettres",
+    "afr": "Naam mag net letters bevat",
+    "ar": "يجب أن يحتوي الاسم على أحرف فقط"
+  },
+  "contact_subject_letters_only_error": {
+    "en": "Subject must contain only letters",
+    "fr": "Le sujet doit contenir uniquement des lettres",
+    "afr": "Onderwerp mag net letters bevat",
+    "ar": "يجب أن يحتوي الموضوع على أحرف فقط"
+  },
+  "contact_phone_numeric_error": {
+    "en": "Phone number must be numeric",
+    "fr": "Le numero de telephone doit etre numerique",
+    "afr": "Foonnommer moet numeries wees",
+    "ar": "يجب أن يكون رقم الهاتف أرقامًا فقط"
+  },
+  "contact_send_failed_error": {
+    "en": "Failed to send message. Please try again.",
+    "fr": "Echec de l'envoi du message. Veuillez reessayer.",
+    "afr": "Kon nie boodskap stuur nie. Probeer asseblief weer.",
+    "ar": "فشل إرسال الرسالة. يرجى المحاولة مرة أخرى."
+  },
+  "journey_invalid_location_error": {
+    "en": "Invalid location information. Please try again.",
+    "fr": "Informations d'emplacement invalides. Veuillez reessayer.",
+    "afr": "Ongeldige ligginginligting. Probeer asseblief weer.",
+    "ar": "معلومات الموقع غير صالحة. يرجى المحاولة مرة أخرى."
+  },
+  "journey_search_save_error": {
+    "en": "Error saving search information. Please try again.",
+    "fr": "Erreur lors de l'enregistrement des informations de recherche. Veuillez reessayer.",
+    "afr": "Fout met stoor van soekinligting. Probeer asseblief weer.",
+    "ar": "حدث خطأ أثناء حفظ معلومات البحث. يرجى المحاولة مرة أخرى."
+  },
+  "journey_no_server_response_error": {
+    "en": "No response received from server. Please try again.",
+    "fr": "Aucune reponse recue du serveur. Veuillez reessayer.",
+    "afr": "Geen reaksie vanaf bediener ontvang nie. Probeer asseblief weer.",
+    "ar": "لم يتم استلام استجابة من الخادم. يرجى المحاولة مرة أخرى."
+  },
+  "journey_no_trips_for_route_error": {
+    "en": "No trips available for the selected date and route. Please try a different date or route.",
+    "fr": "Aucun trajet disponible pour la date et l'itineraire selectionnes. Veuillez essayer une autre date ou un autre itineraire.",
+    "afr": "Geen reise beskikbaar vir die geselekteerde datum en roete nie. Probeer asseblief 'n ander datum of roete.",
+    "ar": "لا توجد رحلات متاحة للتاريخ والمسار المحددين. يرجى تجربة تاريخ أو مسار آخر."
+  },
+  "journey_no_trips_found_error": {
+    "en": "No trips found for the selected criteria",
+    "fr": "Aucun trajet trouve pour les criteres selectionnes",
+    "afr": "Geen reise vir die geselekteerde kriteria gevind nie",
+    "ar": "لم يتم العثور على رحلات وفق المعايير المحددة"
+  },
+  "journey_search_generic_error": {
+    "en": "An error occurred while searching for trips. Please try again.",
+    "fr": "Une erreur s'est produite lors de la recherche de trajets. Veuillez reessayer.",
+    "afr": "'n Fout het voorgekom tydens soek na reise. Probeer asseblief weer.",
+    "ar": "حدث خطأ أثناء البحث عن الرحلات. يرجى المحاولة مرة أخرى."
+  },
+  "journey_search_loading": {
+    "en": "Searching for trips...",
+    "fr": "Recherche de trajets...",
+    "afr": "Soek tans na reise...",
+    "ar": "جاري البحث عن الرحلات..."
+  },
+  "booking_failed_error": {
+    "en": "Booking failed. Please try again.",
+    "fr": "Echec de la reservation. Veuillez reessayer.",
+    "afr": "Bespreking het misluk. Probeer asseblief weer.",
+    "ar": "فشل الحجز. يرجى المحاولة مرة أخرى."
+  },
+  "booking_seat_overlapping_segment_error": {
+    "en": "Seat {seat} is not available for this boarding point (overlapping route segment). Please choose another seat.",
+    "fr": "Le siege {seat} n'est pas disponible pour ce point d'embarquement (segment de trajet chevauchant). Veuillez choisir un autre siege.",
+    "afr": "Sitplek {seat} is nie beskikbaar vir hierdie instappunt nie (oorlappende roete-segment). Kies asseblief 'n ander sitplek.",
+    "ar": "المقعد {seat} غير متاح لنقطة الركوب هذه (تداخل في مسار الرحلة). يرجى اختيار مقعد آخر."
+  },
+  "booking_seats_no_longer_available_error": {
+    "en": "Selected seats are no longer available. Please refresh the seat map and try again.",
+    "fr": "Les sieges selectionnes ne sont plus disponibles. Veuillez actualiser le plan des sieges et reessayer.",
+    "afr": "Geselekteerde sitplekke is nie meer beskikbaar nie. Herlaai asseblief die sitplekkaart en probeer weer.",
+    "ar": "المقاعد المحددة لم تعد متاحة. يرجى تحديث خريطة المقاعد والمحاولة مرة أخرى."
+  },
+  "booking_seat_verify_failed_error": {
+    "en": "Could not verify seat availability. Please try again.",
+    "fr": "Impossible de verifier la disponibilite des sieges. Veuillez reessayer.",
+    "afr": "Kon nie sitplekbeskikbaarheid verifieer nie. Probeer asseblief weer.",
+    "ar": "تعذر التحقق من توفر المقاعد. يرجى المحاولة مرة أخرى."
+  },
+  "booking_request_timeout_error": {
+    "en": "Request timed out. Please check your internet connection and try again.",
+    "fr": "Delai de requete depasse. Veuillez verifier votre connexion internet et reessayer.",
+    "afr": "Versoek het uitgetel. Gaan asseblief jou internetverbinding na en probeer weer.",
+    "ar": "انتهت مهلة الطلب. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى."
+  },
+  "payment_processing_failed_error": {
+    "en": "Payment processing failed. Please try again.",
+    "fr": "Echec du traitement du paiement. Veuillez reessayer.",
+    "afr": "Betalingsverwerking het misluk. Probeer asseblief weer.",
+    "ar": "فشلت معالجة الدفع. يرجى المحاولة مرة أخرى."
+  },
+  "signup_first_name_required": {
+    "en": "First name field is required",
+    "fr": "Le champ prenom est obligatoire",
+    "afr": "Voornaamveld is verpligtend",
+    "ar": "حقل الاسم الأول مطلوب"
+  },
+  "signup_last_name_required": {
+    "en": "Last name field is required",
+    "fr": "Le champ nom de famille est obligatoire",
+    "afr": "Vanveld is verpligtend",
+    "ar": "حقل الاسم الأخير مطلوب"
+  },
+  "signup_document_type_required": {
+    "en": "Document type is required",
+    "fr": "Le type de document est obligatoire",
+    "afr": "Dokumenttipe is verpligtend",
+    "ar": "نوع المستند مطلوب"
+  },
+  "signup_email_required": {
+    "en": "Email field is required",
+    "fr": "Le champ e-mail est obligatoire",
+    "afr": "E-posveld is verpligtend",
+    "ar": "حقل البريد الإلكتروني مطلوب"
+  },
+  "signup_phone_required": {
+    "en": "Phone number field is required",
+    "fr": "Le champ numero de telephone est obligatoire",
+    "afr": "Foonnommerveld is verpligtend",
+    "ar": "حقل رقم الهاتف مطلوب"
+  },
+  "signup_mobile_validation_wait": {
+    "en": "Please wait for mobile number validation to complete",
+    "fr": "Veuillez attendre la fin de la validation du numero de mobile",
+    "afr": "Wag asseblief totdat selfoonnommer-validasie voltooi is",
+    "ar": "يرجى الانتظار حتى يكتمل التحقق من رقم الهاتف"
+  },
+  "signup_mobile_start_zero_error": {
+    "en": "Mobile number must start with 0",
+    "fr": "Le numero de mobile doit commencer par 0",
+    "afr": "Selfoonnommer moet met 0 begin",
+    "ar": "يجب أن يبدأ رقم الهاتف بـ 0"
+  },
+  "signup_mobile_11_digits_error": {
+    "en": "Mobile number must be 11 digits",
+    "fr": "Le numero de mobile doit contenir 11 chiffres",
+    "afr": "Selfoonnommer moet 11 syfers wees",
+    "ar": "يجب أن يتكون رقم الهاتف من 11 رقمًا"
+  },
+  "signup_mobile_max_11_digits_error": {
+    "en": "Mobile number must be maximum 11 digits",
+    "fr": "Le numero de mobile doit etre au maximum de 11 chiffres",
+    "afr": "Selfoonnommer mag maksimum 11 syfers wees",
+    "ar": "يجب ألا يزيد رقم الهاتف عن 11 رقمًا"
+  },
+  "signup_password_required": {
+    "en": "Password field is required",
+    "fr": "Le champ mot de passe est obligatoire",
+    "afr": "Wagwoordveld is verpligtend",
+    "ar": "حقل كلمة المرور مطلوب"
+  },
+  "signup_repassword_required": {
+    "en": "Re-Password field is required",
+    "fr": "Le champ confirmation du mot de passe est obligatoire",
+    "afr": "Herhaal-wagwoordveld is verpligtend",
+    "ar": "حقل تأكيد كلمة المرور مطلوب"
+  },
+  "signup_country_required": {
+    "en": "Country id field is required",
+    "fr": "Le champ pays est obligatoire",
+    "afr": "Landveld is verpligtend",
+    "ar": "حقل الدولة مطلوب"
+  },
+  "signup_terms_required": {
+    "en": "Please check terms and conditions",
+    "fr": "Veuillez accepter les termes et conditions",
+    "afr": "Merk asseblief bepalings en voorwaardes",
+    "ar": "يرجى الموافقة على الشروط والأحكام"
+  },
+  "signup_email_invalid": {
+    "en": "Please enter a valid email address",
+    "fr": "Veuillez saisir une adresse e-mail valide",
+    "afr": "Voer asseblief 'n geldige e-posadres in",
+    "ar": "يرجى إدخال بريد إلكتروني صالح"
+  },
+  "signup_password_min_length": {
+    "en": "Password must be at least 6 characters",
+    "fr": "Le mot de passe doit contenir au moins 6 caracteres",
+    "afr": "Wagwoord moet minstens 6 karakters wees",
+    "ar": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل"
+  },
+  "signup_password_mismatch": {
+    "en": "Passwords do not match",
+    "fr": "Les mots de passe ne correspondent pas",
+    "afr": "Wagwoorde stem nie ooreen nie",
+    "ar": "كلمتا المرور غير متطابقتين"
+  },
+  "signup_first_name_invalid": {
+    "en": "First name must be at least 2 characters",
+    "fr": "Le prenom doit contenir au moins 2 caracteres",
+    "afr": "Voornaam moet minstens 2 karakters wees",
+    "ar": "يجب أن يكون الاسم الأول حرفين على الأقل"
+  },
+  "signup_last_name_invalid": {
+    "en": "Last name must be at least 2 characters",
+    "fr": "Le nom de famille doit contenir au moins 2 caracteres",
+    "afr": "Van moet minstens 2 karakters wees",
+    "ar": "يجب أن يكون الاسم الأخير حرفين على الأقل"
+  },
+  "delete_account_user_id_missing_error": {
+    "en": "User ID not found.",
+    "fr": "ID utilisateur introuvable.",
+    "afr": "Gebruiker-ID nie gevind nie.",
+    "ar": "لم يتم العثور على معرف المستخدم."
+  },
+  "delete_account_select_valid_reason_error": {
+    "en": "Please select a valid reason",
+    "fr": "Veuillez selectionner une raison valide",
+    "afr": "Kies asseblief 'n geldige rede",
+    "ar": "يرجى اختيار سبب صالح"
+  },
+  "delete_account_submit_success": {
+    "en": "Account deletion request submitted successfully",
+    "fr": "La demande de suppression du compte a ete soumise avec succes",
+    "afr": "Rekeningverwyderingsversoek is suksesvol ingedien",
+    "ar": "تم إرسال طلب حذف الحساب بنجاح"
+  },
+  "delete_account_submit_failed": {
+    "en": "Failed to submit deletion request",
+    "fr": "Echec de l'envoi de la demande de suppression",
+    "afr": "Kon nie verwyderingsversoek indien nie",
+    "ar": "فشل إرسال طلب الحذف"
+  },
+  "checkout_page_traveller_info_title": {
+    "en": "Traveller Information",
+    "fr": "Informations du voyageur",
+    "afr": "Reisiger inligting",
+    "ar": "معلومات المسافر"
+  },
+  "passengers_checklist_title": {
+    "en": "Review & Policy",
+    "fr": "Avis et politique",
+    "afr": "Resensie en beleid",
+    "ar": "المراجعة والسياسة"
+  },
+  "checkout_page_fields_completed_short": {
+    "en": "fields completed",
+    "fr": "champs remplis",
+    "afr": "velde voltooi",
+    "ar": "حقول مكتملة"
+  },
+  "checkout_page_trip_details_title": {
+    "en": "Trip Details",
+    "fr": "Détails du voyage",
+    "afr": "Reisbesonderhede",
+    "ar": "تفاصيل الرحلة"
+  },
+  "checkout_page_departure_trip": {
+    "en": "Departure Trip",
+    "fr": "Voyage de départ",
+    "afr": "Vertrek reis",
+    "ar": "رحلة الذهاب"
+  },
+  "checkout_page_return_trip": {
+    "en": "Return Trip",
+    "fr": "Voyage de retour",
+    "afr": "Terugkeer reis",
+    "ar": "رحلة العودة"
+  },
+  "checkout_page_route_label": {
+    "en": "Route:",
+    "fr": "Itinéraire:",
+    "afr": "Roete:",
+    "ar": "المسار:"
+  },
+  "checkout_page_date_label": {
+    "en": "Date:",
+    "fr": "Date:",
+    "afr": "Datum:",
+    "ar": "التاريخ:"
+  },
+  "checkout_page_seats_label": {
+    "en": "Seats:",
+    "fr": "Sièges:",
+    "afr": "Sitplekke:",
+    "ar": "المقاعد:"
+  },
+  "checkout_page_seat_numbers_label": {
+    "en": "Seat Numbers:",
+    "fr": "Numéros de siège:",
+    "afr": "Sitplek nommers:",
+    "ar": "أرقام المقاعد:"
+  },
+  "booking_page_departure_trip_booked_success": {
+    "en": "✓ Departure trip seats selected successfully!",
+    "fr": "✓ Sièges du voyage de départ sélectionnés avec succès!",
+    "afr": "✓ Vertrek sitplekke suksesvol gekies!",
+    "ar": "✓ تم اختيار مقاعد رحلة الذهاب بنجاح!"
+  },
+  "booking_page_select_return_trip_below": {
+    "en": "Please select your return trip below",
+    "fr": "Veuillez sélectionner votre voyage de retour ci-dessous",
+    "afr": "Kies asseblief jou terugkeer reis hieronder",
+    "ar": "يرجى اختيار رحلة العودة أدناه"
+  },
+  "booking_page_loading_return_trip_message": {
+    "en": "Preparing your return trips...",
+    "fr": "Preparation de vos voyages retour...",
+    "afr": "Berei jou terugkeer reise voor...",
+    "ar": "جاري تجهيز رحلات العودة..."
+  },
+  "booking_page_required_seats_template": {
+    "en": "Required: {seats} seat{plural} (must match departure trip)",
+    "fr": "Requis: {seats} siège{plural} (doit correspondre au voyage de départ)",
+    "afr": "Vereis: {seats} sitplek{plural} (moet ooreenstem met vertrek reis)",
+    "ar": "مطلوب: {seats} مقعد{plural} (يجب أن يطابق رحلة المغادرة)"
+  },
+  "checkout_page_seat_singular": {
+    "en": "seat",
+    "fr": "siège",
+    "afr": "sitplek",
+    "ar": "مقعد"
+  },
+  "checkout_page_seat_plural": {
+    "en": "seats",
+    "fr": "sièges",
+    "afr": "sitplekke",
+    "ar": "مقاعد"
+  },
+  "booking_page_return_trip_info_banner": {
+    "en": "ℹ️ Return Trip: Please select exactly {total} seat{plural} (same as departure trip). {message}",
+    "fr": "ℹ️ Voyage de retour: Veuillez sélectionner exactement {total} siège{plural} (identique au voyage de départ). {message}",
+    "afr": "ℹ️ Terugkeer reis: Kies asseblief presies {total} sitplek{plural} (dieselfde as vertrek reis). {message}",
+    "ar": "ℹ️ رحلة العودة: يرجى اختيار بالضبط {total} مقعد{plural} (نفس رحلة الذهاب). {message}"
+  },
+  "booking_page_return_trip_perfect_message": {
+    "en": "✅ Perfect! You have selected exactly {total} seat{plural} for return trip (same as departure trip)",
+    "fr": "✅ Parfait! Vous avez sélectionné exactement {total} siège{plural} pour le voyage de retour (identique au voyage de départ)",
+    "afr": "✅ Perfek! Jy het presies {total} sitplek{plural} gekies vir terugkeer reis (dieselfde as vertrek reis)",
+    "ar": "✅ ممتاز! لقد اخترت بالضبط {total} مقعد{plural} لرحلة العودة (نفس رحلة الذهاب)"
+  },
+  "booking_page_return_trip_need_more_seats": {
+    "en": "You need to select {remaining} more seat{plural}.",
+    "fr": "Vous devez sélectionner {remaining} siège{plural} supplémentaire(s).",
+    "afr": "Jy moet nog {remaining} sitplek{plural} kies.",
+    "ar": "تحتاج إلى اختيار {remaining} مقعد{plural} إضافي."
+  },
+  "booking_page_return_trip_too_many_seats": {
+    "en": "You have selected {excess} too many seat{plural}.",
+    "fr": "Vous avez sélectionné {excess} siège{plural} de trop.",
+    "afr": "Jy het {excess} te veel sitplek{plural} gekies.",
+    "ar": "لقد اخترت {excess} مقعد{plural} أكثر من اللازم."
+  },
+  "booking_page_return_trip_exact_seats_error": {
+    "en": "Please select exactly {total} seat{plural} for return trip (same as departure trip)",
+    "fr": "Veuillez sélectionner exactement {total} siège{plural} pour le voyage de retour (identique au voyage de départ)",
+    "afr": "Kies asseblief presies {total} sitplek{plural} vir terugkeer reis (dieselfde as vertrek reis)",
+    "ar": "يرجى اختيار بالضبط {total} مقعد{plural} لرحلة العودة (نفس رحلة الذهاب)"
+  },
+  "booking_page_return_trip_exact_adult_seats_error": {
+    "en": "Please select exactly {total} adult seat{plural} for return trip (same as departure trip)",
+    "fr": "Veuillez sélectionner exactement {total} siège{plural} adulte(s) pour le voyage de retour (identique au voyage de départ)",
+    "afr": "Kies asseblief presies {total} volwasse sitplek{plural} vir terugkeer reis (dieselfde as vertrek reis)",
+    "ar": "يرجى اختيار بالضبط {total} مقعد{plural} للكبار لرحلة العودة (نفس رحلة الذهاب)"
+  },
+  "booking_page_return_trip_exact_child_seats_error": {
+    "en": "Please select exactly {total} child seat{plural} for return trip (same as departure trip)",
+    "fr": "Veuillez sélectionner exactement {total} siège{plural} enfant(s) pour le voyage de retour (identique au voyage de départ)",
+    "afr": "Kies asseblief presies {total} kinder sitplek{plural} vir terugkeer reis (dieselfde as vertrek reis)",
+    "ar": "يرجى اختيار بالضبط {total} مقعد{plural} للأطفال لرحلة العودة (نفس رحلة الذهاب)"
+  },
+  "booking_page_return_trip_exact_special_seats_error": {
+    "en": "Please select exactly {total} special seat{plural} for return trip (same as departure trip)",
+    "fr": "Veuillez sélectionner exactement {total} siège{plural} spécial(aux) pour le voyage de retour (identique au voyage de départ)",
+    "afr": "Kies asseblief presies {total} spesiale sitplek{plural} vir terugkeer reis (dieselfde as vertrek reis)",
+    "ar": "يرجى اختيار بالضبط {total} مقعد{plural} خاص لرحلة العودة (نفس رحلة الذهاب)"
+  },
+  "booking_page_return_trip_max_seats_error": {
+    "en": "You can only book {total} seat{plural} for return trip (same as departure trip)",
+    "fr": "Vous ne pouvez réserver que {total} siège{plural} pour le voyage de retour (identique au voyage de départ)",
+    "afr": "Jy kan slegs {total} sitplek{plural} bespreek vir terugkeer reis (dieselfde as vertrek reis)",
+    "ar": "يمكنك حجز {total} مقعد{plural} فقط لرحلة العودة (نفس رحلة الذهاب)"
+  },
+  "side_bar_departure_trip_title": {
+    "en": "Departure Trip",
+    "fr": "Voyage de départ",
+    "afr": "Vertrek reis",
+    "ar": "رحلة الذهاب"
+  },
+  "side_bar_return_trip_title": {
+    "en": "Return Trip",
+    "fr": "Voyage de retour",
+    "afr": "Terugkeer reis",
+    "ar": "رحلة العودة"
+  },
+  "side_bar_departure_total": {
+    "en": "Departure Total",
+    "fr": "Total de départ",
+    "afr": "Vertrek totaal",
+    "ar": "إجمالي المغادرة"
+  },
+  "side_bar_return_total": {
+    "en": "Return Total",
+    "fr": "Total de retour",
+    "afr": "Terugkeer totaal",
+    "ar": "إجمالي العودة"
+  },
+  "side_bar_total_for_both_trips": {
+    "en": "Total for Both Trips",
+    "fr": "Total pour les deux voyages",
+    "afr": "Totaal vir albei reise",
+    "ar": "الإجمالي للرحلتين"
+  },
+  "footer_copyright": {
+    "en": "BusValley - All Rights Reserved",
+    "fr": "BusValley - Tous droits réservés",
+    "afr": "BusValley - Alle regte voorbehou",
+    "ar": "باص فالي - جميع الحقوق محفوظة"
+  },
+  "seo_home_title": {
+    "en": "BusValley - Online Bus Ticket Booking",
+    "fr": "BusValley - Réservation de billets de bus en ligne",
+    "afr": "BusValley - Aanlyn buskaartjiebespreking",
+    "ar": "باص فالي - حجز تذاكر الباصات عبر الإنترنت"
+  },
+  "seo_home_description": {
+    "en": "Book tickets for your next bus journey with BusValley. We offer the easiest way to find and book bus tickets online with the best prices.",
+    "fr": "Réservez vos billets pour votre prochain voyage en bus avec BusValley. Nous offrons le moyen le plus simple de trouver et de réserver des billets de bus en ligne aux meilleurs prix.",
+    "afr": "Bespreek kaartjies vir jou volgende busreis met BusValley. Ons bied die maklikste manier om buskaartjies aanlyn te vind en te bespreek teen die beste pryse.",
+    "ar": " .نحن نقدم أسهل طريقة للعثور على تذاكر الباصات وحجزها عبر الإنترنت بأفضل الأسعار . احجز تذاكر رحلتك القادمة بالباص مع باص فالى  "
+  },
+  "seo_about_title": {
+    "en": "About Us - BusValley",
+    "fr": "À propos de nous - BusValley",
+    "afr": "Oor ons - BusValley",
+    "ar": "حول - باص فالي"
+  },
+  "seo_about_description": {
+    "en": "Learn more about BusValley, our mission to simplify bus travel, and how we provide the best booking experience.",
+    "fr": "En savoir plus sur BusValley, notre mission de simplifier les voyages en bus et comment nous offrons la meilleure expérience de réservation.",
+    "afr": "Kom meer te wete oor BusValley, ons missie om busreise te vereenvoudig en hoe ons die beste besprekingservaring bied.",
+    "ar": "تعرف على المزيد حول BusValley ، ومهمتنا لتبسيط السفر بالباص ، وكيف نقدم أفضل تجربة حجز."
+  },
+  "seo_contact_title": {
+    "en": "Contact Us - BusValley",
+    "fr": "Contactez-nous - BusValley",
+    "afr": "Kontak ons - BusValley",
+    "ar": "اتصل بنا - باص فالي"
+  },
+  "seo_contact_description": {
+    "en": "Get in touch with BusValley for any queries, support, or feedback regarding your bus bookings.",
+    "fr": "Contactez BusValley pour toute question, assistance ou commentaire concernant vos réservations de bus.",
+    "afr": "Kontak BusValley vir enige navrae, ondersteuning of terugvoer rakende jou busbesprekings.",
+    "ar": "تواصل مع BusValley بخصوص أي استفسارات أو دعم أو ملاحظات بخصوص حجوزات الحافلات الخاصة بك."
+  },
+  "seo_faq_title": {
+    "en": "FAQ - BusValley",
+    "fr": "FAQ - BusValley",
+    "afr": "Gereelde vrae - BusValley",
+    "ar": "الأسئلة الشائعة - باص فالي"
+  },
+  "seo_faq_description": {
+    "en": "Find answers to frequently asked questions about booking bus tickets, payments, cancellations, and more at BusValley.",
+    "fr": "Trouvez des réponses aux questions fréquemment posées sur la réservation de billets de bus, les paiements, les annulations et bien plus encore sur BusValley.",
+    "afr": "Vind antwoorde op gereelde vrae oor die bespreking van buskaartjies, betalings, kansellasies en meer by BusValley.",
+    "ar": "اعثر على إجابات للأسئلة المتداولة حول حجز تذاكر الحافلة والمدفوعات والإلغاءات وغير ذلك الكثير في باص فالي."
+  },
+  "seo_privacy_title": {
+    "en": "Privacy Policy - BusValley",
+    "fr": "Politique de confidentialité - BusValley",
+    "afr": "Privaatheidsbeleid - BusValley",
+    "ar": "سياسة الخصوصية - باص فالي"
+  },
+  "seo_privacy_description": {
+    "en": "Read the BusValley Privacy Policy to understand how we collect, use, and protect your personal data.",
+    "fr": "Lisez la politique de confidentialité de BusValley pour comprendre comment nous collectons, utilisons et protégeons vos données personnelles.",
+    "afr": "Lees die BusValley Privaatheidsbeleid om te verstaan ​​hoe ons jou persoonlike data insamel, gebruik en beskerm.",
+    "ar": "اقرأ سياسة خصوصية باص فالي لفهم كيفية جمع بياناتك الشخصية واستخدامها وحمايتها."
+  },
+  "seo_terms_title": {
+    "en": "Terms and Conditions - BusValley",
+    "fr": "Termes et conditions - BusValley",
+    "afr": "Terme en voorwaardes - BusValley",
+    "ar": "الأحكام والشروط - باص فالي"
+  },
+  "seo_terms_description": {
+    "en": "Review the terms and conditions for using BusValley's services, including booking rules and passenger responsibilities.",
+    "fr": "Consultez les conditions d'utilisation des services de BusValley, y compris les règles de réservation et les responsabilités des passagers.",
+    "afr": "Hersien die terme en voorwaardes vir die gebruik van BusValley se dienste, insluitend besprekingsreëls en passasiersverantwoordelikhede.",
+    "ar": "راجع الشروط والأحكام لاستخدام خدمات باص فالي ، بما في ذلك قواعد الحجز ومسؤوليات الركاب."
+  },
+  "seo_login_title": {
+    "en": "Login - BusValley",
+    "fr": "Connexion - BusValley",
+    "afr": "Teken aan - BusValley",
+    "ar": "تسجيل الدخول - باص فالي"
+  },
+  "seo_login_description": {
+    "en": "Securely log in to your BusValley account to manage your bus bookings and profile.",
+    "fr": "Connectez-vous en toute sécurité à votre compte BusValley pour gérer vos réservations de bus et votre profil.",
+    "afr": "Meld veilig aan by jou BusValley-rekening om jou busbesprekings en profiel te bestuur.",
+    "ar": "قم بتسجيل الدخول بأمان إلى حساب باص فالي الخاص بك لإدارة حجوزاتك وملفك الشخصي."
+  },
+  "seo_signup_title": {
+    "en": "Sign Up - BusValley",
+    "fr": "S'inscrire - BusValley",
+    "afr": "Teken aan - BusValley",
+    "ar": "اشتراك - باص فالي"
+  },
+  "seo_signup_description": {
+    "en": "Create a BusValley account to book tickets faster and access exclusive travel deals.",
+    "fr": "Créez un compte BusValley pour réserver des billets plus rapidement et accéder à des offres de voyage exclusives.",
+    "afr": "Skep 'n BusValley-rekening om kaartjies vinniger te bespreek en toegang tot eksklusiewe reisreëlings te kry.",
+    "ar": "قم بإنشاء حساب باص فالي لحجز التذاكر بشكل أسرع والحصول على عروض سفر حصرية."
+  },
+  "seo_tickets_title": {
+    "en": "My Bookings - BusValley",
+    "fr": "Mes réservations - BusValley",
+    "afr": "My besprekings - BusValley",
+    "ar": "حجوزاتي - باص فالي"
+  },
+  "seo_booking_title": {
+    "en": "Search Results - BusValley",
+    "fr": "Résultats de recherche - BusValley",
+    "afr": "Soekresultate - BusValley",
+    "ar": "نتائج البحث - باص فالي"
+  },
+  "seo_tracking_title": {
+    "en": "Ticket Tracking - BusValley",
+    "fr": "Suivi des billets - BusValley",
+    "afr": "Kaartjie dop - BusValley",
+    "ar": "تتبع التذكرة - باص فالي"
+  },
+  "seo_blog_details_title": {
+    "en": "Blog Details - BusValley",
+    "fr": "Détails du blog - BusValley",
+    "afr": "Blog besonderhede - BusValley",
+    "ar": "تفاصيل المدونة - باص فالي"
+  },
+  "seo_work_details_title": {
+    "en": "Work Details - BusValley",
+    "fr": "Détails du travail - BusValley",
+    "afr": "Werk besonderhede - BusValley",
+    "ar": "تفاصيل العمل - باص فالي"
+  },
+  "seo_notfound_title": {
+    "en": "404 Not Found - BusValley",
+    "fr": "404 non trouvé - BusValley",
+    "afr": "404 Nie gevind nie - BusValley",
+    "ar": "404 غير موجود - باص فالي"
+  },
+  "tickets_page_upcoming_tab": {
+    "en": "Upcoming",
+    "fr": "À venir",
+    "afr": "Komende",
+    "ar": "التذاكر القادمة"
+  },
+  "tickets_page_past_tab": {
+    "en": "Past",
+    "fr": "Passé",
+    "afr": "Verlede",
+    "ar": "التذاكر السابقة"
+  },
+  "tickets_page_cancelled_tab": {
+    "en": "Cancelled",
+    "fr": "Annulé",
+    "afr": "Gekanselleer",
+    "ar": "ملغاة"
+  },
+  "tickets_page_hide_btn": {
+    "en": "Hide",
+    "fr": "Masquer",
+    "afr": "Versteek",
+    "ar": "إخفاء"
+  },
+  "tickets_page_close_btn": {
+    "en": "Close",
+    "fr": "Fermer",
+    "afr": "Sluit",
+    "ar": "إغلاق"
+  },
+  "no_tickets_found": {
+    "en": "No tickets found for this category.",
+    "fr": "Aucun billet trouvé pour cette catégorie.",
+    "afr": "Geen kaartjies gevind vir hierdie kategorie nie.",
+    "ar": "لم يتم العثور على تذاكر لهذه الفئة."
+  },
+  "no_cancelled_tickets": {
+    "en": "You have no cancelled bookings.",
+    "fr": "Vous n'avez aucune réservation annulée.",
+    "afr": "Jy het geen gekanselleerde besprekings nie.",
+    "ar": "لا توجد لديك حجوزات ملغاة."
+  },
+  "review_modal_title": {
+    "en": "Share Your Experience",
+    "fr": "Partagez votre expérience",
+    "afr": "Deel jou ervaring",
+    "ar": "شارك تجربتك"
+  },
+  "review_modal_subtitle": {
+    "en": "Your feedback helps us improve our service",
+    "fr": "Vos commentaires nous aident à améliorer notre service",
+    "afr": "Jou terugvoer help ons om ons diens te verbeter",
+    "ar": "ملاحظاتك تساعدنا على تحسين خدماتنا"
+  },
+  "review_modal_rating_label": {
+    "en": "How was your trip?",
+    "fr": "Comment était votre voyage ?",
+    "afr": "Hoe was jou reis?",
+    "ar": "كيف كانت رحلتك؟"
+  },
+  "review_modal_comment_label": {
+    "en": "Tell us more about your experience",
+    "fr": "Dites-nous en plus sur votre expérience",
+    "afr": "Vertel ons meer oor jou ervaring",
+    "ar": "أخبرنا المزيد عن تجربتك"
+  },
+  "review_modal_comment_placeholder": {
+    "en": "Share your thoughts about the journey, service, comfort...",
+    "fr": "Partagez vos réflexions sur le voyage, le service, le confort...",
+    "afr": "Deel jou gedagtes oor die reis, diens, gemak...",
+    "ar": "شارك أفكارك حول الرحلة والخدمة والراحة..."
+  },
+  "review_modal_cancel_btn": {
+    "en": "Cancel",
+    "fr": "Annuler",
+    "afr": "Kanselleer",
+    "ar": "إلغاء"
+  },
+  "review_modal_submit_btn": {
+    "en": "Submit Review",
+    "fr": "Soumettre l'avis",
+    "afr": "Dien resensie in",
+    "ar": "إرسال التقييم"
+  },
+  "offline_title": {
+    "en": "No internet connection",
+    "fr": "Pas de connexion Internet",
+    "afr": "Geen internetverbinding",
+    "ar": "لا يوجد اتصال بالإنترنت"
+  },
+  "offline_message": {
+    "en": "Please check your Wi‑Fi or mobile data and try again.",
+    "fr": "Vérifiez votre Wi‑Fi ou données mobiles et réessayez.",
+    "afr": "Gaan na jou Wi‑Fi of mobiele data en probeer weer.",
+    "ar": "يرجى التحقق من اتصال Wi‑Fi أو البيانات الخلوية والمحاولة مرة أخرى."
+  },
+  "offline_retry_btn": {
+    "en": "Try again",
+    "fr": "Réessayer",
+    "afr": "Probeer weer",
+    "ar": "حاول مرة أخرى"
+  },
+  "track_placeholder_booking_id": {
+    "en": "Enter booking ID...",
+    "fr": "Entrez l'ID de réservation...",
+    "afr": "Voer besprekings-ID in...",
+    "ar": "أدخل رقم الحجز..."
+  },
+  "search_placeholder_origin": {
+    "en": "Search origin city",
+    "fr": "Sélectionner l'origine",
+    "afr": "Kies oorsprong",
+    "ar": "ابحث عن مدينة المغادرة"
+  },
+  "search_placeholder_destination": {
+    "en": "Search destination city",
+    "fr": "Sélectionner la destination",
+    "afr": "Kies bestemming",
+    "ar": "ابحث عن مدينة الوصول"
+  },
+  "pagination_previous": {
+    "en": "Previous",
+    "fr": "Précédent",
+    "afr": "Vorige",
+    "ar": "السابق"
+  },
+  "pagination_next": {
+    "en": "Next",
+    "fr": "Suivant",
+    "afr": "Volgende",
+    "ar": "التالي"
+  },
+  "change_password_new_label": {
+    "en": "New Password",
+    "fr": "Nouveau mot de passe",
+    "afr": "Nuwe wagwoord",
+    "ar": "كلمة المرور الجديدة"
+  },
+  "change_password_new_placeholder": {
+    "en": "New Password",
+    "fr": "Nouveau mot de passe",
+    "afr": "Nuwe wagwoord",
+    "ar": "كلمة المرور الجديدة"
+  },
+  "change_password_re_placeholder": {
+    "en": "Re-password",
+    "fr": "Confirmer le mot de passe",
+    "afr": "Herhaal wagwoord",
+    "ar": "إعادة كلمة المرور"
+  },
+  "change_password_old_label": {
+    "en": "Old Password",
+    "fr": "Ancien mot de passe",
+    "afr": "Ou wagwoord",
+    "ar": "كلمة المرور القديمة"
+  },
+  "change_password_old_placeholder": {
+    "en": "Old Password",
+    "fr": "Ancien mot de passe",
+    "afr": "Ou wagwoord",
+    "ar": "كلمة المرور القديمة"
+  },
+  "change_password_confirm_btn": {
+    "en": "Confirm",
+    "fr": "Confirmer",
+    "afr": "Bevestig",
+    "ar": "تأكيد"
+  },
+  "profile_passenger_label": {
+    "en": "Passenger",
+    "fr": "Passager",
+    "afr": "Passasier",
+    "ar": "الراكب"
+  },
+  "profile_email_label": {
+    "en": "Email",
+    "fr": "E-mail",
+    "afr": "E-pos",
+    "ar": "البريد الإلكتروني"
+  },
+  "profile_mobile_label": {
+    "en": "Mobile",
+    "fr": "Mobile",
+    "afr": "Selfoon",
+    "ar": "الموبيل"
+  },
+  "profile_city_label": {
+    "en": "City",
+    "fr": "Ville",
+    "afr": "Stad",
+    "ar": "المدينة"
+  },
+  "profile_address_label": {
+    "en": "Address",
+    "fr": "Adresse",
+    "afr": "Adres",
+    "ar": "العنوان"
+  },
+  "profile_country_label": {
+    "en": "Country Name",
+    "fr": "Nom du pays",
+    "afr": "Landnaam",
+    "ar": "اسم البلد"
+  },
+  "profile_update_btn": {
+    "en": "Update",
+    "fr": "Mettre à jour",
+    "afr": "Opdateer",
+    "ar": "تحديث"
+  },
+  "profile_placeholder_first_name": {
+    "en": "First Name",
+    "fr": "Prénom",
+    "afr": "Voornaam",
+    "ar": "الاسم الأول"
+  },
+  "profile_placeholder_surname": {
+    "en": "Surname",
+    "fr": "Nom de famille",
+    "afr": "Van",
+    "ar": "اسم الثاني"
+  },
+  "profile_placeholder_email": {
+    "en": "Email",
+    "fr": "E-mail",
+    "afr": "E-pos",
+    "ar": "البريد الإلكتروني"
+  },
+  "profile_placeholder_mobile": {
+    "en": "Mobile",
+    "fr": "Mobile",
+    "afr": "Selfoon",
+    "ar": "الموبيل"
+  },
+  "profile_placeholder_city": {
+    "en": "City",
+    "fr": "Ville",
+    "afr": "Stad",
+    "ar": "المدينة"
+  },
+  "profile_placeholder_address": {
+    "en": "Address",
+    "fr": "Adresse",
+    "afr": "Adres",
+    "ar": "العنوان"
+  },
+  "profile_placeholder_country_select": {
+    "en": "Select country...",
+    "fr": "Sélectionner le pays...",
+    "afr": "Kies land...",
+    "ar": "اختر البلد..."
+  },
+  "ticket_status_cancelled": {
+    "en": "Status: Cancelled",
+    "fr": "Statut : Annule",
+    "afr": "Status: Gekanselleer",
+    "ar": "الحالة: ملغاة"
+  },
+  "ticket_status_refunded": {
+    "en": "Status: Refunded",
+    "fr": "Statut : Rembourse",
+    "afr": "Status: Terugbetaal",
+    "ar": "الحالة: تم الاسترداد"
+  },
+  "ticket_status_paid": {
+    "en": "Status: Paid",
+    "fr": "Statut : Paye",
+    "afr": "Status: Betaal",
+    "ar": "الحالة: مدفوع"
+  },
+  "ticket_status_unpaid": {
+    "en": "Status: Unpaid",
+    "fr": "Statut : Impaye",
+    "afr": "Status: Onbetaal",
+    "ar": "الحالة: غير مدفوع"
+  },
+  "ticket_status_partial": {
+    "en": "Status: Partial",
+    "fr": "Statut : Partiel",
+    "afr": "Status: Gedeeltelik",
+    "ar": "الحالة: جزئي"
+  },
+  "ticket_status_badge_cancelled": {
+    "en": "CANCELLED",
+    "fr": "ANNULE",
+    "afr": "GEKANSELLEER",
+    "ar": "ملغاة"
+  },
+  "ticket_status_badge_refunded": {
+    "en": "REFUNDED",
+    "fr": "REMBOURSE",
+    "afr": "TERUGBETAAL",
+    "ar": "مستردة"
+  },
+  "ticket_status_badge_paid": {
+    "en": "PAID",
+    "fr": "PAYE",
+    "afr": "BETAAL",
+    "ar": "مدفوع"
+  },
+  "ticket_status_badge_unpaid": {
+    "en": "UNPAID",
+    "fr": "IMPAYE",
+    "afr": "ONBETAAL",
+    "ar": "غير مدفوع"
+  },
+  "ticket_status_badge_partial": {
+    "en": "PARTIAL",
+    "fr": "PARTIEL",
+    "afr": "GEDEELTELIK",
+    "ar": "جزئي"
+  },
+  "checkout_return_information_header": {
+    "en": "Return Information",
+    "fr": "Informations de retour",
+    "afr": "Terugkeer inligting",
+    "ar": "معلومات العودة"
+  },
+  "booking_page_search_again_or_checkout": {
+    "en": "Please search again to get your desired trip or you may",
+    "fr": "Veuillez rechercher a nouveau pour trouver votre trajet souhaite ou vous pouvez",
+    "afr": "Soek asseblief weer vir jou gewenste reis of jy kan",
+    "ar": "يرجى البحث مرة أخرى للحصول على الرحلة المطلوبة أو يمكنك"
+  },
+  "booking_page_checkout_link_text": {
+    "en": "checkout",
+    "fr": "paiement",
+    "afr": "afreken",
+    "ar": "المتابعة للدفع"
+  },
+  "bus_photo_no_images_message": {
+    "en": "No bus images available",
+    "fr": "Aucune image de bus disponible",
+    "afr": "Geen busbeelde beskikbaar nie",
+    "ar": "لا توجد صور متاحة للحافلة"
+  },
+  "bus_photo_no_images_submessage": {
+    "en": "Please check back later.",
+    "fr": "Veuillez revenir plus tard.",
+    "afr": "Kom asseblief later weer terug.",
+    "ar": "يرجى المحاولة لاحقًا."
+  },
+  "mobile_bus_name_exclusive_discount": {
+    "en": "Exclusive 25% OFF",
+    "fr": "Offre exclusive 25% de reduction",
+    "afr": "Eksklusiewe 25% afslag",
+    "ar": "خصم حصري 25٪"
+  },
+  "mobile_bus_name_feature_free_date_change": {
+    "en": "Free date change",
+    "fr": "Changement de date gratuit",
+    "afr": "Gratis datumverandering",
+    "ar": "تغيير التاريخ مجانًا"
+  },
+  "single_blog_related_posts": {
+    "en": "Related Posts",
+    "fr": "Articles similaires",
+    "afr": "Verwante plasings",
+    "ar": "مقالات ذات صلة"
+  },
+  "single_blog_popular_posts": {
+    "en": "Popular Posts",
+    "fr": "Articles populaires",
+    "afr": "Gewilde plasings",
+    "ar": "المقالات الشائعة"
+  },
+  "single_blog_search_placeholder": {
+    "en": "Search...",
+    "fr": "Rechercher...",
+    "afr": "Soek...",
+    "ar": "بحث..."
+  },
+  "delete_account_page_request_title": {
+    "en": "Account Deletion Request",
+    "fr": "Demande de suppression de compte",
+    "afr": "Rekeningverwyderingsversoek",
+    "ar": "طلب حذف الحساب"
+  },
+  "delete_account_page_contact_admin_text": {
+    "en": "If you want to delete your account, please contact our admin",
+    "fr": "Si vous souhaitez supprimer votre compte, veuillez contacter notre administrateur",
+    "afr": "As jy jou rekening wil verwyder, kontak asseblief ons administrateur",
+    "ar": "إذا كنت تريد حذف حسابك، يرجى التواصل مع المسؤول"
+  },
+  "delete_account_page_warning_text": {
+    "en": "Please note: Account deletion is permanent and cannot be undone.",
+    "fr": "Veuillez noter : la suppression du compte est permanente et irreversible.",
+    "afr": "Let wel: Rekeningverwydering is permanent en kan nie ongedaan gemaak word nie.",
+    "ar": "يرجى ملاحظة: حذف الحساب نهائي ولا يمكن التراجع عنه."
+  },
+  "booking_loading_seats": {
+    "en": "Loading Seats...",
+    "fr": "Chargement des sieges...",
+    "afr": "Laai sitplekke...",
+    "ar": "جاري تحميل المقاعد..."
+  },
+  "booking_retry_loading_seats": {
+    "en": "Retry Loading Seats",
+    "fr": "Reessayer le chargement des sieges",
+    "afr": "Probeer weer om sitplekke te laai",
+    "ar": "إعادة تحميل المقاعد"
+  },
+  "not_found_page_title": {
+    "en": "Not Found",
+    "fr": "Introuvable",
+    "afr": "Nie gevind nie",
+    "ar": "غير موجود"
+  },
+  "partial_arrival_time_title": {
+    "en": "arrival time",
+    "fr": "heure d'arrivee",
+    "afr": "aankomstyd",
+    "ar": "وقت الوصول"
+  },
+  "partial_arrival_time_empty": {
+    "en": "Sorry, no arrival schedule found!",
+    "fr": "Desole, aucun horaire d'arrivee trouve !",
+    "afr": "Jammer, geen aankomsskedule gevind nie!",
+    "ar": "عذرًا، لم يتم العثور على جدول وصول!"
+  },
+  "partial_departure_time_title": {
+    "en": "Departure Time",
+    "fr": "Heure de depart",
+    "afr": "Vertrektyd",
+    "ar": "وقت المغادرة"
+  },
+  "partial_departure_time_empty": {
+    "en": "Sorry no departure schedule found!",
+    "fr": "Desole, aucun horaire de depart trouve !",
+    "afr": "Jammer, geen vertrekskedule gevind nie!",
+    "ar": "عذرًا، لم يتم العثور على جدول مغادرة!"
+  },
+  "partial_bus_type_title": {
+    "en": "bus types",
+    "fr": "types de bus",
+    "afr": "bus tipes",
+    "ar": "أنواع الحافلات"
+  },
+  "partial_bus_type_empty": {
+    "en": "Sorry, no bus type found!",
+    "fr": "Desole, aucun type de bus trouve !",
+    "afr": "Jammer, geen bustipe gevind nie!",
+    "ar": "عذرًا، لم يتم العثور على نوع حافلة!"
+  },
+  "header_top_available_24_7": {
+    "en": "Available 24/7.",
+    "fr": "Disponible 24h/24 et 7j/7.",
+    "afr": "Beskikbaar 24/7.",
+    "ar": "متاح 24/7."
+  },
+  "header_top_contact": {
+    "en": "Contact",
+    "fr": "Contact",
+    "afr": "Kontak",
+    "ar": "اتصال"
+  },
+  "common_coming_soon": {
+    "en": "Coming soon",
+    "fr": "Bientot disponible",
+    "afr": "Kom binnekort",
+    "ar": "قريبًا"
+  },
+  "all_review_go_back": {
+    "en": "Please go back",
+    "fr": "Veuillez revenir en arriere",
+    "afr": "Gaan asseblief terug",
+    "ar": "يرجى العودة"
+  },
+  "bus_facilities_empty": {
+    "en": "No facilities available",
+    "fr": "Aucun equipement disponible",
+    "afr": "Geen fasiliteite beskikbaar nie",
+    "ar": "لا توجد مرافق متاحة"
+  },
+  "scroll_to_top_short": {
+    "en": "UP",
+    "fr": "HAUT",
+    "afr": "OP",
+    "ar": "أعلى"
+  },
+  "payment_session_unavailable": {
+    "en": "No payment session available",
+    "fr": "Aucune session de paiement disponible",
+    "afr": "Geen betaalsessie beskikbaar nie",
+    "ar": "لا توجد جلسة دفع متاحة"
+  },
+  "payment_complete_title": {
+    "en": "Complete Payment",
+    "fr": "Finaliser le paiement",
+    "afr": "Voltooi betaling",
+    "ar": "إتمام الدفع"
+  },
+  "payment_cancel_button": {
+    "en": "Cancel",
+    "fr": "Annuler",
+    "afr": "Kanselleer",
+    "ar": "إلغاء"
+  },
+  "payment_loading_form_message": {
+    "en": "Loading payment form...",
+    "fr": "Chargement du formulaire de paiement...",
+    "afr": "Laai betaalvorm...",
+    "ar": "جاري تحميل نموذج الدفع..."
+  },
+  "payment_processing_message": {
+    "en": "Processing payment...",
+    "fr": "Traitement du paiement...",
+    "afr": "Verwerk betaling...",
+    "ar": "جاري معالجة الدفع..."
+  },
+  "in_feed_ads_badge": {
+    "en": "Ad",
+    "fr": "Publicite",
+    "afr": "Advertensie",
+    "ar": "إعلان"
+  },
+  "payment_card_number_label": {
+    "en": "Card Number",
+    "fr": "Numero de carte",
+    "afr": "Kaartnommer",
+    "ar": "رقم البطاقة"
+  },
+  "blog_no_blogs_found": {
+    "en": "No blogs found",
+    "fr": "Aucun blog trouvé",
+    "afr": "Geen blogs gevind",
+    "ar": "لم يتم العثور على مدونات"
+  },
+  "wallet_home_title": {
+    "en": "My Wallet",
+    "ar": "محفظتي",
+    "fr": "Mon portefeuille",
+    "afr": "My beursie"
+  },
+  "wallet_loading": {
+    "en": "Loading wallet…",
+    "ar": "جاري تحميل المحفظة…",
+    "fr": "Chargement du portefeuille…",
+    "afr": "Laai beursie…"
+  },
+  "wallet_balance_label": {
+    "en": "Available balance",
+    "ar": "الرصيد المتاح",
+    "fr": "Solde disponible",
+    "afr": "Beskikbare saldo"
+  },
+  "wallet_status_active": {
+    "en": "Active",
+    "ar": "نشط",
+    "fr": "Actif",
+    "afr": "Aktief"
+  },
+  "wallet_status_frozen": {
+    "en": "Frozen",
+    "ar": "مجمّد",
+    "fr": "Gelé",
+    "afr": "Bevries"
+  },
+  "wallet_frozen_notice": {
+    "en": "Your wallet is frozen. You can view balance and statement, but payments and top-ups are disabled.",
+    "ar": "محفظتك مجمّدة. يمكنك عرض الرصيد والبيان، لكن الدفع والشحن غير متاحين.",
+    "fr": "Votre portefeuille est gelé. Solde et relevé visibles, paiement et recharge indisponibles.",
+    "afr": "Jou beursie is bevries. Saldo en staat is sigbaar, maar betalings en herlaai is gedeaktiveer."
+  },
+  "wallet_frozen_no_topup": {
+    "en": "Wallet is frozen. Top-up is unavailable.",
+    "ar": "المحفظة مجمّدة. الشحن غير متاح.",
+    "fr": "Portefeuille gelé. Recharge indisponible.",
+    "afr": "Beursie is bevries. Herlaai nie beskikbaar nie."
+  },
+  "wallet_view_statement_btn": {
+    "en": "View statement",
+    "ar": "عرض البيان",
+    "fr": "Voir le relevé",
+    "afr": "Bekyk staat"
+  },
+  "wallet_topup_btn": {
+    "en": "Top up",
+    "ar": "شحن الرصيد",
+    "fr": "Recharger",
+    "afr": "Herlaai"
+  },
+  "wallet_refresh_btn": {
+    "en": "Refresh",
+    "ar": "تحديث",
+    "fr": "Actualiser",
+    "afr": "Verfris"
+  },
+  "wallet_back_btn": {
+    "en": "Back",
+    "ar": "رجوع",
+    "fr": "Retour",
+    "afr": "Terug"
+  },
+  "wallet_statement_title": {
+    "en": "Statement",
+    "ar": "بيان المحفظة",
+    "fr": "Relevé",
+    "afr": "Staat"
+  },
+  "wallet_statement_empty": {
+    "en": "No wallet transactions yet.",
+    "ar": "لا توجد معاملات في المحفظة بعد.",
+    "fr": "Aucune transaction pour le moment.",
+    "afr": "Nog geen beursietransaksies nie."
+  },
+  "wallet_txn_detail_title": {
+    "en": "Transaction detail",
+    "ar": "تفاصيل المعاملة",
+    "fr": "Détail de la transaction",
+    "afr": "Transaksiebesonderhede"
+  },
+  "wallet_steps_title": {
+    "en": "Progress",
+    "ar": "التقدّم",
+    "fr": "Progression",
+    "afr": "Vordering"
+  },
+  "wallet_steps_empty": {
+    "en": "No step trail for this transaction.",
+    "ar": "لا يوجد مسار خطوات لهذه المعاملة.",
+    "fr": "Aucun historique d'étapes pour cette transaction.",
+    "afr": "Geen stapgeskiedenis vir hierdie transaksie nie."
+  },
+  "wallet_topup_title": {
+    "en": "Top up wallet",
+    "ar": "شحن المحفظة",
+    "fr": "Recharger le portefeuille",
+    "afr": "Herlaai beursie"
+  },
+  "wallet_topup_amount_label": {
+    "en": "Amount",
+    "ar": "المبلغ",
+    "fr": "Montant",
+    "afr": "Bedrag"
+  },
+  "wallet_topup_preset_hint": {
+    "en": "Choose a quick amount or enter your own",
+    "ar": "اختر مبلغًا سريعًا أو أدخل المبلغ بنفسك",
+    "fr": "Choisissez un montant rapide ou saisissez le vôtre",
+    "afr": "Kies 'n vinnige bedrag of voer jou eie in"
+  },
+  "wallet_topup_pay_btn": {
+    "en": "Pay with Geidea",
+    "ar": "ادفع عبر جيديا",
+    "fr": "Payer avec Geidea",
+    "afr": "Betaal met Geidea"
+  },
+  "wallet_topup_invalid_amount": {
+    "en": "Enter a valid amount.",
+    "ar": "أدخل مبلغاً صالحاً.",
+    "fr": "Entrez un montant valide.",
+    "afr": "Voer 'n geldige bedrag in."
+  },
+  "wallet_topup_success": {
+    "en": "Wallet topped up successfully.",
+    "ar": "تم شحن المحفظة بنجاح.",
+    "fr": "Portefeuille rechargé avec succès.",
+    "afr": "Beursie suksesvol herlaai."
+  },
+  "wallet_topup_payment_failed": {
+    "en": "Payment failed.",
+    "ar": "فشل الدفع.",
+    "fr": "Échec du paiement.",
+    "afr": "Betaling het misluk."
+  },
+  "wallet_topup_cancelled": {
+    "en": "Top-up payment was cancelled.",
+    "ar": "تم إلغاء عملية الشحن.",
+    "fr": "Le paiement de recharge a été annulé.",
+    "afr": "Herlaai-betaling is gekanselleer."
+  },
+  "wallet_checkout_insufficient": {
+    "en": "Wallet balance is insufficient for this fare.",
+    "ar": "رصيد المحفظة غير كافٍ لهذه الأجرة.",
+    "fr": "Solde insuffisant pour ce tarif.",
+    "afr": "Beursiesaldo is onvoldoende vir hierdie tarief."
+  },
+  "wallet_checkout_frozen": {
+    "en": "Wallet is frozen and cannot be used for payment.",
+    "ar": "المحفظة مجمّدة ولا يمكن استخدامها للدفع.",
+    "fr": "Le portefeuille est gelé et ne peut pas être utilisé.",
+    "afr": "Beursie is bevries en kan nie vir betaling gebruik word nie."
+  },
+  "wallet_checkout_frozen_unavailable": {
+    "en": "Frozen — not available",
+    "ar": "مجمّدة — غير متاحة",
+    "fr": "Gelé — non disponible",
+    "afr": "Bevries — nie beskikbaar nie"
+  },
+  "wallet_checkout_pay_btn": {
+    "en": "Pay with Wallet",
+    "ar": "ادفع بالمحفظة",
+    "fr": "Payer avec le portefeuille",
+    "afr": "Betaal met beursie"
+  },
+  "wallet_checkout_balance_line": {
+    "en": "Balance: {balance} — fare: {fare}",
+    "ar": "الرصيد: {balance} — الأجرة: {fare}",
+    "fr": "Solde : {balance} — tarif : {fare}",
+    "afr": "Saldo: {balance} — tarief: {fare}"
+  },
+  "wallet_checkout_failed": {
+    "en": "Wallet payment failed. Please try again.",
+    "ar": "فشل الدفع بالمحفظة. حاول مرة أخرى.",
+    "fr": "Échec du paiement portefeuille. Réessayez.",
+    "afr": "Beursiebetaling het misluk. Probeer weer."
+  },
+  "checkout_page_continue_card_btn": {
+    "en": "Continue to bank payment",
+    "ar": "المتابعة للدفع البنكي",
+    "fr": "Continuer vers le paiement bancaire",
+    "afr": "Gaan voort na bankbetaling"
+  },
+  "checkout_page_wallet_recharge_btn": {
+    "en": "Recharge",
+    "ar": "شحن المحفظة",
+    "fr": "Recharger",
+    "afr": "Herlaai"
+  },
+  "checkout_page_wallet_needs_recharge": {
+    "en": "Balance is less than the fare. Recharge to pay with wallet.",
+    "ar": "الرصيد أقل من الأجرة. اشحن المحفظة للدفع بها.",
+    "fr": "Solde inférieur au tarif. Rechargez pour payer avec le portefeuille.",
+    "afr": "Saldo is minder as die tarief. Herlaai om met beursie te betaal."
+  },
+  "signup_claim_fill_form": {
+    "en": "We filled your details below. Add any missing fields and set a password to continue.",
+    "ar": "تم تعبئة بياناتك أدناه. أكمل أي حقول ناقصة واضبط كلمة المرور للمتابعة.",
+    "fr": "Nous avons rempli vos détails ci-dessous. Complétez les champs manquants et définissez un mot de passe.",
+    "afr": "Ons het jou besonderhede hieronder ingevul. Vul ontbrekende velde in en stel 'n wagwoord."
+  },
+  "tickets_cancel_refund_wallet_done": {
+    "en": "Refund has been credited to your wallet.",
+    "ar": "تم إيداع المبلغ المسترد في محفظتك.",
+    "fr": "Le remboursement a été crédité sur votre portefeuille.",
+    "afr": "Terugbetaling is na jou beursie gekrediteer."
+  },
+  "tickets_cancel_select_seats_message": {
+    "en": "Select the seats you want to cancel, then review the refund amounts.",
+    "ar": "حدد المقاعد التي تريد إلغاءها، ثم راجع مبالغ الاسترداد.",
+    "fr": "Sélectionnez les sièges à annuler, puis vérifiez les montants de remboursement.",
+    "afr": "Kies die sitplekke wat jy wil kanselleer, hersien dan die terugbetalingsbedrae."
+  },
+  "tickets_cancel_active_seats": {
+    "en": "Active seats",
+    "ar": "المقاعد النشطة",
+    "fr": "Sièges actifs",
+    "afr": "Aktiewe sitplekke"
+  },
+  "tickets_cancel_select_all": {
+    "en": "Select all",
+    "ar": "تحديد الكل",
+    "fr": "Tout sélectionner",
+    "afr": "Kies alles"
+  },
+  "tickets_cancel_clear_seats": {
+    "en": "Clear",
+    "ar": "مسح",
+    "fr": "Effacer",
+    "afr": "Maak skoon"
+  },
+  "tickets_cancel_select_one_seat": {
+    "en": "Please select at least one seat to cancel.",
+    "ar": "يرجى اختيار مقعد واحد على الأقل للإلغاء.",
+    "fr": "Veuillez sélectionner au moins un siège à annuler.",
+    "afr": "Kies ten minste een sitplek om te kanselleer."
+  },
+  "tickets_cancel_no_active_seats": {
+    "en": "No active seats to cancel.",
+    "ar": "لا توجد مقاعد نشطة للإلغاء.",
+    "fr": "Aucun siège actif à annuler.",
+    "afr": "Geen aktiewe sitplekke om te kanselleer nie."
+  },
+  "tickets_cancel_partial_success": {
+    "en": "Selected seats cancelled",
+    "ar": "تم إلغاء المقاعد المحددة",
+    "fr": "Sièges sélectionnés annulés",
+    "afr": "Gekose sitplekke gekanselleer"
+  },
+  "tickets_cancel_partial_success_detail": {
+    "en": "The selected seats have been cancelled. Remaining seats stay active.",
+    "ar": "تم إلغاء المقاعد المحددة. تبقى المقاعد المتبقية نشطة.",
+    "fr": "Les sièges sélectionnés ont été annulés. Les sièges restants restent actifs.",
+    "afr": "Die gekose sitplekke is gekanselleer. Oorblywende sitplekke bly aktief."
+  },
+  "tickets_cancel_refund_pending": {
+    "en": "Refund is pending and will be processed shortly.",
+    "ar": "الاسترداد قيد الانتظار وسيتم معالجته قريبًا.",
+    "fr": "Le remboursement est en attente et sera traité sous peu.",
+    "afr": "Terugbetaling is hangende en sal binnekort verwerk word."
+  },
+  "tickets_cancel_reason_invalid_seats": {
+    "en": "One or more selected seats are invalid.",
+    "ar": "مقعد واحد أو أكثر من المقاعد المحددة غير صالح.",
+    "fr": "Un ou plusieurs sièges sélectionnés sont invalides.",
+    "afr": "Een of meer gekose sitplekke is ongeldig."
+  },
+  "tickets_cancel_reason_no_seats": {
+    "en": "Please select at least one seat to cancel.",
+    "ar": "يرجى اختيار مقعد واحد على الأقل للإلغاء.",
+    "fr": "Veuillez sélectionner au moins un siège à annuler.",
+    "afr": "Kies ten minste een sitplek om te kanselleer."
+  },
+  "ticket_seat_table_title": {
+    "en": "Seat details",
+    "ar": "تفاصيل المقاعد",
+    "fr": "Détails des sièges",
+    "afr": "Sitplekbesonderhede"
+  },
+  "ticket_seat_col_number": {
+    "en": "Seat No",
+    "ar": "رقم المقعد",
+    "fr": "N° siège",
+    "afr": "Sitpleknr"
+  },
+  "ticket_seat_col_status": {
+    "en": "Status",
+    "ar": "الحالة",
+    "fr": "Statut",
+    "afr": "Status"
+  },
+  "ticket_seat_col_price": {
+    "en": "Price",
+    "ar": "السعر",
+    "fr": "Prix",
+    "afr": "Prys"
+  },
+  "ticket_seat_col_passenger": {
+    "en": "Passenger",
+    "ar": "الراكب",
+    "fr": "Passager",
+    "afr": "Passasier"
+  },
+  "ticket_seat_summary_total": {
+    "en": "Total seats",
+    "ar": "إجمالي المقاعد",
+    "fr": "Total des sièges",
+    "afr": "Totale sitplekke"
+  },
+  "ticket_seat_summary_cancelled": {
+    "en": "Cancelled seats",
+    "ar": "المقاعد الملغاة",
+    "fr": "Sièges annulés",
+    "afr": "Gekanselleerde sitplekke"
+  },
+  "ticket_seat_summary_active": {
+    "en": "Active seats",
+    "ar": "المقاعد النشطة",
+    "fr": "Sièges actifs",
+    "afr": "Aktiewe sitplekke"
+  },
+  "ticket_seat_summary_paid": {
+    "en": "Total paid",
+    "ar": "إجمالي المدفوع",
+    "fr": "Total payé",
+    "afr": "Totaal betaal"
+  },
+  "ticket_seat_refund_note": {
+    "en": "Refund amount",
+    "ar": "مبلغ الاسترداد",
+    "fr": "Montant remboursé",
+    "afr": "Terugbetalingsbedrag"
+  },
+  "wallet_prev_page": {
+    "en": "Previous",
+    "ar": "السابق",
+    "fr": "Précédent",
+    "afr": "Vorige"
+  },
+  "wallet_next_page": {
+    "en": "Next",
+    "ar": "التالي",
+    "fr": "Suivant",
+    "afr": "Volgende"
+  },
+  "wallet_page_of": {
+    "en": "Page {page} of {pages}",
+    "ar": "الصفحة {page} من {pages}",
+    "fr": "Page {page} sur {pages}",
+    "afr": "Bladsy {page} van {pages}"
+  },
+  "wallet_field_id": {
+    "en": "Transaction",
+    "ar": "المعاملة",
+    "fr": "Transaction",
+    "afr": "Transaksie"
+  },
+  "wallet_field_type": {
+    "en": "Type",
+    "ar": "النوع",
+    "fr": "Type",
+    "afr": "Tipe"
+  },
+  "wallet_field_direction": {
+    "en": "Direction",
+    "ar": "الاتجاه",
+    "fr": "Direction",
+    "afr": "Rigting"
+  },
+  "wallet_field_amount": {
+    "en": "Amount",
+    "ar": "المبلغ",
+    "fr": "Montant",
+    "afr": "Bedrag"
+  },
+  "wallet_field_status": {
+    "en": "Status",
+    "ar": "الحالة",
+    "fr": "Statut",
+    "afr": "Status"
+  },
+  "wallet_field_reference": {
+    "en": "Reference",
+    "ar": "المرجع",
+    "fr": "Référence",
+    "afr": "Verwysing"
+  },
+  "wallet_field_remarks": {
+    "en": "Remarks",
+    "ar": "ملاحظات",
+    "fr": "Remarques",
+    "afr": "Opmerkings"
+  },
+  "wallet_field_date": {
+    "en": "Date",
+    "ar": "التاريخ",
+    "fr": "Date",
+    "afr": "Datum"
+  },
+  "wallet_checkout_balance_unavailable": {
+    "en": "Could not load wallet balance. Try again or use bank payment.",
+    "ar": "تعذر تحميل رصيد المحفظة. أعد المحاولة أو استخدم الدفع البنكي.",
+    "fr": "Impossible de charger le solde. Réessayez ou utilisez le paiement bancaire.",
+    "afr": "Kon nie beursiesaldo laai nie. Probeer weer of gebruik bankbetaling."
+  },
+  "wallet_checkout_no_fare": {
+    "en": "Fare total is missing. Refresh checkout and try again.",
+    "ar": "إجمالي الأجرة غير متوفر. حدّث صفحة الدفع وحاول مرة أخرى.",
+    "fr": "Total du tarif manquant. Actualisez le paiement et réessayez.",
+    "afr": "Tarieftotaal ontbreek. Verfris afrekening en probeer weer."
+  },
+  "wallet_type_topup": {
+    "en": "Recharge",
+    "ar": "شحن",
+    "fr": "Recharge",
+    "afr": "Herlaai"
+  },
+  "wallet_type_recharge": {
+    "en": "Recharge",
+    "ar": "شحن",
+    "fr": "Recharge",
+    "afr": "Herlaai"
+  },
+  "wallet_type_payment": {
+    "en": "Booked",
+    "ar": "محجوز",
+    "fr": "Réservé",
+    "afr": "Geboek"
+  },
+  "wallet_type_booked": {
+    "en": "Booked",
+    "ar": "محجوز",
+    "fr": "Réservé",
+    "afr": "Geboek"
+  },
+  "wallet_type_refund": {
+    "en": "Refund",
+    "ar": "استرداد",
+    "fr": "Remboursement",
+    "afr": "Terugbetaling"
+  },
+  "wallet_type_promo": {
+    "en": "Promo",
+    "ar": "مكافأة ترويجية",
+    "fr": "Promo",
+    "afr": "Promosie"
+  },
+  "wallet_type_adjustment": {
+    "en": "Adjustment",
+    "ar": "تعديل",
+    "fr": "Ajustement",
+    "afr": "Aanpassing"
+  },
+  "wallet_type_cashback": {
+    "en": "Cashback",
+    "ar": "استرداد نقدي",
+    "fr": "Cashback",
+    "afr": "Kontantterug"
+  },
+  "wallet_type_transfer": {
+    "en": "Transfer",
+    "ar": "تحويل",
+    "fr": "Transfert",
+    "afr": "Oordrag"
+  },
+  "wallet_status_completed": {
+    "en": "Completed",
+    "ar": "مكتمل",
+    "fr": "Terminé",
+    "afr": "Voltooi"
+  },
+  "wallet_status_pending": {
+    "en": "Pending",
+    "ar": "قيد الانتظار",
+    "fr": "En attente",
+    "afr": "Hangende"
+  },
+  "wallet_status_failed": {
+    "en": "Failed",
+    "ar": "فشل",
+    "fr": "Échoué",
+    "afr": "Misluk"
+  },
+  "wallet_status_rejected": {
+    "en": "Rejected",
+    "ar": "مرفوض",
+    "fr": "Rejeté",
+    "afr": "Afgekeur"
+  },
+  "wallet_status_canceled": {
+    "en": "Canceled",
+    "ar": "ملغى",
+    "fr": "Annulé",
+    "afr": "Gekanselleer"
+  },
+  "wallet_status_closed": {
+    "en": "Closed",
+    "ar": "مغلق",
+    "fr": "Fermé",
+    "afr": "Gesluit"
+  },
+  "wallet_direction_credit": {
+    "en": "Credit",
+    "ar": "إضافة",
+    "fr": "Crédit",
+    "afr": "Krediet"
+  },
+  "wallet_direction_debit": {
+    "en": "Debit",
+    "ar": "خصم",
+    "fr": "Débit",
+    "afr": "Debiet"
+  },
+  "wallet_step_initiated": {
+    "en": "Initiated",
+    "ar": "تم البدء",
+    "fr": "Initié",
+    "afr": "Begin"
+  },
+  "wallet_step_validated": {
+    "en": "Validated",
+    "ar": "تم التحقق",
+    "fr": "Validé",
+    "afr": "Bevestig"
+  },
+  "wallet_step_gateway_pending": {
+    "en": "Awaiting gateway",
+    "ar": "بانتظار بوابة الدفع",
+    "fr": "En attente de la passerelle",
+    "afr": "Wag op poort"
+  },
+  "wallet_step_completed": {
+    "en": "Completed",
+    "ar": "مكتمل",
+    "fr": "Terminé",
+    "afr": "Voltooi"
+  },
+  "wallet_step_failed": {
+    "en": "Failed",
+    "ar": "فشل",
+    "fr": "Échoué",
+    "afr": "Misluk"
+  },
+  "wallet_step_closed": {
+    "en": "Closed",
+    "ar": "مغلق",
+    "fr": "Fermé",
+    "afr": "Gesluit"
+  },
+  "wallet_remark_online_recharge": {
+    "en": "Online recharge",
+    "ar": "شحن عبر الإنترنت",
+    "fr": "Recharge en ligne",
+    "afr": "Aanlyn herlaai"
+  },
+  "wallet_remark_manual_adjustment": {
+    "en": "Manual Adjustment",
+    "ar": "تعديل يدوي",
+    "fr": "Ajustement manuel",
+    "afr": "Handmatige aanpassing"
+  },
+  "wallet_remark_new_user_bonus": {
+    "en": "New User Bonus",
+    "ar": "مكافأة مستخدم جديد",
+    "fr": "Bonus nouvel utilisateur",
+    "afr": "Nuwe gebruiker-bonus"
+  },
+  "wallet_remark_ticket": {
+    "en": "Ticket",
+    "ar": "تذكرة",
+    "fr": "Billet",
+    "afr": "Kaartjie"
+  },
+  "checkout_sidebar_wallet_title": {
+    "en": "BusValley Wallet",
+    "ar": "محفظة باص فالي",
+    "fr": "Portefeuille BusValley",
+    "afr": "BusValley-beursie"
+  },
+  "delete_account_no_reasons": {
+    "en": "No deletion reasons available right now.",
+    "ar": "لا توجد أسباب حذف متاحة حالياً.",
+    "fr": "Aucune raison de suppression disponible pour le moment.",
+    "afr": "Geen verwyderingsredes is tans beskikbaar nie."
+  },
+  "delete_account_retry_btn": {
+    "en": "Try again",
+    "ar": "حاول مرة أخرى",
+    "fr": "Réessayer",
+    "afr": "Probeer weer"
+  },
+  "delete_account_other_required_error": {
+    "en": "Please specify your reason.",
+    "ar": "يرجى تحديد السبب.",
+    "fr": "Veuillez préciser votre raison.",
+    "afr": "Spesifiseer asseblief jou rede."
+  },
+  "delete_account_login_required": {
+    "en": "Please log in again to delete your account.",
+    "ar": "يرجى تسجيل الدخول مرة أخرى لحذف حسابك.",
+    "fr": "Veuillez vous reconnecter pour supprimer votre compte.",
+    "afr": "Teken asseblief weer in om jou rekening te verwyder."
+  },
+  "delete_account_submitting": {
+    "en": "Submitting…",
+    "ar": "جاري الإرسال…",
+    "fr": "Envoi…",
+    "afr": "Dien in…"
+  },
+  "reviews_loading": {
+    "en": "Loading reviews…",
+    "ar": "جاري تحميل التقييمات…",
+    "fr": "Chargement des avis…",
+    "afr": "Laai resensies…"
+  },
+  "reviews_empty": {
+    "en": "No reviews yet for this trip.",
+    "ar": "لا توجد تقييمات لهذه الرحلة بعد.",
+    "fr": "Pas encore d'avis pour ce trajet.",
+    "afr": "Nog geen resensies vir hierdie rit nie."
+  },
+  "reviews_load_error": {
+    "en": "Could not load reviews. Please try again.",
+    "ar": "تعذر تحميل التقييمات. حاول مرة أخرى.",
+    "fr": "Impossible de charger les avis. Réessayez.",
+    "afr": "Kon nie resensies laai nie. Probeer weer."
+  },
+  "reviews_view_more": {
+    "en": "View more",
+    "ar": "عرض المزيد",
+    "fr": "Voir plus",
+    "afr": "Sien meer"
+  },
+  "guest_registration_bonus_title": {
+    "en": "Complete registration to earn {amount} in your wallet.",
+    "ar": "أكمل التسجيل لتحصل على {amount} في محفظتك.",
+    "fr": "Terminez l'inscription pour gagner {amount} dans votre portefeuille.",
+    "afr": "Voltooi registrasie om {amount} in jou beursie te verdien."
+  },
+  "guest_registration_bonus_subtitle": {
+    "en": "Create an account with the same mobile or email used for this booking to claim your bonus and find this ticket under My Tickets.",
+    "ar": "أنشئ حسابًا بنفس رقم الجوال أو البريد المستخدم في هذا الحجز للحصول على المكافأة وإيجاد التذكرة في تذاكري.",
+    "fr": "Créez un compte avec le même mobile ou e-mail que pour cette réservation pour obtenir le bonus et retrouver ce billet dans Mes billets.",
+    "afr": "Skep 'n rekening met dieselfde selfoon of e-pos as hierdie bespreking om jou bonus te eis en hierdie kaartjie onder My kaartjies te sien."
+  },
+  "guest_registration_bonus_cta": {
+    "en": "Create account",
+    "ar": "إنشاء حساب",
+    "fr": "Créer un compte",
+    "afr": "Skep rekening"
+  },
+  "guest_registration_bonus_dismiss": {
+    "en": "Maybe later",
+    "ar": "ربما لاحقًا",
+    "fr": "Plus tard",
+    "afr": "Miskien later"
+  },
+  "wallet_filter_type": {
+    "en": "Type",
+    "ar": "النوع",
+    "fr": "Type",
+    "afr": "Tipe"
+  },
+  "wallet_filter_company": {
+    "en": "Company",
+    "ar": "الشركة",
+    "fr": "Compagnie",
+    "afr": "Maatskappy"
+  },
+  "wallet_filter_status": {
+    "en": "Status",
+    "ar": "الحالة",
+    "fr": "Statut",
+    "afr": "Status"
+  },
+  "wallet_filter_all": {
+    "en": "All",
+    "ar": "الكل",
+    "fr": "Tous",
+    "afr": "Alles"
+  },
+  "wallet_filter_reset": {
+    "en": "Reset",
+    "ar": "إعادة تعيين",
+    "fr": "Réinitialiser",
+    "afr": "Stel terug"
+  },
+  "wallet_field_company": {
+    "en": "Company",
+    "ar": "الشركة",
+    "fr": "Compagnie",
+    "afr": "Maatskappy"
+  },
+  "wallet_field_booking": {
+    "en": "Booking",
+    "ar": "الحجز",
+    "fr": "Réservation",
+    "afr": "Bespreking"
+  },
+  "wallet_field_created": {
+    "en": "Created",
+    "ar": "تاريخ الإنشاء",
+    "fr": "Créé",
+    "afr": "Geskep"
+  },
+  "wallet_pay_method_title": {
+    "en": "Select Payment Method",
+    "ar": "اختر طريقة الدفع",
+    "fr": "Sélectionner le mode de paiement",
+    "afr": "Kies betalingsmetode"
+  },
+  "wallet_pay_meeza": {
+    "en": "Mobile wallet",
+    "ar": "المحفظة الإلكترونية",
+    "fr": "Portefeuille mobile",
+    "afr": "Mobiele beursie"
+  },
+  "wallet_pay_meeza_desc": {
+    "en": "Pay with Meeza QR",
+    "ar": "ادفع عبر Meeza QR",
+    "fr": "Payer avec Meeza QR",
+    "afr": "Betaal met Meeza QR"
+  },
+  "wallet_pay_card": {
+    "en": "Credit card",
+    "ar": "بطاقة ائتمان",
+    "fr": "Carte de crédit",
+    "afr": "Kredietkaart"
+  },
+  "wallet_pay_card_desc": {
+    "en": "Pay with your credit or debit card",
+    "ar": "ادفع ببطاقة الائتمان أو الخصم",
+    "fr": "Payez avec votre carte",
+    "afr": "Betaal met jou kaart"
+  },
+  "wallet_pay_apple": {
+    "en": "Apple Pay",
+    "ar": "Apple Pay",
+    "fr": "Apple Pay",
+    "afr": "Apple Pay"
+  },
+  "wallet_pay_google": {
+    "en": "Google Pay",
+    "ar": "Google Pay",
+    "fr": "Google Pay",
+    "afr": "Google Pay"
+  },
+  "wallet_pay_paypal": {
+    "en": "PayPal",
+    "ar": "PayPal",
+    "fr": "PayPal",
+    "afr": "PayPal"
+  },
+  "wallet_pay_coming_soon": {
+    "en": "Coming soon",
+    "ar": "قريبًا",
+    "fr": "Bientôt",
+    "afr": "Binnekort"
+  },
+  "wallet_pay_continue": {
+    "en": "Continue to payment",
+    "ar": "المتابعة للدفع",
+    "fr": "Continuer le paiement",
+    "afr": "Gaan voort na betaling"
+  },
+  "wallet_topup_not_credited": {
+    "en": "Payment was not completed. Your wallet was not credited.",
+    "ar": "لم يكتمل الدفع. لم يتم إضافة الرصيد إلى محفظتك.",
+    "fr": "Paiement non finalisé. Votre portefeuille n'a pas été crédité.",
+    "afr": "Betaling is nie voltooi nie. Jou beursie is nie gekrediteer nie."
+  },
+  "wallet_topup_confirm_failed": {
+    "en": "Payment was not confirmed. Balance was not changed.",
+    "ar": "لم يتم تأكيد الدفع. لم يتغير الرصيد.",
+    "fr": "Paiement non confirmé. Le solde n'a pas changé.",
+    "afr": "Betaling is nie bevestig nie. Saldo het nie verander nie."
+  },
+  "wallet_balance_load_error": {
+    "en": "Could not load wallet balance.",
+    "ar": "تعذر تحميل رصيد المحفظة.",
+    "fr": "Impossible de charger le solde.",
+    "afr": "Kon nie beursiesaldo laai nie."
+  },
+  "wallet_statement_load_error": {
+    "en": "Could not load statement.",
+    "ar": "تعذر تحميل بيان المحفظة.",
+    "fr": "Impossible de charger le relevé.",
+    "afr": "Kon nie staat laai nie."
+  },
+  "wallet_txn_load_error": {
+    "en": "Could not load transaction.",
+    "ar": "تعذر تحميل المعاملة.",
+    "fr": "Impossible de charger la transaction.",
+    "afr": "Kon nie transaksie laai nie."
+  },
+  "wallet_topup_starting": {
+    "en": "Starting…",
+    "ar": "جاري البدء…",
+    "fr": "Démarrage…",
+    "afr": "Begin…"
+  },
+  "wallet_topup_session_error": {
+    "en": "Could not start payment session.",
+    "ar": "تعذر بدء جلسة الدفع.",
+    "fr": "Impossible de démarrer la session de paiement.",
+    "afr": "Kon nie betalingssessie begin nie."
+  },
+  "wallet_topup_init_error": {
+    "en": "Top-up failed to start.",
+    "ar": "تعذر بدء عملية الشحن.",
+    "fr": "Échec du démarrage de la recharge.",
+    "afr": "Herlaai kon nie begin nie."
+  },
+  "wallet_remark_online_recharge_pending": {
+    "en": "Online recharge pending",
+    "ar": "شحن عبر الإنترنت قيد الانتظار",
+    "fr": "Recharge en ligne en attente",
+    "afr": "Aanlyn herlaai hangende"
+  },
+  "wallet_load_more": {
+    "en": "Load more",
+    "ar": "تحميل المزيد",
+    "fr": "Charger plus",
+    "afr": "Laai meer"
+  },
+  "ticket_edit_title": {
+    "en": "Modify Booking",
+    "ar": "تعديل الحجز",
+    "fr": "Modifier le billet",
+    "afr": "Verander kaartjie"
+  },
+  "ticket_edit_step_rules": {
+    "en": "Rules",
+    "ar": "القواعد",
+    "fr": "Règles",
+    "afr": "Reëls"
+  },
+  "ticket_edit_step_date": {
+    "en": "Date & trip",
+    "ar": "التاريخ والرحلة",
+    "fr": "Date et trajet",
+    "afr": "Datum en rit"
+  },
+  "ticket_edit_step_seats": {
+    "en": "Stands & seats",
+    "ar": "المحطات والمقاعد",
+    "fr": "Arrêts et sièges",
+    "afr": "Haltes en sitplekke"
+  },
+  "ticket_edit_step_note": {
+    "en": "Note",
+    "ar": "ملاحظة",
+    "fr": "Note",
+    "afr": "Nota"
+  },
+  "ticket_edit_step_review": {
+    "en": "Review",
+    "ar": "المراجعة",
+    "fr": "Vérification",
+    "afr": "Hersiening"
+  },
+  "ticket_edit_to_pay": {
+    "en": "Amount to pay",
+    "ar": "المبلغ المطلوب دفعه",
+    "fr": "Montant à payer",
+    "afr": "Bedrag om te betaal"
+  },
+  "ticket_edit_to_refund": {
+    "en": "Refund to wallet",
+    "ar": "استرداد إلى المحفظة",
+    "fr": "Remboursement vers le portefeuille",
+    "afr": "Terugbetaling na beursie"
+  },
+  "ticket_edit_fee": {
+    "en": "Change fee",
+    "ar": "رسوم التغيير",
+    "fr": "Frais de modification",
+    "afr": "Wysigingsfooi"
+  },
+  "ticket_edit_fare_difference": {
+    "en": "Fare difference",
+    "ar": "فرق الأجرة",
+    "fr": "Différence de tarif",
+    "afr": "Tariefverskil"
+  },
+  "ticket_edit_pay_wallet": {
+    "en": "Pay from wallet",
+    "ar": "الدفع من المحفظة",
+    "fr": "Payer avec le portefeuille",
+    "afr": "Betaal uit beursie"
+  },
+  "ticket_edit_pay_card": {
+    "en": "Pay by card",
+    "ar": "الدفع بالبطاقة",
+    "fr": "Payer par carte",
+    "afr": "Betaal met kaart"
+  },
+  "ticket_edit_topup": {
+    "en": "Top up wallet",
+    "ar": "شحن المحفظة",
+    "fr": "Recharger le portefeuille",
+    "afr": "Herlaai beursie"
+  },
+  "ticket_edit_rescheduled": {
+    "en": "Rescheduled",
+    "ar": "أُعيدت جدولتها",
+    "fr": "Replanifié",
+    "afr": "Herskeduleer"
+  },
+  "ticket_edit_rescheduled_from": {
+    "en": "from Trip",
+    "ar": "من الرحلة",
+    "fr": "du trajet",
+    "afr": "van rit"
+  },
+  "ticket_edit_changes_left": {
+    "en": "{n} changes left",
+    "ar": "متبقي {n} تغييرات",
+    "fr": "{n} modifications restantes",
+    "afr": "{n} wysigings oor"
+  },
+  "ticket_edit_locks_at": {
+    "en": "Locks at",
+    "ar": "يُقفل في",
+    "fr": "Verrouillé à",
+    "afr": "Sluit om"
+  },
+  "ticket_edit_nothing_changed": {
+    "en": "Nothing changed",
+    "ar": "لم يتغير شيء",
+    "fr": "Aucun changement",
+    "afr": "Niks het verander nie"
+  },
+  "ticket_edit_choose_seats": {
+    "en": "Choose {n} seats",
+    "ar": "اختر {n} مقاعد",
+    "fr": "Choisissez {n} sièges",
+    "afr": "Kies {n} sitplekke"
+  },
+  "ticket_edit_refund_wallet": {
+    "en": "Refunds go to your wallet",
+    "ar": "تُعاد المبالغ إلى محفظتك",
+    "fr": "Les remboursements vont dans votre portefeuille",
+    "afr": "Terugbetalings gaan na jou beursie"
+  },
+  "ticket_edit_editable": {
+    "en": "Editable",
+    "ar": "قابل للتعديل",
+    "fr": "Modifiable",
+    "afr": "Wysigbaar"
+  },
+  "ticket_edit_locked": {
+    "en": "Locked",
+    "ar": "مقفل",
+    "fr": "Verrouillé",
+    "afr": "Gesluit"
+  },
+  "ticket_edit_confirm": {
+    "en": "Confirm change",
+    "ar": "تأكيد التغيير",
+    "fr": "Confirmer",
+    "afr": "Bevestig wysiging"
+  },
+  "ticket_edit_continue": {
+    "en": "Continue",
+    "ar": "متابعة",
+    "fr": "Continuer",
+    "afr": "Gaan voort"
+  },
+  "ticket_edit_back": {
+    "en": "Back",
+    "ar": "رجوع",
+    "fr": "Retour",
+    "afr": "Terug"
+  },
+  "ticket_edit_back_tickets": {
+    "en": "Back to my tickets",
+    "ar": "العودة إلى تذاكري",
+    "fr": "Retour à mes billets",
+    "afr": "Terug na my kaartjies"
+  },
+  "ticket_edit_no_trips": {
+    "en": "No trips on this date.",
+    "ar": "لا توجد رحلات في هذا التاريخ.",
+    "fr": "Aucun trajet à cette date.",
+    "afr": "Geen ritte op hierdie datum nie."
+  },
+  "ticket_edit_current_trip": {
+    "en": "Current trip",
+    "ar": "الرحلة الحالية",
+    "fr": "Trajet actuel",
+    "afr": "Huidige rit"
+  },
+  "ticket_edit_journey_date": {
+    "en": "Journey date",
+    "ar": "تاريخ الرحلة",
+    "fr": "Date du voyage",
+    "afr": "Reisdatum"
+  },
+  "ticket_edit_boarding": {
+    "en": "Boarding point",
+    "ar": "نقطة الركوب",
+    "fr": "Point d'embarquement",
+    "afr": "Opklimplek"
+  },
+  "ticket_edit_dropping": {
+    "en": "Drop point",
+    "ar": "نقطة النزول",
+    "fr": "Point de descente",
+    "afr": "Afpakkingspunt"
+  },
+  "ticket_edit_note": {
+    "en": "Note",
+    "ar": "ملاحظة",
+    "fr": "Note",
+    "afr": "Nota"
+  },
+  "ticket_edit_old_total": {
+    "en": "Old total",
+    "ar": "الإجمالي السابق",
+    "fr": "Ancien total",
+    "afr": "Ou totaal"
+  },
+  "ticket_edit_new_total": {
+    "en": "New total",
+    "ar": "الإجمالي الجديد",
+    "fr": "Nouveau total",
+    "afr": "Nuwe totaal"
+  },
+  "ticket_edit_offer_kept": {
+    "en": "Offer kept",
+    "ar": "تم الإبقاء على العرض",
+    "fr": "Offre conservée",
+    "afr": "Aanbod behou"
+  },
+  "ticket_edit_yes": {
+    "en": "Yes",
+    "ar": "نعم",
+    "fr": "Oui",
+    "afr": "Ja"
+  },
+  "ticket_edit_no": {
+    "en": "No",
+    "ar": "لا",
+    "fr": "Non",
+    "afr": "Nee"
+  },
+  "ticket_edit_wallet_balance": {
+    "en": "Wallet balance",
+    "ar": "رصيد المحفظة",
+    "fr": "Solde du portefeuille",
+    "afr": "Beursiesaldo"
+  },
+  "ticket_edit_not_allowed": {
+    "en": "This ticket cannot be changed.",
+    "ar": "لا يمكن تغيير هذه التذكرة.",
+    "fr": "Ce billet ne peut pas être modifié.",
+    "afr": "Hierdie kaartjie kan nie verander word nie."
+  },
+  "ticket_edit_load_failed": {
+    "en": "Could not open ticket change.",
+    "ar": "تعذر فتح تغيير التذكرة.",
+    "fr": "Impossible d'ouvrir la modification.",
+    "afr": "Kon nie kaartjiewysiging oopmaak nie."
+  },
+  "ticket_edit_done": {
+    "en": "Your ticket was changed.",
+    "ar": "تم تغيير تذكرتك.",
+    "fr": "Votre billet a été modifié.",
+    "afr": "Jou kaartjie is verander."
+  },
+  "ticket_edit_charged": {
+    "en": "Charged",
+    "ar": "تم الخصم",
+    "fr": "Débité",
+    "afr": "Gefaktureer"
+  },
+  "ticket_edit_refunded": {
+    "en": "Refunded",
+    "ar": "تم الاسترداد",
+    "fr": "Remboursé",
+    "afr": "Terugbetaal"
+  },
+  "ticket_edit_hold": {
+    "en": "Seats held until",
+    "ar": "المقاعد محجوزة حتى",
+    "fr": "Sièges retenus jusqu'à",
+    "afr": "Sitplekke gehou tot"
+  },
+  "ticket_edit_hours": {
+    "en": "Hours before departure",
+    "ar": "ساعات قبل المغادرة",
+    "fr": "Heures avant le départ",
+    "afr": "Ure voor vertrek"
+  },
+  "ticket_edit_fee_fixed": {
+    "en": "Fixed",
+    "ar": "مبلغ ثابت",
+    "fr": "Fixe",
+    "afr": "Vas"
+  },
+  "ticket_edit_paid_to_wallet": {
+    "en": "The payment was added to your wallet.",
+    "ar": "أُضيف المبلغ إلى محفظتك.",
+    "fr": "Le paiement a été ajouté à votre portefeuille.",
+    "afr": "Die betaling is by jou beursie gevoeg."
+  },
+  "ticket_edit_use_wallet": {
+    "en": "Card payment is unavailable. Pay from your wallet.",
+    "ar": "الدفع بالبطاقة غير متاح. ادفع من محفظتك.",
+    "fr": "Le paiement par carte est indisponible. Payez avec votre portefeuille.",
+    "afr": "Kaartbetaling is nie beskikbaar nie. Betaal uit jou beursie."
+  },
+  "ticket_edit_pay_cancelled": {
+    "en": "Card payment was cancelled.",
+    "ar": "تم إلغاء الدفع بالبطاقة.",
+    "fr": "Le paiement par carte a été annulé.",
+    "afr": "Kaartbetaling is gekanselleer."
+  },
+  "ticket_edit_pay_start_failed": {
+    "en": "Could not start card payment.",
+    "ar": "تعذر بدء الدفع بالبطاقة.",
+    "fr": "Impossible de démarrer le paiement par carte.",
+    "afr": "Kon nie kaartbetaling begin nie."
+  },
+  "ticket_edit_trip": {
+    "en": "Trip",
+    "ar": "الرحلة",
+    "fr": "Trajet",
+    "afr": "Rit"
+  },
+  "ticket_edit_seat_number": {
+    "en": "Seat number",
+    "ar": "رقم المقعد",
+    "fr": "Numéro de siège",
+    "afr": "Sitpleknommer"
+  },
+  "ticket_edit_seat_available": {
+    "en": "Available",
+    "ar": "متاح",
+    "fr": "Disponible",
+    "afr": "Beskikbaar"
+  },
+  "ticket_edit_seat_under_booking": {
+    "en": "Under booking",
+    "ar": "قيد الحجز",
+    "fr": "En cours de réservation",
+    "afr": "Besig om te bespreek"
+  },
+  "ticket_edit_seat_unavailable": {
+    "en": "Unavailable",
+    "ar": "غير متاح",
+    "fr": "Indisponible",
+    "afr": "Nie beskikbaar nie"
+  },
+  "ticket_edit_seat_booked": {
+    "en": "Booked",
+    "ar": "محجوز",
+    "fr": "Réservé",
+    "afr": "Bespreek"
+  },
+  "ticket_edit_seat_other_class": {
+    "en": "Other class",
+    "ar": "فئة أخرى",
+    "fr": "Autre classe",
+    "afr": "Ander klas"
+  },
+  "ticket_edit_seat_other_class_booking": {
+    "en": "Other class booking",
+    "ar": "حجز فئة أخرى",
+    "fr": "Réservation autre classe",
+    "afr": "Ander klas bespreking"
+  },
+  "ticket_edit_seat_door": {
+    "en": "Door",
+    "ar": "الباب",
+    "fr": "Porte",
+    "afr": "Deur"
+  },
+  "ticket_edit_seat_wc": {
+    "en": "WC",
+    "ar": "دورة المياه",
+    "fr": "WC",
+    "afr": "WC"
+  },
+  "ticket_edit_seat_front": {
+    "en": "FRONT",
+    "ar": "الأمام",
+    "fr": "AVANT",
+    "afr": "VOOR"
+  },
+  "ticket_edit_seat_one_go": {
+    "en": "Change all the seats you need in one go. Each change counts as 1 seat edit, however many seats you move.",
+    "ar": "غيّر كل المقاعد التي تحتاجها مرة واحدة. كل تغيير يُحسب تعديل مقعد واحد، مهما كان عدد المقاعد التي تنقلها.",
+    "fr": "Changez tous les sièges nécessaires en une seule fois. Chaque changement compte pour 1 modification de siège, quel que soit le nombre de sièges déplacés.",
+    "afr": "Verander al die sitplekke wat jy nodig het in een slag. Elke verandering tel as 1 sitplekwysiging, maak nie saak hoeveel sitplekke jy skuif nie."
+  },
+  "ticket_edit_seat_edits_left": {
+    "en": "Seat edits left: {n}",
+    "ar": "تعديلات المقاعد المتبقية: {n}",
+    "fr": "Modifications de sièges restantes : {n}",
+    "afr": "Sitplekwysigings oor: {n}"
+  },
+  "ticket_edit_seat_all_picked": {
+    "en": "All {n} seats are picked. Tap one of your picked seats to release it, then choose the new seat.",
+    "ar": "تم اختيار كل المقاعد ({n}). اضغط على أحد المقاعد المختارة لإلغائه، ثم اختر المقعد الجديد.",
+    "fr": "Les {n} sièges sont tous choisis. Touchez un de vos sièges choisis pour le libérer, puis choisissez le nouveau siège.",
+    "afr": "Al {n} sitplekke is gekies. Tik op een van jou gekose sitplekke om dit vry te stel, en kies dan die nuwe sitplek."
+  },
+  "ticket_edit_seat_selected_count": {
+    "en": "{selected}/{required} selected",
+    "ar": "تم اختيار {selected}/{required}",
+    "fr": "{selected}/{required} sélectionnés",
+    "afr": "{selected}/{required} gekies"
+  },
+  "ticket_edit_seat_changing": {
+    "en": "Changing {released} → {added}",
+    "ar": "تغيير {released} ← {added}",
+    "fr": "Changement {released} → {added}",
+    "afr": "Verander {released} → {added}"
+  },
+  "ticket_edit_reason_limit": {
+    "en": "The edit limit for this field has been reached.",
+    "ar": "تم الوصول إلى الحد الأقصى لتعديل هذا الحقل.",
+    "fr": "La limite de modification de ce champ est atteinte.",
+    "afr": "Die wysigingslimiet vir hierdie veld is bereik."
+  },
+  "ticket_edit_reason_disabled": {
+    "en": "This field cannot be changed.",
+    "ar": "لا يمكن تغيير هذا الحقل.",
+    "fr": "Ce champ ne peut pas être modifié.",
+    "afr": "Hierdie veld kan nie verander word nie."
+  },
+  "ticket_edit_reason_departed": {
+    "en": "The trip has already departed; the ticket can no longer be edited.",
+    "ar": "غادرت الرحلة بالفعل؛ لم يعد بالإمكان تعديل التذكرة.",
+    "fr": "Le trajet est déjà parti ; le billet ne peut plus être modifié.",
+    "afr": "Die rit het reeds vertrek; die kaartjie kan nie meer gewysig word nie."
+  },
+  "ticket_edit_reason_cancelled": {
+    "en": "Cancelled or refunded tickets cannot be edited.",
+    "ar": "لا يمكن تعديل التذاكر الملغاة أو المستردة.",
+    "fr": "Les billets annulés ou remboursés ne peuvent pas être modifiés.",
+    "afr": "Gekanselleerde of terugbetaalde kaartjies kan nie gewysig word nie."
+  },
+  "ticket_edit_reason_locked_hours": {
+    "en": "This field is locked :hours hours before departure.",
+    "ar": "هذا الحقل مغلق قبل :hours ساعة من المغادرة.",
+    "fr": "Ce champ est verrouillé :hours heures avant le départ.",
+    "afr": "Hierdie veld sluit :hours uur voor vertrek."
+  },
+  "search_trip_type_label": {
+    "en": "Trip type",
+    "ar": "نوع الرحلة",
+    "fr": "Trip type",
+    "afr": "Trip type"
+  },
+  "search_trip_type_one_way": {
+    "en": "One way",
+    "ar": "اتجاه واحد",
+    "fr": "One way",
+    "afr": "One way"
+  },
+  "search_trip_type_round_trip": {
+    "en": "Round trip",
+    "ar": "ذهاب وعودة",
+    "fr": "Round trip",
+    "afr": "Round trip"
+  },
+  "search_trip_type_return_later": {
+    "en": "Round trip – return later",
+    "ar": "ذهاب وعودة – اختيار العودة لاحقاً",
+    "fr": "Round trip – return later",
+    "afr": "Round trip – return later"
+  },
+  "return_later_option_hint": {
+    "en": "Pay for both legs now; choose return date after travel.",
+    "ar": "ادفع للذهاب والعودة الآن واختر تاريخ العودة لاحقاً.",
+    "fr": "Pay for both legs now; choose return date after travel.",
+    "afr": "Pay for both legs now; choose return date after travel."
+  },
+  "return_later_company_disabled": {
+    "en": "This company does not offer return-later booking.",
+    "ar": "هذه الشركة لا تدعم حجز العودة لاحقاً.",
+    "fr": "This company does not offer return-later booking.",
+    "afr": "This company does not offer return-later booking."
+  },
+  "return_later_quote_title": {
+    "en": "Round trip – return later",
+    "ar": "ذهاب وعودة – العودة لاحقاً",
+    "fr": "Round trip – return later",
+    "afr": "Round trip – return later"
+  },
+  "return_later_outbound_fare": {
+    "en": "Outbound fare",
+    "ar": "أجرة الذهاب",
+    "fr": "Outbound fare",
+    "afr": "Outbound fare"
+  },
+  "return_later_locked_return_fare": {
+    "en": "Locked return fare",
+    "ar": "أجرة العودة المثبتة",
+    "fr": "Locked return fare",
+    "afr": "Locked return fare"
+  },
+  "return_later_roundtrip_discount": {
+    "en": "Round-trip discount",
+    "ar": "خصم الذهاب والعودة",
+    "fr": "Round-trip discount",
+    "afr": "Round-trip discount"
+  },
+  "return_later_tax": {
+    "en": "Tax",
+    "ar": "الضريبة",
+    "fr": "Tax",
+    "afr": "Tax"
+  },
+  "return_later_grand_total": {
+    "en": "Total due now",
+    "ar": "الإجمالي المستحق الآن",
+    "fr": "Total due now",
+    "afr": "Total due now"
+  },
+  "return_later_valid_until": {
+    "en": "Choose return by",
+    "ar": "اختر العودة قبل",
+    "fr": "Choose return by",
+    "afr": "Choose return by"
+  },
+  "return_later_quote_loading": {
+    "en": "Calculating locked return fare…",
+    "ar": "جاري حساب أجرة العودة المثبتة…",
+    "fr": "Calculating locked return fare…",
+    "afr": "Calculating locked return fare…"
+  },
+  "return_later_quote_failed": {
+    "en": "Could not load return-later quote.",
+    "ar": "تعذر تحميل عرض العودة لاحقاً.",
+    "fr": "Could not load return-later quote.",
+    "afr": "Could not load return-later quote."
+  },
+  "return_later_cta_choose": {
+    "en": "Choose return date",
+    "ar": "اختر تاريخ العودة",
+    "fr": "Choose return date",
+    "afr": "Choose return date"
+  },
+  "return_later_cta_change": {
+    "en": "Change return",
+    "ar": "تغيير العودة",
+    "fr": "Change return",
+    "afr": "Change return"
+  },
+  "return_later_status_pending": {
+    "en": "Return to be selected",
+    "ar": "العودة بانتظار الاختيار",
+    "fr": "Return to be selected",
+    "afr": "Return to be selected"
+  },
+  "return_later_status_used": {
+    "en": "Return confirmed",
+    "ar": "تم تأكيد العودة",
+    "fr": "Return confirmed",
+    "afr": "Return confirmed"
+  },
+  "return_later_status_expired": {
+    "en": "Return entitlement expired",
+    "ar": "انتهت صلاحية العودة",
+    "fr": "Return entitlement expired",
+    "afr": "Return entitlement expired"
+  },
+  "return_later_status_cancelled": {
+    "en": "Return entitlement cancelled",
+    "ar": "أُلغيت صلاحية العودة",
+    "fr": "Return entitlement cancelled",
+    "afr": "Return entitlement cancelled"
+  },
+  "return_later_eticket_pending": {
+    "en": "Return to be selected by {date}",
+    "ar": "اختر رحلة العودة قبل {date}",
+    "fr": "Return to be selected by {date}",
+    "afr": "Return to be selected by {date}"
+  },
+  "return_later_wizard_title": {
+    "en": "Choose your return",
+    "ar": "اختر رحلة العودة",
+    "fr": "Choose your return",
+    "afr": "Choose your return"
+  },
+  "return_later_modify_title": {
+    "en": "Change return trip",
+    "ar": "تغيير رحلة العودة",
+    "fr": "Change return trip",
+    "afr": "Change return trip"
+  },
+  "return_later_step_date": {
+    "en": "Date",
+    "ar": "التاريخ",
+    "fr": "Date",
+    "afr": "Date"
+  },
+  "return_later_step_trip": {
+    "en": "Trip",
+    "ar": "الرحلة",
+    "fr": "Trip",
+    "afr": "Trip"
+  },
+  "return_later_step_seats": {
+    "en": "Seats",
+    "ar": "المقاعد",
+    "fr": "Seats",
+    "afr": "Seats"
+  },
+  "return_later_step_class": {
+    "en": "Class",
+    "ar": "الدرجة",
+    "fr": "Class",
+    "afr": "Class"
+  },
+  "return_later_step_confirm": {
+    "en": "Confirm",
+    "ar": "تأكيد",
+    "fr": "Confirm",
+    "afr": "Confirm"
+  },
+  "return_later_seat_count_error": {
+    "en": "Select exactly {count} seats (full group).",
+    "ar": "اختر {count} مقاعد بالضبط (المجموعة كاملة).",
+    "fr": "Select exactly {count} seats (full group).",
+    "afr": "Select exactly {count} seats (full group)."
+  },
+  "return_later_date_error": {
+    "en": "Return date must be after outbound and on or before {date}.",
+    "ar": "يجب أن يكون تاريخ العودة بعد الذهاب وفي أو قبل {date}.",
+    "fr": "Return date must be after outbound and on or before {date}.",
+    "afr": "Return date must be after outbound and on or before {date}."
+  },
+  "return_later_confirm_success": {
+    "en": "Return trip confirmed.",
+    "ar": "تم تأكيد رحلة العودة.",
+    "fr": "Return trip confirmed.",
+    "afr": "Return trip confirmed."
+  },
+  "return_later_upgrade_required": {
+    "en": "Class upgrade requires additional payment.",
+    "ar": "ترقية الدرجة تتطلب دفعاً إضافياً.",
+    "fr": "Class upgrade requires additional payment.",
+    "afr": "Class upgrade requires additional payment."
+  },
+  "return_later_wallet_credit": {
+    "en": "Wallet credit",
+    "ar": "رصيد المحفظة",
+    "fr": "Wallet credit",
+    "afr": "Wallet credit"
+  },
+  "return_later_additional_payment": {
+    "en": "Additional payment",
+    "ar": "دفع إضافي",
+    "fr": "Additional payment",
+    "afr": "Additional payment"
+  },
+  "return_later_no_extra": {
+    "en": "No extra charge",
+    "ar": "بدون رسوم إضافية",
+    "fr": "No extra charge",
+    "afr": "No extra charge"
+  },
+  "return_later_modify_preview": {
+    "en": "Modification preview",
+    "ar": "معاينة التعديل",
+    "fr": "Modification preview",
+    "afr": "Modification preview"
+  },
+  "return_later_change_fee": {
+    "en": "Change fee",
+    "ar": "رسوم التغيير",
+    "fr": "Change fee",
+    "afr": "Change fee"
+  },
+  "return_later_login_required": {
+    "en": "Please log in to manage your return entitlement.",
+    "ar": "يرجى تسجيل الدخول لإدارة صلاحية العودة.",
+    "fr": "Please log in to manage your return entitlement.",
+    "afr": "Please log in to manage your return entitlement."
+  },
+  "return_later_not_found": {
+    "en": "Return entitlement not found.",
+    "ar": "لم يتم العثور على صلاحية العودة.",
+    "fr": "Return entitlement not found.",
+    "afr": "Return entitlement not found."
   }
 }

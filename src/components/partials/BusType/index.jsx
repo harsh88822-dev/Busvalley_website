@@ -1,4 +1,6 @@
 import React from "react";
+import { useSelector } from "react-redux";
+import languageData from "../../../lib/lang.config.json";
 import {
   Card,
   CheckBoxUl,
@@ -10,10 +12,12 @@ import {
 } from "./busType.styles.js";
 
 const BusType = ({ fleet, handleBusTypeChange }) => {
+  const { webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || "en";
   return (
     <Card>
       <InnerCard>
-        <Header>bus types</Header>
+        <Header>{languageData?.partial_bus_type_title?.[lang] || "bus types"}</Header>
         <CheckBoxUl>
           {fleet.length > 0 ? (
             fleet.map((item) => (
@@ -30,7 +34,7 @@ const BusType = ({ fleet, handleBusTypeChange }) => {
               </CommonNavItem>
             ))
           ) : (
-            <p>Sorry, no bus type found!</p>
+            <p>{languageData?.partial_bus_type_empty?.[lang] || "Sorry, no bus type found!"}</p>
           )}
         </CheckBoxUl>
       </InnerCard>

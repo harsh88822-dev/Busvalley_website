@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import languageData from '../../../../lib/lang.config.json';
 import { ticketTracking } from '../../../../redux/action/busAction';
 import { PaymentHelper } from '../../PaymentGateway/PaymentHelper';
 import { PaymentButton } from './Paystack.styles';
@@ -20,6 +21,7 @@ const Paystack = ({
   setLoading,
 }) => {
   const { webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || 'en';
   const [paystackData, setPaystackData] = useState(null);
   const fareSummery = useSelector(
     (state) => state?.busLists?.fareSummery
@@ -45,7 +47,7 @@ const Paystack = ({
     const result = await response.json();
     if (result?.status === 'success') {
       setReload((preState) => !preState);
-      toast.success(result?.status);
+      toast.success(result?.status || languageData?.common_success_message?.[lang] || 'Success');
     }
   };
 
@@ -84,7 +86,7 @@ const Paystack = ({
     if (result?.status === 'success') {
       dispatch(ticketTracking(result?.data));
       history.push('/ticket-traking');
-      toast.success('success');
+      toast.success(languageData?.common_success_message?.[lang] || 'Success');
     }
   };
 
@@ -114,7 +116,11 @@ const Paystack = ({
         // alert("Thanks for doing business with us! Come back soon!!");
       }
     },
-    onClose: () => alert("Wait! You need this oil, don't go!!!!"),
+    onClose: () =>
+      toast.info(
+        languageData?.payment_window_closed_info?.[lang] ||
+          'Payment window was closed.'
+      ),
   };
 
   return (

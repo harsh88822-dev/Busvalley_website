@@ -8,10 +8,17 @@ import TextField from "../../../bootstrap/TextField";
 // import languageData from "../../../lib/lang.config.json";
 import { CountrySelect } from "../../../pages/Signup/Signup.styles";
 import { ticketTracking } from "../../../redux/action/busAction";
-import Payment from "../Payment/index.jsx";
 import { PaymentHelper } from "../PaymentGateway/PaymentHelper";
 import ReturnTravellerInformation from "../ReturnTravellerInformation";
 import SingleTravellerInformation from "../SingleTravellerInformation";
+import ThemeSelect from "../ThemeSelect";
+import { useRTLContext } from "../../RTLProvider";
+import localLanguageData from "../../../lib/lang.config.json";
+import { fetchPayMethods } from "../../../services/passengerWalletApi";
+import {
+  isWalletPayMethodRow,
+  normalizeWalletPayMethod,
+} from "../../../helpers/walletPayMethod";
 import {
   FirstNameAndNid,
   Nid,
@@ -45,13 +52,15 @@ const TravellerInformation = ({
   setPaymentStutas,
 }) => {
   const { webSettingData } = useSelector((state) => state.busLists);
-  const languageData = useSelector((state) => state.busLists.languageData);
-  const fareSummery = useSelector((state) => state.fareSummery);
+  const { isRTL } = useRTLContext();
+  const fareSummery = useSelector((state) => state.busLists?.fareSummery);
+  const languageData = localLanguageData;
+  const currentLanguageData = localLanguageData;
   const [countryName, setCountryName] = useState([]);
   const [searchInfo, setSearchInfo] = useState(null);
   const [bookingInfo, setBookingInfo] = useState(null);
   const [paymentGateway, setpaymentGateway] = useState("");
-
+  const [geideaShow, setGeideaShow] = useState(false);
   const [extraPassengers, setExtraPassengers] = useState({});
   const [roundTripPassengers, setRoundTripPassengers] = useState({});
   const [journeyInfo, setJourneyInfo] = useState({});
@@ -61,7 +70,6 @@ const TravellerInformation = ({
   const [isChecked, setIsChecked] = useState(false);
   const [paypalShow, setPaypalShow] = useState(false);
   const [paystackShow, setPaystacklShow] = useState(false);
-  const [stripeShow, setStripeShow] = useState(false);
   const [paytmShow, setPaytmShow] = useState(false);
   const [razorpayShow, setRazorpayShow] = useState(false);
   const [sslcommerz, setSslcommerz] = useState(false);
@@ -69,17 +77,7 @@ const TravellerInformation = ({
   const [bookingInfoTax, setBookingInfoTax] = useState(null);
   const [singlePaymentGateway, setSinglePaymentGateway] = useState(null);
   const [paymentGatewayNumber, setPaymentGatewayNumber] = useState(null);
-  const [isDisabled, setIsDisabled] = useState(false);
-  const [userProfileInfo, setUserProfileInfo] = useState({});
   const exceptThisSymbols = ["e", "E", "+", "-", "."];
-
-  useEffect(() => {
-    setIsDisabled((prevState) => !prevState);
-  }, [userProfileInfo]);
-
-  useEffect(() => {
-    setUserProfileInfo(JSON.parse(localStorage.getItem("userProfileInfo")));
-  }, [passengerInformation, token]);
 
   const dispatch = useDispatch();
 
@@ -108,22 +106,62 @@ const TravellerInformation = ({
   useEffect(() => {
     fetch(`${process.env.REACT_APP_API_MODULE_DOMAIN}/countries`)
       .then((res) => res.json())
-      .then((data) => setCountryName(data.data));
+      .then((data) => {
+        const list = Array.isArray(data?.data)
+          ? data.data
+          : Array.isArray(data)
+            ? data
+            : [];
+        setCountryName(list);
+      })
+      .catch((error) => {
+        console.error("Error loading countries:", error);
+        setCountryName([]);
+      });
   }, []);
 
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_MODULE_DOMAIN}/paymethods`)
-      .then((res) => res.json())
-      .then((data) => {
-        setSinglePaymentGateway(data?.data);
-        if (singlePaymentGateway) {
-          const result = singlePaymentGateway?.find(
-            (item) => item?.name === paymentGateway
-          );
-          setPaymentGatewayNumber(result?.id);
+    const loadPaymethods = async () => {
+      const token = localStorage.getItem("token") || "";
+      let lastError = null;
+
+      for (let attempt = 1; attempt <= 3; attempt += 1) {
+        try {
+          const methods = await fetchPayMethods(token);
+          setSinglePaymentGateway(Array.isArray(methods) ? methods : []);
+          return;
+        } catch (error) {
+          lastError = error;
+          if (attempt < 3) {
+            await new Promise((resolve) => setTimeout(resolve, 500 * attempt));
+          }
         }
-      });
-  }, [paymentGateway]);
+      }
+
+      console.error("Failed to load paymethods:", lastError);
+      setSinglePaymentGateway([]);
+    };
+
+    loadPaymethods();
+  }, []);
+
+  useEffect(() => {
+    if (!Array.isArray(singlePaymentGateway) || !paymentGateway) {
+      setPaymentGatewayNumber(null);
+      return;
+    }
+    const result = singlePaymentGateway.find(
+      (item) => item?.name === paymentGateway
+    );
+    const walletRow = isWalletPayMethodRow(result)
+      ? normalizeWalletPayMethod(result)
+      : null;
+    if (walletRow && walletRow.available === false) {
+      setPaymentGatewayNumber(null);
+      return;
+    }
+    setPaymentGatewayNumber(result?.id || null);
+  }, [singlePaymentGateway, paymentGateway]);
 
   const getCountry = () =>
     countryName.findIndex(
@@ -168,13 +206,15 @@ const TravellerInformation = ({
   }, [bookingInfo]);
 
   let countries = [];
-  countryName.map((item) =>
-    countries.push({
-      value: item.nicename,
-      label: item.nicename,
-      id: item.id,
-    })
-  );
+  if (Array.isArray(countryName)) {
+    countryName.forEach((item) =>
+      countries.push({
+        value: item.nicename,
+        label: item.nicename,
+        id: item.id,
+      })
+    );
+  }
 
   const handleCountry = (selectOption) => {
     setPassengerInformation({
@@ -239,7 +279,9 @@ const TravellerInformation = ({
 
   const allBookingInformation = {
     totalprice: fareSummery?.grandTotal,
-    passengerInformation: passengerInformation,
+    passengerInformation: {
+      ...passengerInformation,
+    },
     values: values,
     setValues: setValues,
     paymentStutas: paymentStutas,
@@ -257,6 +299,12 @@ const TravellerInformation = ({
     journeyInfoTax: journeyInfoTax,
     bookingInfoTax: bookingInfoTax,
     token: token,
+    // Commented out fields from payload:
+    // id_number: passengerInformation?.id_number,
+    // id_type: passengerInformation?.id_type,
+    // zip_code: passengerInformation?.zip_code,
+    // city: passengerInformation?.city,
+    // address: passengerInformation?.address,
   };
 
   const handleTicketTracking = async (id) => {
@@ -268,7 +316,9 @@ const TravellerInformation = ({
     if (result?.status === "success") {
       dispatch(ticketTracking(result?.data));
       history.push("/ticket-traking");
-      toast.success("success");
+      toast.success(
+        currentLanguageData?.common_success_message?.[webSettingData?.language || "en"] || "Success"
+      );
     }
   };
 
@@ -282,60 +332,63 @@ const TravellerInformation = ({
         })
         .catch((err) => console.log(err));
     } else if (!paymentGateway) {
-      toast.error("select payment gateway");
+      toast.error(
+        currentLanguageData?.payment_select_gateway_required?.[webSettingData?.language || "en"] ||
+          "Select payment gateway"
+      );
       return;
     } else if (paymentGateway === "paypal") {
       setPaypalShow(true);
       setPaystacklShow(false);
-      setStripeShow(false);
       setPaytmShow(false);
       setRazorpayShow(false);
       setSslcommerz(false);
+      setGeideaShow(false);
     } else if (paymentGateway === "paystack") {
       setPaystacklShow(true);
       setPaypalShow(false);
-      setStripeShow(false);
       setPaytmShow(false);
       setRazorpayShow(false);
       setSslcommerz(false);
-    } else if (paymentGateway === "stripe") {
-      setStripeShow(true);
-      setPaypalShow(false);
-      setPaystacklShow(false);
-      setPaytmShow(false);
-      setRazorpayShow(false);
-      setSslcommerz(false);
+      setGeideaShow(false);
     } else if (paymentGateway === "paytm") {
       setRazorpayShow(false);
       setPaytmShow(true);
-      setStripeShow(false);
       setPaypalShow(false);
       setPaystacklShow(false);
       setSslcommerz(false);
+      setGeideaShow(false);
     } else if (paymentGateway === "razorpay") {
       setRazorpayShow(true);
       setPaytmShow(false);
-      setStripeShow(false);
       setPaypalShow(false);
       setPaystacklShow(false);
       setSslcommerz(false);
+      setGeideaShow(false);
     } else if (paymentGateway === "sslcommerz") {
       setSslcommerz(true);
       setRazorpayShow(false);
       setPaytmShow(false);
-      setStripeShow(false);
+      setPaypalShow(false);
+      setPaystacklShow(false);
+      setGeideaShow(false);
+    } else if (paymentGateway === "geidea") {
+      setGeideaShow(true);
+      setSslcommerz(false);
+      setRazorpayShow(false);
+      setPaytmShow(false);
       setPaypalShow(false);
       setPaystacklShow(false);
     }
   };
 
   return (
-    <TravelarInformation>
-      <InformationHeader>
+    <TravelarInformation isRTL={isRTL}>
+      <InformationHeader isRTL={isRTL}>
         {languageData?.checkout_page_title[webSettingData?.language]}
       </InformationHeader>
 
-      <Passenger>
+      <Passenger isRTL={isRTL}>
         <label htmlFor="name">
           {
             languageData?.checkout_page_passenger_title[
@@ -347,31 +400,41 @@ const TravellerInformation = ({
             <b>*</b>
           </samp>
         </label>
-        <UserContactWrapper>
-          <FirstNameAndNid>
-            <Select
+        <UserContactWrapper isRTL={isRTL}>
+          <FirstNameAndNid isRTL={isRTL}>
+            <ThemeSelect
+              compact
               name="gender"
-              id={`gender`}
-              onChange={(e) =>
+              id="gender"
+              isRTL={isRTL}
+              themeColor={webSettingData?.buttoncolor || "#1e40af"}
+              value={passengerInformation?.gender || "Mr"}
+              onChange={(next) =>
                 setPassengerInformation({
                   ...passengerInformation,
-                  gender: e.target.value,
+                  gender: next,
                 })
               }
-            >
-              <option value="Mr">Mr</option>
-              <option value="Ms">Ms</option>
-            </Select>
+              options={[
+                {
+                  value: "Mr",
+                  label: currentLanguageData?.checkout_page_gender_mr?.[webSettingData?.language || "en"] || "Mr",
+                },
+                {
+                  value: "Ms",
+                  label: currentLanguageData?.checkout_page_gender_ms?.[webSettingData?.language || "en"] || "Ms",
+                },
+              ]}
+            />
 
             <TextField
               id={`name`}
               name={`name`}
               type="text"
-              disabled={isDisabled}
               placeholder={
-                languageData?.checkout_page_passenger_input_text[
-                  webSettingData?.language
-                ]
+                currentLanguageData?.checkout_page_passenger_input_text?.[
+                  webSettingData?.language || "en"
+                ] || "First Name"
               }
               value={passengerInformation?.first_name}
               onChange={(e) =>
@@ -385,7 +448,11 @@ const TravellerInformation = ({
           </FirstNameAndNid>
           <TextField
             type="text"
-            placeholder="Surname"
+            placeholder={
+              currentLanguageData?.checkout_page_passenger_last_name_input_text?.[
+                webSettingData?.language || "en"
+              ] || "Last Name"
+            }
             name={`surName`}
             value={passengerInformation?.last_name}
             onChange={(e) =>
@@ -400,11 +467,11 @@ const TravellerInformation = ({
       </Passenger>
       {/* end passenger */}
 
+      {/* Commented out NID section
       <Nid>
         <label htmlFor={`nid`}>
           {languageData?.checkout_page_nid_title[webSettingData?.language]}
         </label>
-        {/* start */}
         <FirstNameAndNid>
           <Select
             name={`id_type`}
@@ -438,12 +505,14 @@ const TravellerInformation = ({
           />
         </FirstNameAndNid>
       </Nid>
+      */}
 
+      {/* Commented out Zip Code and City section
       {!isRegesteredUser && (
-        <Address>
-          <label htmlFor="zip">
-            {languageData?.checkout_page_zip_title[webSettingData?.language]}
-          </label>
+              <Address isRTL={isRTL}>
+        <label htmlFor="zip">
+          {languageData?.checkout_page_zip_title[webSettingData?.language]}
+        </label>
           <CityAndZip>
             <TextField
               id="zip"
@@ -485,6 +554,9 @@ const TravellerInformation = ({
           </CityAndZip>
         </Address>
       )}
+      */}
+
+      {/* Commented out Address section
       <Address>
         <label htmlFor="address">
           {languageData?.checkout_page_address_title[webSettingData?.language]}
@@ -507,64 +579,19 @@ const TravellerInformation = ({
           }
         />
       </Address>
+      */}
       {/* end Address */}
-
-      <Country>
-        <label htmlFor="countryName">
-          {languageData?.checkout_page_country_title[webSettingData?.language]}
-        </label>
-
-        {token ? (
-          <ReactSelect
-            options={countries}
-            name="country_id"
-            value={countries[getCountry()]}
-            onChange={(selectOption) =>
-              setPassengerInformation({
-                ...passengerInformation,
-                country_id: selectOption.id,
-              })
-            }
-          />
-        ) : (
-          <CountrySelect
-            name="country_id"
-            id="country_id"
-            onChange={handleCountryChange}
-            // defaultValue="2"
-          >
-            {countryName?.map((item, index) => (
-              <option
-                value={item.id}
-                key={index}
-                selected={item?.id == webSettingData?.country && true}
-              >
-                {item.name}
-              </option>
-            ))}
-          </CountrySelect>
-        )}
-      </Country>
-
-      {/* end Nationality */}
 
       {showExtraPassengersFields()}
       {roundTripPassengers.length > 1 && (
-        <InformationHeader>Return Information</InformationHeader>
+        <InformationHeader>
+          {currentLanguageData?.checkout_return_information_header?.[webSettingData?.language || "en"] || "Return Information"}
+        </InformationHeader>
       )}
 
       {showReturnPassengersFields()}
 
-      <Payment
-        handleSubmitPayment={handleSubmitPayment}
-        paymentStutas={paymentStutas}
-        setPaymentStutas={setPaymentStutas}
-        paymentGateway={paymentGateway}
-        setpaymentGateway={setpaymentGateway}
-        passengerInformation={passengerInformation}
-        allBookingInformation={allBookingInformation}
-        setLoading={setLoading}
-      />
+      {/* Payment component removed - payment methods will be handled elsewhere */}
     </TravelarInformation>
   );
 };

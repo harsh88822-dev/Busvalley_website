@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { resolveAssetUrl } from "../../../helpers/getOptimizedUrl";
 import {
   SocialImage,
   SocialMediaLink,
@@ -49,7 +50,7 @@ const SocialMedia = ({ ...style }) => {
               href={`${item?.link}`}
               onClick={(e) => handleSocialLink(e, item?.link)}
             >
-              <SocialImage img={item?.image_path} alt="social media icon" />
+              <SocialImage img={resolveAssetUrl(item?.image_path)} alt="social media icon" />
             </SocialMediaLink>
           </li>
         ))}

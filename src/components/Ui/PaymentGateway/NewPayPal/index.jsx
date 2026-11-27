@@ -7,6 +7,7 @@ import { ticketTracking } from "../../../../redux/action/busAction";
 import { useHistory } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useSelector } from "react-redux";
+import languageData from "../../../../lib/lang.config.json";
 
 const NewPayPal = ({
   passengerInformation,
@@ -16,6 +17,8 @@ const NewPayPal = ({
   const dispatch = useDispatch();
   const history = useHistory();
   const fareSummery = useSelector((state) => state?.busLists?.fareSummery);
+  const webSettingData = useSelector((state) => state?.busLists?.webSettingData);
+  const lang = webSettingData?.language || "en";
 
   const handleTicketTracking = async (id) => {
     setLoading(false);
@@ -27,7 +30,7 @@ const NewPayPal = ({
     if (result?.status === "success") {
       dispatch(ticketTracking(result?.data));
       history.push("/ticket-traking");
-      toast.success("success");
+      toast.success(languageData?.common_success_message?.[lang] || "Success");
     }
   };
 

@@ -22,3 +22,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 *.zip
+
+# Local API dumps / dev scratch files
+company_api.json
+triplist_api.json
+*_api_dump.json
+.env

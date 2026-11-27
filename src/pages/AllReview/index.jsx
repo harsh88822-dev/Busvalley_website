@@ -2,29 +2,38 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Container from "../../bootstrap/Container";
 import Layout from "../../bootstrap/Layout";
+import languageData from "../../lib/lang.config.json";
 import SingleReview from "../../components/Ui/SingleReview";
 import { GobackLink, LinkWrapper, Wrapper } from "./AllReview.styles";
 
 const AllReview = () => {
-  const { reveiws } = useSelector((state) => state.busLists);
+  const { reveiws, webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || "en";
   const [userProfileInfo, setUserProfileInfo] = useState(null);
+  const reviewList = Array.isArray(reveiws) ? reveiws : [];
 
   useEffect(() => {
-    setUserProfileInfo(JSON.parse(localStorage.getItem("userProfileInfo")));
+    try {
+      setUserProfileInfo(JSON.parse(localStorage.getItem("userProfileInfo")));
+    } catch {
+      setUserProfileInfo(null);
+    }
   }, []);
 
   return (
-    <Layout title="Home" userProfileInfo={userProfileInfo}>
+    <Layout title={languageData?.seo_home_title?.[lang] || "Home"} userProfileInfo={userProfileInfo}>
       <Container>
-        {reveiws ? (
+        {reviewList.length > 0 ? (
           <Wrapper>
-            {reveiws?.map((item) => (
-              <SingleReview item={item} key={item?.id} />
+            {reviewList.map((item, index) => (
+              <SingleReview item={item} key={item?.id ?? `review-${index}`} />
             ))}
           </Wrapper>
         ) : (
           <LinkWrapper>
-            <GobackLink to="/booking"> please go back </GobackLink>
+            <GobackLink to="/booking">
+              {languageData?.all_review_go_back?.[lang] || "Please go back"}
+            </GobackLink>
           </LinkWrapper>
         )}
       </Container>

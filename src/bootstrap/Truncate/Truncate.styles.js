@@ -14,6 +14,9 @@ export const Descriptation = styled.div`
   margin: 0;
   padding-top: 5px;
   padding-bottom: 15px;
-  font-size: 14px;
+  font-size: clamp(0.875rem, 1.3vw, 1rem);
   color: #716c80;
+  line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 `;

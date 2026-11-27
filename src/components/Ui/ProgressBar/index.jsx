@@ -7,18 +7,21 @@ const ProgressBar = () => {
   const articleRef = useRef();
 
   useLayoutEffect(() => {
+    let rafId = null;
     const updateHeight = () => {
       if (!articleRef.current) return;
-
-      const { height } = articleRef.current.getBoundingClientRect();
-
-      setProgress(window.scrollY / (height - window.innerHeight));
+      rafId = requestAnimationFrame(() => {
+        const { height } = articleRef.current.getBoundingClientRect();
+        const total = height - window.innerHeight;
+        setProgress(total > 0 ? window.scrollY / total : 0);
+        rafId = null;
+      });
     };
 
     updateHeight();
-
-    window.addEventListener("scroll", updateHeight);
+    window.addEventListener("scroll", updateHeight, { passive: true });
     return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", updateHeight);
     };
   }, []);

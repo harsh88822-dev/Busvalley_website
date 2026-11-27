@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useHistory } from "react-router";
 import { toast } from "react-toastify";
-import logo from "../../assets/images/busLogo.png";
 import Layout from "../../bootstrap/Layout";
 import TextField from "../../bootstrap/TextField";
+import languageData from "../../lib/lang.config.json";
 import {
   Container,
   FormHeader,
@@ -43,7 +43,7 @@ const ResetPassword = () => {
     e.preventDefault();
     const formData = new FormData();
 
-    formData.append("recovery_code", values?.code);
+    formData.append("recovery_code", values?.code?.trim());
     formData.append("password", values?.password);
     formData.append("repassword", values?.rePassword);
     formData.append("slug", slug);
@@ -66,10 +66,14 @@ const ResetPassword = () => {
         rePassword: "",
       });
       localStorage.removeItem("slug");
-      toast.success("success");
+      toast.success(languageData?.common_success_message?.[lang] || "Success");
       history.push("/login");
     } else {
-      toast.error(result?.message);
+      toast.error(
+        result?.message ||
+          languageData?.common_error_occurred?.[lang] ||
+          "Error occurred"
+      );
     }
   };
 
@@ -81,21 +85,32 @@ const ResetPassword = () => {
     setRePasswordType((prevState) => !prevState);
   };
 
+  const lang = webSettingData?.language || "en";
+
   return (
-    <Layout title="ForgotPassword" userProfileInfo={userProfileInfo}>
+    <Layout
+      title={languageData?.seo_reset_password_title?.[lang] || "Reset Password - BusValley"}
+      userProfileInfo={userProfileInfo}
+    >
       <Container>
         <FormWrapper>
           <InnerFormArea>
-            <FormLogo src={logo} alt="logo" />
+            <FormLogo src={webSettingData?.headerlogo} alt="logo" />
             <form onSubmit={handleSubmit}>
-              <FormHeader>Reset-Password</FormHeader>
+              <FormHeader>
+                {languageData?.reset_password_page_title?.[lang] || "Reset Password"}
+              </FormHeader>
               <InputField>
                 <TextField
                   name="code"
                   alt="EmailIcon"
-                  placeholder="code"
+                  placeholder={languageData?.reset_password_page_code_placeholder?.[lang] || "Code"}
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  value={values.code}
                   onChange={handleChange}
+                  required
                 />
               </InputField>
               <PasswordWrapper>
@@ -103,7 +118,7 @@ const ResetPassword = () => {
                   <TextField
                     name="password"
                     type={passworType ? "password" : "text"}
-                    placeholder="password"
+                    placeholder={languageData?.reset_password_page_password_placeholder?.[lang] || "Password"}
                     onChange={handleChange}
                   />
                   <svg
@@ -128,12 +143,11 @@ const ResetPassword = () => {
                   </svg>
                 </InputField>
 
-                {/* start test */}
                 <InputField>
                   <TextField
                     name="rePassword"
                     type={rePassworType ? "password" : "text"}
-                    placeholder="re-password"
+                    placeholder={languageData?.reset_password_page_repassword_placeholder?.[lang] || "Re-password"}
                     onChange={handleChange}
                   />
                   <svg
@@ -157,7 +171,6 @@ const ResetPassword = () => {
                     />
                   </svg>
                 </InputField>
-                {/* end test */}
               </PasswordWrapper>
               <InputField>
                 <SingupButton
@@ -165,7 +178,7 @@ const ResetPassword = () => {
                   btnbghvcolor={webSettingData?.buttoncolorhover}
                   btntextcolor={webSettingData?.buttontextcolor}
                 >
-                  Submit
+                  {languageData?.reset_password_page_submit_button?.[lang] || "Submit"}
                 </SingupButton>
               </InputField>
             </form>

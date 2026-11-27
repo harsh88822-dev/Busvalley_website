@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
+import languageData from "../../../lib/lang.config.json";
 import TextField from "../../../bootstrap/TextField";
 import {
   FormWrapper,
@@ -15,6 +16,7 @@ import {
 
 const ChangePassword = ({ token }) => {
   const { webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || "en";
   const [newPasswordType, setNewPasswordType] = useState(true);
   const [rePasswordType, setRePasswordType] = useState(true);
   const [oldPasswordType, setOldPasswordType] = useState(true);
@@ -28,7 +30,10 @@ const ChangePassword = ({ token }) => {
     e.preventDefault();
 
     if (values?.password !== values?.repassword) {
-      toast.error("error");
+      toast.error(
+        languageData?.change_password_mismatch_error?.[lang] ||
+          "Passwords do not match"
+      );
       return;
     }
     const formData = new FormData();
@@ -50,7 +55,7 @@ const ChangePassword = ({ token }) => {
 
       const result = await response.json();
       if (result?.status === "success") {
-        toast.success("success");
+        toast.success(languageData?.common_success_message?.[lang] || "Success");
         setValues({
           password: "",
           repassword: "",
@@ -82,14 +87,14 @@ const ChangePassword = ({ token }) => {
       {token && (
         <>
           <NewPassword>
-            <label htmlFor="new_password">New Password</label>
+            <label htmlFor="new_password">{languageData?.change_password_new_label?.[webSettingData?.language] || "New Password"}</label>
             <UserPasswordWrapper>
               <NewPassord>
                 <TextField
                   id="new_password"
                   name="new_password"
                   type={newPasswordType ? "password" : "text"}
-                  placeholder="New Password"
+                  placeholder={languageData?.change_password_new_placeholder?.[webSettingData?.language] || "New Password"}
                   autoComplete="nope"
                   value={values?.password}
                   onChange={(e) =>
@@ -121,7 +126,7 @@ const ChangePassword = ({ token }) => {
               <RePassord>
                 <TextField
                   type={rePasswordType ? "password" : "text"}
-                  placeholder="Re-password"
+                  placeholder={languageData?.change_password_re_placeholder?.[webSettingData?.language] || "Re-password"}
                   name="last_name"
                   autoComplete="nope"
                   value={values?.repassword}
@@ -154,13 +159,13 @@ const ChangePassword = ({ token }) => {
           </NewPassword>
 
           <OldPassword>
-            <label htmlFor="old_password">Old Password</label>
+            <label htmlFor="old_password">{languageData?.change_password_old_label?.[webSettingData?.language] || "Old Password"}</label>
             <OldPassord>
               <TextField
                 id="old_password"
                 name="old_password"
                 type={oldPasswordType ? "password" : "text"}
-                placeholder="Old Password"
+                placeholder={languageData?.change_password_old_placeholder?.[webSettingData?.language] || "Old Password"}
                 value={values?.oldpassword}
                 onChange={(e) =>
                   setValues({ ...values, oldpassword: e.target.value })
@@ -194,7 +199,7 @@ const ChangePassword = ({ token }) => {
             btnbghvcolor={webSettingData?.buttoncolorhover}
             btntextcolor={webSettingData?.buttontextcolor}
           >
-            Confirm
+            {languageData?.change_password_confirm_btn?.[webSettingData?.language] || "Confirm"}
           </UpdatedButton>
         </>
       )}

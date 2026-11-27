@@ -1,189 +1,263 @@
 import styled from "styled-components";
 import Button from "../../../../bootstrap/Button";
-import NavItem from "../../../../bootstrap/NavItem";
-import Ul from "../../../../bootstrap/Ul";
 
+// Main Wrapper
 export const MobileView = styled.div`
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  direction: ${(props) => (props.isRTL ? "rtl" : "ltr")};
 `;
+
+// Card Container
 export const MobileCard = styled.div`
-  border: 1px solid #eee;
-  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-  border-radius: 10px;
-`;
-export const MobileCardFirstRow = styled.div`
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 20px;
-  h4 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 600;
-  }
-  p {
-    margin: 0;
-    font-size: 12px;
-  }
-  @media (max-width: 420px) {
-    h4 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    p {
-      margin: 0;
-      font-size: 10px;
-    }
-  }
-`;
-export const MobileViewTicketPrice = styled.div`
-  ${(props) => ` 
-  color: ${props.color};
-  `}
-  font-size: 20px;
-  font-weight: 600;
-  @media (max-width: 420px) {
-    font-size: 14px;
-  }
-`;
-export const MobileCardSecondRow = styled(Ul)`
-  margin: 0;
-  padding: 0px 20px 20px 20px;
-  list-style: none;
-  display: grid;
-  grid-template-columns: 33.3% 33.3% 33.3%;
-  align-items: flex-start;
-  h4 {
-    margin: 0;
-    font-size: 14px;
-  }
-  p {
-    margin: 0;
-    font-size: 14px;
-  }
-  @media (max-width: 420px) {
-    h4 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    p {
-      margin: 0;
-      font-size: 10px;
-    }
-  }
-`;
-export const JourneyTimeList = styled(NavItem)`
+  flex-direction: column;
   position: relative;
-  text-align: center;
-  &:nth-child(1) {
-    text-align: left;
-  }
-  &:nth-child(3) {
-    text-align: right;
-  }
-  &:after {
-    position: absolute;
-    content: "";
-    background-color: #eee;
-    width: 2px;
-    height: 30px;
-    top: 0%;
-    right: 0%;
-  }
-  &:nth-child(3):after {
-    display: none;
-  }
 `;
-export const MobileCardThirdRow = styled(Ul)`
-  font-size: 14px;
-  margin: 0;
-  padding: 0px 0px 0px 20px;
-  list-style: none;
+
+// Promo/Discount Banner (Top Right Corner or Above Content)
+export const PromoBanner = styled.div`
+  position: absolute;
+  top: 0;
+  right: ${(props) => (props.isRTL ? "auto" : "0")};
+  left: ${(props) => (props.isRTL ? "0" : "auto")};
+  background-color: #fef08a; /* Soft Gold/Yellow */
+  color: #854d0e; /* Dark Yellow/Brown text */
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-bottom-left-radius: ${(props) => (props.isRTL ? "0" : "8px")};
+  border-bottom-right-radius: ${(props) => (props.isRTL ? "8px" : "0")};
+  z-index: 2;
+`;
+
+// Card Main Content Area
+export const CardMainContent = styled.div`
+  padding: 16px 16px 12px 16px;
+`;
+
+// Row 1: Time and Price
+export const TopRow = styled.div`
   display: flex;
-  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  margin-top: 8px; /* Space for banner if needed */
+`;
+
+export const TimeContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+export const TimeText = styled.div`
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  display: flex;
   align-items: center;
+  gap: 8px;
+
+  span.separator {
+    color: #9ca3af;
+    font-size: 16px;
+    font-weight: 500;
+  }
+`;
+
+export const PriceContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+`;
+
+export const CurrentPrice = styled.div`
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+`;
+
+export const OriginalPrice = styled.div`
+  font-size: 13px;
+  color: #9ca3af;
+  text-decoration: line-through;
+  margin-right: 4px;
+`;
+
+// Row 2: Duration and Seats
+export const SubRow = styled.div`
+  display: flex;
   justify-content: space-between;
-  border-top: 1px solid #eee;
-  @media (max-width: 420px) {
-    font-size: 12px;
-  }
-  @media (max-width: 320px) {
-    font-size: 10px;
-  }
+  align-items: center;
+  margin-bottom: 16px;
 `;
-export const MobileCardThirdRowListItem = styled(NavItem)`
-  ${(props) => ` 
-  color: ${props.btncolor};
-  `}
-  position: relative;
-  cursor: pointer;
-  &:after {
-    position: absolute;
-    content: "";
-    width: 2px;
-    height: 30px;
-    background: #eee;
-    top: 0%;
-    right: -72%;
-  }
-  @media (max-width: 425px) {
-    &:after {
-      position: absolute;
-      content: "";
-      width: 2px;
-      height: 20px;
-      background: #eee;
-      top: 0%;
-      right: -25%;
-    }
-  }
-  @media (max-width: 375px) {
-    &:after {
-      position: absolute;
-      content: "";
-      width: 2px;
-      height: 20px;
-      background: #eee;
-      top: 0%;
-      right: -13%;
-    }
-  }
-  @media (max-width: 320px) {
-    &:after {
-      position: absolute;
-      content: "";
-      width: 2px;
-      height: 20px;
-      background: #eee;
-      top: 0%;
-      right: -22%;
-    }
-  }
-  &:nth-child(1):after {
-    display: none;
-  }
-  &:nth-child(3):after {
-    display: none;
-  }
-  &:nth-child(4):after {
-    display: none;
-  }
+
+export const DurationText = styled.div`
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
 `;
-export const BookNowBtn = styled(Button)`
-  ${(props) => ` 
-  background: ${props.btnbgcolor};
-  `}
+
+export const SeatsText = styled.div`
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+  text-align: right;
+`;
+
+export const TripMeta = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+`;
+
+// Row 3: Operator & Rating
+export const MidRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+`;
+
+export const OperatorContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+export const OperatorName = styled.div`
   font-size: 14px;
-  text-transform: capitalize;
-  border-radius: 0px 0px 10px 0px;
-  padding: 20px 40px;
-  cursor: pointer;
-  @media (max-width: 576px) {
-    padding: 10px 20px;
+  font-weight: 700;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  /* Live tracking icon placeholder */
+  svg {
+    color: #6b7280;
   }
-  @media (max-width: 420px) {
-    font-size: 12px;
+`;
+
+export const BusType = styled.div`
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+`;
+
+export const RatingBoxContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+`;
+
+export const RatingBadge = styled.div`
+  background-color: #16a34a; /* Green */
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+`;
+
+export const RatingCount = styled.div`
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 4px;
+`;
+
+// Row 4: Tags/Features
+export const TagsRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+`;
+
+export const FeatureTag = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+`;
+
+// Row 5: Action Links (Photos, Policies, etc.)
+export const ActionLinksRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px dashed #e5e7eb;
+  padding-top: 12px;
+  padding-bottom: 4px;
+`;
+
+export const ActionLink = styled.button`
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+
+  svg {
+    font-size: 14px;
+    color: #9ca3af;
+  }
+
+  &.active {
+    color: #2563eb;
+    svg {
+      color: #2563eb;
+    }
+  }
+`;
+
+// Row 6: Footer Promo & Book Button
+export const FooterRow = styled.div`
+  background-color: #fff7ed; /* Light orange/peach */
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #ffedd5;
+`;
+
+export const FooterPromoText = styled.div`
+  font-size: 11px;
+  font-weight: 600;
+  color: #ea580c;
+`;
+
+export const BookNowBtnSmall = styled.button`
+  ${(props) => ` 
+  background: ${props.btnbgcolor || "#ef4444"};
+  color: ${props.btntextcolor || "white"};
+  `}
+  border: none;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.9;
   }
 `;

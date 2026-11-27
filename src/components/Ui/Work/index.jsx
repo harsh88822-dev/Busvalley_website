@@ -1,59 +1,143 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, memo, useMemo } from "react";
+import { useSelector } from "react-redux";
+import "slick-carousel/slick/slick.css";
+import nextIcon from "../../../assets/images/next.svg";
 import Container from "../../../bootstrap/Container";
+import languageData from "../../../lib/lang.config.json";
+import { NextArrow, PrevArrow } from "../Arrow/index.js";
 import SectionHeader from "../SectionHeader/";
-import { CardWrapper, InnerWrapper, SingleCard } from "./Work.styles.js";
+import { resolveAssetUrl } from "../../../helpers/getOptimizedUrl";
+import {
+  PartnerCard,
+  PartnerLogo,
+  PartnerName,
+} from "../../../pages/AllWork/AllWork.styles";
+import { InnerWrapper, InnerWorkCard, PartnerCardSkeleton, StyledSlider } from "./Work.styles.js";
 
-const Work = () => {
-  const [header, setHeader] = useState([]);
+const Work = memo(() => {
+  const { webSettingData } = useSelector((state) => state.busLists);
+  const [header, setHeader] = useState(null);
   const [articale, setArticale] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const getWorkHeader = async () => {
-    const response = await fetch(`${process.env.REACT_APP_API_DOMAIN}/work`);
-    const result = await response.json();
-    setHeader(result?.data[0]);
+    try {
+      const response = await fetch(`${process.env.REACT_APP_API_DOMAIN}/work`);
+      const result = await response.json();
+      if (result.status === "success" && result.data && result.data.length > 0) {
+        setHeader(result.data[0]);
+      }
+    } catch (error) {
+      console.error("work header error", error);
+    }
   };
 
   const getWorkContent = async () => {
-    const response = await fetch(
-      `${process.env.REACT_APP_API_DOMAIN}/work/articles`
-    );
-    const result = await response.json();
-    setArticale(result?.data);
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_API_DOMAIN}/work/articles`
+      );
+      const result = await response.json();
+      if (result.status === "success" && result.data) {
+        setArticale(result.data);
+      }
+    } catch (error) {
+      console.error("work content error", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
-    try {
-      getWorkHeader();
-      getWorkContent();
-      return () => {
-        setHeader({});
-        setArticale({});
-      };
-    } catch (error) {
-      console.log("work error", error);
-    }
-  }, []);
+    setLoading(true);
+    getWorkHeader();
+    getWorkContent();
+  }, [webSettingData?.language]);
 
-  const selectedArticale = articale.slice(0, 3);
+  // Memoize slider settings to prevent recreation on each render
+  const settings = useMemo(() => ({
+    dots: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 5,
+    slidesToScroll: 1,
+    initialSlide: 0,
+    arrow: true,
+    autoplay: true,
+    autoplaySpeed: 2000,
+    nextArrow: <NextArrow img={nextIcon} alt="Arrow icon" />,
+    prevArrow: <PrevArrow img={nextIcon} alt="Arrow icon" />,
+    responsive: [
+      {
+        breakpoint: 1200,
+        settings: {
+          slidesToShow: 4,
+          slidesToScroll: 1,
+          infinite: true,
+        },
+      },
+      {
+        breakpoint: 992,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 576,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2,
+        },
+      },
+    ],
+  }), []);
 
   return (
-    <Container>
-      <InnerWrapper>
-        <SectionHeader header={header?.title} subHeader={header?.sub_title} />
-        <CardWrapper>
-          {selectedArticale?.map((item) => (
-            <SingleCard
-              url={`/work/${item?.id}`}
-              key={item?.id}
-              item={item}
-              headerLength="30"
-              descriptaionLength="60"
-            />
-          ))}
-        </CardWrapper>
-      </InnerWrapper>
-    </Container>
+    <InnerWrapper>
+      <Container>
+        <SectionHeader
+          header={
+            header?.title ||
+            languageData?.work_section_title[webSettingData?.language]
+          }
+          subHeader={
+            header?.sub_title ||
+            languageData?.work_section_subtitle[webSettingData?.language]
+          }
+        />
+        <StyledSlider {...settings}>
+          {loading
+            ? [1, 2, 3].map((i) => (
+              <div key={i}>
+                <InnerWorkCard>
+                  <PartnerCardSkeleton />
+                </InnerWorkCard>
+              </div>
+            ))
+            : articale?.map((item) => (
+              <div key={item?.id}>
+                <InnerWorkCard>
+                  <PartnerCard to={`/partners/${item?.id}`}>
+                    <PartnerLogo src={resolveAssetUrl(item?.image)} alt={item?.title || "Partner logo"} loading="lazy" />
+                    <PartnerName>{item?.title || ""}</PartnerName>
+                  </PartnerCard>
+                </InnerWorkCard>
+              </div>
+            ))}
+        </StyledSlider>
+      </Container>
+    </InnerWrapper>
   );
-};
+});
+
+Work.displayName = 'Work';
 
 export default Work;

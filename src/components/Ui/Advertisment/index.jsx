@@ -1,13 +1,15 @@
 import React from "react";
+import { resolveAssetUrl } from "../../../helpers/getOptimizedUrl";
 import { AdvertisementWrapper } from "./Advertisment.styles";
 
 const Advertisment = ({ advertisement }) => {
+  const imageSrc = resolveAssetUrl(advertisement?.image_path);
   return (
     <AdvertisementWrapper>
       {
-        advertisement?.image_path == '' ? <></> : <>
+        !imageSrc ? <></> : <>
           <a href={advertisement?.link}>
-            <img src={advertisement?.image_path} alt="add" />
+            <img src={imageSrc} alt="add" />
           </a></>
       }
     </AdvertisementWrapper>

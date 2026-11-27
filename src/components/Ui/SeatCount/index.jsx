@@ -1,89 +1,69 @@
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import { useSelector } from "react-redux";
-import { toast } from "react-toastify";
+import { IoClose } from "react-icons/io5";
 import languageData from "../../../lib/lang.config.json";
-import { InputArea, InputHeader, SingleInput } from "./SeatCount.styles.js";
+import {
+  SelectionArea,
+  SectionHeader,
+  ClassGroup,
+  ClassLabel,
+  ChipsContainer,
+  SeatChip,
+  RemoveBtn,
+  NoSelectionText,
+  MainTitle
+} from "./SeatCount.styles.js";
 
 const SeatCount = ({
-  totalSelectSeat,
-  setTotalSelectSeat,
-  selectSeatClass,
-  seatSummary,
-  setSeatSummary,
+  selectedSeatNumbers = [],
+  onRemoveSeat,
 }) => {
   const { webSettingData } = useSelector((state) => state.busLists);
-  const [bookingData, setBookingData] = useState(null);
+  const lang = webSettingData?.language || "en";
 
-  useEffect(() => {
-    const bookingInfo = JSON.parse(localStorage.getItem("bookingInfo"));
-    setBookingData(bookingInfo);
-  }, []);
-
-  const handleSeatChange = (className, value) => {
-    if (value < 0) return;
-
-    setSeatSummary((prevSummary) => {
-      let updatedSummary = { ...prevSummary.summary };
-
-      if (!updatedSummary[className]) {
-        updatedSummary[className] = {
-          totalSeats: 0,
-          pricePerSeat: 0,
-          totalAmount: 0,
-          "Total Selected Seats": 0,
-        };
+  // Group seats by class
+  const groupedSeats = useMemo(() => {
+    return selectedSeatNumbers.reduce((acc, seat) => {
+      const className = seat.seatClassName || "Economy";
+      if (!acc[className]) {
+        acc[className] = [];
       }
+      acc[className].push(seat);
+      return acc;
+    }, {});
+  }, [selectedSeatNumbers]);
 
-      let totalSeatsUsed = Object.values(updatedSummary).reduce(
-        (acc, cls) => acc + Number(cls["Total Selected Seats"] || 0),
-        0
-      );
-
-      if (
-        value >
-        totalSelectSeat -
-          totalSeatsUsed +
-          (updatedSummary[className]["Total Selected Seats"] || 0)
-      ) {
-        toast.error(`You can't select more than available seats.`);
-        return prevSummary;
-      }
-
-      updatedSummary[className]["Total Selected Seats"] = Number(value);
-
-      let newGrandTotal = Object.keys(updatedSummary).reduce((total, key) => {
-        return (
-          total +
-          updatedSummary[key]["Total Selected Seats"] *
-            updatedSummary[key].pricePerSeat
-        );
-      }, 0);
-
-      return { summary: updatedSummary, grandTotal: newGrandTotal };
-    });
-  };
+  const hasSelection = selectedSeatNumbers.length > 0;
+  const title = languageData?.booking_page_selected_seats_title?.[lang] || "SELECTED SEATS";
+  const noSeatsText = languageData?.booking_page_no_seats_selected?.[lang] || "No seats selected yet. Please tap on a seat to select.";
 
   return (
-    <>
-      <InputArea>
-        {Object.entries(seatSummary?.summary || {}).map(
-          ([className, details]) => (
-            <div key={className}>
-              <InputHeader htmlFor={className}>{className}</InputHeader>
-              <SingleInput
-                id={className}
-                type="number"
-                min={0}
-                max={details.totalSeats || 0}
-                value={details["Total Selected Seats"] || 0}
-                // onChange={(e) => handleSeatChange(className, e.target.value)}
-                placeholder="0"
-              />
-            </div>
-          )
-        )}
-      </InputArea>
-    </>
+    <SelectionArea>
+      <MainTitle>{title}</MainTitle>
+
+      {!hasSelection ? (
+        <NoSelectionText>{noSeatsText}</NoSelectionText>
+      ) : (
+        Object.entries(groupedSeats).map(([className, seats]) => (
+          <ClassGroup key={className}>
+            <ClassLabel>{className.toUpperCase()}</ClassLabel>
+            <ChipsContainer>
+              {seats.map((seat) => (
+                <SeatChip key={seat.seatNumber}>
+                  <span>{seat.seatNumber}</span>
+                  <RemoveBtn
+                    onClick={() => onRemoveSeat(seat.seatNumber, seat.seatClassName || "Economy")}
+                    aria-label={`Remove seat ${seat.seatNumber}`}
+                  >
+                    <IoClose size={14} />
+                  </RemoveBtn>
+                </SeatChip>
+              ))}
+            </ChipsContainer>
+          </ClassGroup>
+        ))
+      )}
+    </SelectionArea>
   );
 };
 

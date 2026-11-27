@@ -1,0 +1,307 @@
+.bv-edit-seatmap {
+  direction: ltr;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.book-seat-map ul {
+  direction: ltr;
+}
+
+.book-seat-map [data-seatnumber] {
+  position: relative;
+}
+
+.bv-seatmap {
+  --seat-accent: #1d4ed8;
+  --seat-ink: #0f172a;
+  --seat-muted: #64748b;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.bv-seatmap__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  border: 1px solid #e7edf4;
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, #fbfcfe, #f5f8fb);
+}
+
+.bv-seatmap__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--seat-muted);
+}
+
+.bv-seatmap__swatch {
+  width: 2rem;
+  height: 2.2rem;
+  object-fit: contain;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.bv-seatmap__stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0.85rem 0.55rem 1rem;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(59, 130, 246, 0.08), transparent 60%),
+    linear-gradient(180deg, #f4f7fb 0%, #eef2f7 100%);
+  border: 1px solid #e4ebf3;
+  border-radius: 1.15rem;
+}
+
+.bv-seatmap__coach {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.bv-seatmap__bus {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.55rem 1rem 0.9rem;
+  border-radius: 1.85rem 1.85rem 1.25rem 1.25rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 42%, #f1f5f9 100%);
+  border: 1px solid #d5dde8;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+}
+
+.bv-seatmap__bus::before,
+.bv-seatmap__bus::after {
+  content: "";
+  position: absolute;
+  top: 5.1rem;
+  width: 0.72rem;
+  height: 3.4rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #334155 0%, #64748b 35%, #0f172a 55%, #64748b 78%, #334155 100%);
+  box-shadow: 0 0 0 2px #94a3b8, 0 4px 8px rgba(15, 23, 42, 0.25);
+  z-index: 2;
+}
+
+.bv-seatmap__bus::before { left: -0.62rem; }
+.bv-seatmap__bus::after { right: -0.62rem; }
+
+.bv-seatmap__nose {
+  display: grid;
+  grid-template-columns: 14px 1fr 14px;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.1rem 0.1rem 0.75rem;
+}
+
+.bv-seatmap__mirror {
+  width: 12px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid #94a3b8;
+  background: linear-gradient(180deg, #f8fafc, #cbd5e1);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+}
+
+.bv-seatmap__mirror--left {
+  justify-self: start;
+  transform: translateX(-2px) rotate(-12deg);
+}
+
+.bv-seatmap__mirror--right {
+  justify-self: end;
+  transform: translateX(2px) rotate(12deg);
+}
+
+.bv-seatmap__windshield {
+  min-height: 2.05rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 42%),
+    linear-gradient(125deg, #93c5fd 0%, #60a5fa 42%, #3b82f6 100%);
+  border: 1px solid #60a5fa;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset, 0 8px 16px rgba(37, 99, 235, 0.18);
+}
+
+.bv-seatmap__front-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #fff;
+}
+
+.bv-seatmap__tail {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.7rem;
+  padding-top: 0.45rem;
+}
+
+.bv-seatmap__bumper {
+  display: block;
+  width: min(100%, 9.5rem);
+  height: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #94a3b8 14%, #64748b 50%, #94a3b8 86%, transparent);
+}
+
+.bv-seatmap__cabin {
+  position: relative;
+  z-index: 1;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.15rem 0.2rem 0.1rem;
+}
+
+.bv-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 52px);
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  gap: 8px 4px;
+  margin: 0;
+  padding: 4px 0;
+  direction: ltr;
+}
+
+.bv-seatmap__driver {
+  padding-bottom: 0.55rem !important;
+  margin-bottom: 0.45rem;
+}
+
+.bv-seatmap__steering {
+  max-width: 28px !important;
+  width: 28px !important;
+  height: auto !important;
+  opacity: 0.9;
+}
+
+.bv-seatmap__door {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 3.4rem;
+  min-width: 2.7rem;
+  margin: 0.15rem auto;
+}
+
+.bv-seatmap__facility-icon {
+  width: 1.85rem !important;
+  height: auto !important;
+  display: block !important;
+  object-fit: contain;
+}
+
+.bv-seatmap__door-label {
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+  font-size: 0.58rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b !important;
+}
+
+.bv-seatmap .bv-seat,
+.bv-seatmap [data-seatnumber].bv-seat {
+  width: 3.15rem;
+  min-height: 4.35rem;
+  margin: 0.22rem auto !important;
+  border: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.2rem;
+  padding: 0 !important;
+  position: relative;
+  cursor: default;
+  user-select: none;
+}
+
+.bv-seatmap .bv-seat__legacy,
+.bv-seatmap .bv-seat__legacy-label,
+.bv-seatmap .bv-seat > p {
+  display: none !important;
+}
+
+.bv-seatmap .bv-seat__icon {
+  width: 2.95rem !important;
+  height: auto !important;
+  max-height: 3.15rem !important;
+  object-fit: contain;
+  display: block !important;
+  pointer-events: none;
+}
+
+.bv-seatmap .bv-seat__num {
+  position: static !important;
+  transform: none !important;
+  min-width: 1.35rem;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #334155;
+  pointer-events: none;
+  padding: 0.12rem 0.28rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+}
+
+.bv-seatmap .bv-seat--selected .bv-seat__num {
+  color: #fff;
+  background: #1d4ed8;
+}
+
+.bv-seatmap .bv-seat--booked .bv-seat__num,
+.bv-seatmap .bv-seat--blocked .bv-seat__num {
+  color: #94a3b8;
+  background: #eef2f6;
+}
+
+.bv-seatmap .bv-seat--available,
+.bv-seatmap .bv-seat--selected { cursor: pointer; }
+
+.bv-seatmap .bv-seat--booked,
+.bv-seatmap .bv-seat--blocked,
+.bv-seatmap .bv-seat--hold { cursor: not-allowed; }
+
+@media (max-width: 900px) {
+  .bv-seatmap__bus {
+    padding: 0.4rem 0.7rem 0.7rem;
+    border-radius: 1.4rem 1.4rem 1.05rem 1.05rem;
+  }
+
+  .bv-seatmap .bv-seat,
+  .bv-seatmap [data-seatnumber].bv-seat {
+    width: 2.7rem;
+    min-height: 3.7rem;
+  }
+
+  .bv-seatmap .bv-seat__icon {
+    width: 2.55rem !important;
+    max-height: 2.75rem !important;
+  }
+}

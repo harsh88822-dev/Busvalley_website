@@ -17,7 +17,7 @@ import {
   InnerWrapper,
 } from "./PageContent.styles";
 
-const PageContent = ({ content, faqQuestion }) => {
+const PageContent = ({ content, faqQuestion, hideHero = false }) => {
   const [contentDetails, setContentDetails] = useState(null);
 
   useEffect(() => {
@@ -26,11 +26,19 @@ const PageContent = ({ content, faqQuestion }) => {
 
   return (
     <ContentWrapper>
+      {!hideHero && (
       <HeroComponent
         header={contentDetails?.title}
         subHeader={contentDetails?.sub_title}
       />
-      <Container>
+      )}
+      <Container style={{ 
+        overflowX: 'hidden', 
+        maxWidth: '100%', 
+        boxSizing: 'border-box',
+        padding: 0,
+        margin: 0 
+      }}>
         <InnerWrapper>
           <Description
             dangerouslySetInnerHTML={{ __html: contentDetails?.description }}

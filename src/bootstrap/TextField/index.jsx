@@ -1,6 +1,6 @@
 import "./TextField.styles.css";
 
-function TextField({ img = "", alt = "", text = "", Ref, ...rest }) {
+function TextField({ img = "", alt = "", text = "", Ref, inputClassName = "", ...rest }) {
   return (
     <div className="input-group mb-3">
       {img && (
@@ -13,7 +13,7 @@ function TextField({ img = "", alt = "", text = "", Ref, ...rest }) {
           {text}
         </span>
       )}
-      <input className="form-control" ref={Ref} {...rest} />
+      <input className={`form-control ${inputClassName}`.trim()} ref={Ref} {...rest} />
     </div>
   );
 }

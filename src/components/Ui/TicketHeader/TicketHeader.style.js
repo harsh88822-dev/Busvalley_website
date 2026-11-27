@@ -1,31 +1,25 @@
 import styled from "styled-components";
 
 export const UserInformation = styled.div`
-  position: relative;
-  content: "";
-  left: 0;
-  bottom: -160px;
-  display: grid;
-  grid-template-columns: 25% 75%;
+  display: flex;
   align-items: center;
-  justify-content: flex-start;
+  gap: 24px;
+  
   @media (max-width: 992px) {
-    grid-template-columns: 100%;
-    left: 0;
-    bottom: 0;
+    flex-direction: column;
     padding-top: 20px;
+    gap: 16px;
   }
 `;
 export const UserImgWrraper = styled.div`
-  width: 150px;
-  height: 150px;
-
-  border: 5px solid white;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   position: relative;
+  flex-shrink: 0;
+  
   @media (max-width: 992px) {
     margin: 0 auto;
-    border: 5px solid #d9d9d9;
   }
 `;
 export const UserImg = styled.img`
@@ -55,12 +49,11 @@ export const ImageInput = styled.input`
   display: none;
 `;
 export const UserName = styled.h4`
-  font-size: 30px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 700;
   margin: 0;
-  color: white;
+  color: #111827;
   @media (max-width: 992px) {
-    color: #000;
     text-align: center;
   }
 `;

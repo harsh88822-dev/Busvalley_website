@@ -9,6 +9,7 @@ import { useDispatch } from "react-redux";
 import { ticketTracking } from "../../../../redux/action/busAction";
 import { toast } from "react-toastify";
 import { useHistory } from "react-router-dom";
+import languageData from "../../../../lib/lang.config.json";
 
 const Flutterwave = ({ allBookingInformation, setLoading, booking_id }) => {
   const dispatch = useDispatch();
@@ -17,6 +18,7 @@ const Flutterwave = ({ allBookingInformation, setLoading, booking_id }) => {
   const { webSettingData, fareSummery } = useSelector(
     (state) => state.busLists
   );
+  const lang = webSettingData?.language || "en";
 
   console.log({ webSettingData, fareSummery });
 
@@ -34,7 +36,7 @@ const Flutterwave = ({ allBookingInformation, setLoading, booking_id }) => {
     if (result?.status === "success") {
       dispatch(ticketTracking(result?.data));
       history.push("/ticket-traking");
-      toast.success("success");
+      toast.success(languageData?.common_success_message?.[lang] || "Success");
     }
   };
 
@@ -103,7 +105,11 @@ const Flutterwave = ({ allBookingInformation, setLoading, booking_id }) => {
               response.status === "successful" && onSuccess();
               closePaymentModal(); // this will close the modal programmatically
             },
-            onClose: () => alert("Wait! You need this oil, don't go!!!!"),
+            onClose: () =>
+              toast.info(
+                languageData?.payment_window_closed_info?.[lang] ||
+                  "Payment window was closed."
+              ),
           });
         }}
       >

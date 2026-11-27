@@ -1,9 +1,11 @@
 import React from "react";
+import { useSelector } from "react-redux";
 import TextField from "../../../bootstrap/TextField";
+import ThemeSelect from "../ThemeSelect";
+import localLanguageData from "../../../lib/lang.config.json";
 import {
   FirstNameAndNid,
   Passenger,
-  Select,
   UserContactWrapper,
 } from "../SingleTravellerInformation/singleTravellerInformation.styles";
 
@@ -13,36 +15,53 @@ const ReturnTravellerInformation = ({
   handleChange,
   roundTrip,
 }) => {
+  const { webSettingData } = useSelector((state) => state.busLists);
+  const currentLanguageData = localLanguageData;
   return (
     <div>
       <>
         <Passenger>
           {roundTrip ? (
             <label htmlFor={`rname${passengerIndex ? passengerIndex : ""}`}>
-              Passenger {passengerIndex}
+              {(currentLanguageData?.checkout_page_passenger_title?.[webSettingData?.language || "en"] || "Passenger")} {passengerIndex}
             </label>
           ) : (
             <label htmlFor={`name${passengerIndex ? passengerIndex : ""}`}>
-              Passenger {passengerIndex}
+              {(currentLanguageData?.checkout_page_passenger_title?.[webSettingData?.language || "en"] || "Passenger")} {passengerIndex}
             </label>
           )}
 
           {roundTrip ? (
             <UserContactWrapper>
               <FirstNameAndNid>
-                <Select
+                <ThemeSelect
+                  compact
                   name={`gender${passengerIndex ? passengerIndex : ""}`}
                   id={`gender${passengerIndex ? passengerIndex : ""}`}
-                  onChange={handleChange}
-                >
-                  <option value="Mr">Mr</option>
-                  <option value="Ms">Ms</option>
-                </Select>
+                  themeColor={webSettingData?.buttoncolor || "#1e40af"}
+                  value={values[`gender${passengerIndex ? passengerIndex : ""}`] || "Mr"}
+                  onChange={(next) =>
+                    handleChange({
+                      target: {
+                        name: `gender${passengerIndex ? passengerIndex : ""}`,
+                        value: next,
+                      },
+                    })
+                  }
+                  options={[
+                    { value: "Mr", label: currentLanguageData?.checkout_page_gender_mr?.[webSettingData?.language || "en"] || "Mr" },
+                    { value: "Ms", label: currentLanguageData?.checkout_page_gender_ms?.[webSettingData?.language || "en"] || "Ms" },
+                  ]}
+                />
                 <TextField
                   id={`first${passengerIndex}`}
                   name={`first${passengerIndex}`}
                   type="text"
-                  placeholder="Given Name"
+                  placeholder={
+                    currentLanguageData?.checkout_page_passenger_input_text?.[
+                      webSettingData?.language || "en"
+                    ] || "First Name"
+                  }
                   value={values[`first${passengerIndex}`]}
                   onChange={handleChange}
                   autoComplete="nope"
@@ -50,7 +69,11 @@ const ReturnTravellerInformation = ({
               </FirstNameAndNid>
               <TextField
                 type="text"
-                placeholder="Surname"
+                placeholder={
+                  currentLanguageData?.checkout_page_passenger_last_name_input_text?.[
+                    webSettingData?.language || "en"
+                  ] || "Last Name"
+                }
                 name={`second${passengerIndex}`}
                 value={values[`second${passengerIndex}`]}
                 onChange={handleChange}
@@ -60,19 +83,34 @@ const ReturnTravellerInformation = ({
           ) : (
             <UserContactWrapper>
               <FirstNameAndNid>
-                <Select
+                <ThemeSelect
+                  compact
                   name={`gender${passengerIndex ? passengerIndex : ""}`}
                   id={`gender${passengerIndex ? passengerIndex : ""}`}
-                  onChange={handleChange}
-                >
-                  <option value="Mr">Mr</option>
-                  <option value="Ms">Ms</option>
-                </Select>
+                  themeColor={webSettingData?.buttoncolor || "#1e40af"}
+                  value={values[`gender${passengerIndex ? passengerIndex : ""}`] || "Mr"}
+                  onChange={(next) =>
+                    handleChange({
+                      target: {
+                        name: `gender${passengerIndex ? passengerIndex : ""}`,
+                        value: next,
+                      },
+                    })
+                  }
+                  options={[
+                    { value: "Mr", label: currentLanguageData?.checkout_page_gender_mr?.[webSettingData?.language || "en"] || "Mr" },
+                    { value: "Ms", label: currentLanguageData?.checkout_page_gender_ms?.[webSettingData?.language || "en"] || "Ms" },
+                  ]}
+                />
                 <TextField
                   id={`first${passengerIndex}`}
                   name={`first${passengerIndex}`}
                   type="text"
-                  placeholder="Given Name"
+                  placeholder={
+                    currentLanguageData?.checkout_page_passenger_input_text?.[
+                      webSettingData?.language || "en"
+                    ] || "First Name"
+                  }
                   value={values[`first${passengerIndex}`]}
                   onChange={handleChange}
                   autoComplete="nope"
@@ -80,7 +118,11 @@ const ReturnTravellerInformation = ({
               </FirstNameAndNid>
               <TextField
                 type="text"
-                placeholder="Surname"
+                placeholder={
+                  currentLanguageData?.checkout_page_passenger_last_name_input_text?.[
+                    webSettingData?.language || "en"
+                  ] || "Last Name"
+                }
                 name={`second${passengerIndex}`}
                 value={values[`second${passengerIndex}`]}
                 onChange={handleChange}
@@ -94,7 +136,7 @@ const ReturnTravellerInformation = ({
         {roundTrip ? (
           <Passenger>
             <label htmlFor={`renid${passengerIndex ? passengerIndex : ""}`}>
-              NID / Passport
+              {currentLanguageData?.checkout_page_nid_title?.[webSettingData?.language || "en"] || "NID / Passport"}
             </label>
             <UserContactWrapper>
               {/* start */}
@@ -103,7 +145,7 @@ const ReturnTravellerInformation = ({
                   id={`renid${passengerIndex ? passengerIndex : ""}`}
                   name={`renid${passengerIndex}`}
                   type="text"
-                  placeholder="Document No"
+                  placeholder={currentLanguageData?.checkout_page_nid_input_text?.[webSettingData?.language || "en"] || "Document No"}
                   value={values[`renid${passengerIndex}`]}
                   onChange={handleChange}
                 />
@@ -111,7 +153,7 @@ const ReturnTravellerInformation = ({
 
               <TextField
                 type="number"
-                placeholder="Contact No"
+                placeholder={currentLanguageData?.contact_placeholder_mobile?.[webSettingData?.language || "en"] || "Contact No"}
                 name={`contactNo${passengerIndex}`}
                 value={values[`contactNo${passengerIndex}`]}
                 onChange={handleChange}
@@ -122,7 +164,7 @@ const ReturnTravellerInformation = ({
         ) : (
           <Passenger>
             <label htmlFor={`renid${passengerIndex ? passengerIndex : ""}`}>
-              NID / Passport
+              {currentLanguageData?.checkout_page_nid_title?.[webSettingData?.language || "en"] || "NID / Passport"}
             </label>
             <UserContactWrapper>
               {/* start */}
@@ -131,7 +173,7 @@ const ReturnTravellerInformation = ({
                   id={`renid${passengerIndex ? passengerIndex : ""}`}
                   name={`renid${passengerIndex}`}
                   type="text"
-                  placeholder="Document No"
+                  placeholder={currentLanguageData?.checkout_page_nid_input_text?.[webSettingData?.language || "en"] || "Document No"}
                   value={values[`renid${passengerIndex}`]}
                   onChange={handleChange}
                 />
@@ -139,7 +181,7 @@ const ReturnTravellerInformation = ({
 
               <TextField
                 type="number"
-                placeholder="Contact No"
+                placeholder={currentLanguageData?.contact_placeholder_mobile?.[webSettingData?.language || "en"] || "Contact No"}
                 name={`contactNo${passengerIndex}`}
                 value={values[`contactNo${passengerIndex}`]}
                 onChange={handleChange}

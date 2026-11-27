@@ -1,6 +1,7 @@
 import { toast } from 'react-toastify';
 import { payLatter } from './payLatter';
 import { payNow } from './payNow';
+import languageData from '../../../lib/lang.config.json';
 
 export const PaymentHelper = async (
   allBookingInformation,
@@ -26,14 +27,16 @@ export const PaymentHelper = async (
     journeyInfoTax,
     bookingInfoTax,
     token,
+    webSettingData,
   } = allBookingInformation;
+  const lang = webSettingData?.language || 'en';
   const bookingData = new FormData();
 
   if (!passengerInformation.first_name) {
-    toast.error('First name is required');
+    toast.error(languageData?.signup_first_name_required?.[lang] || 'First name field is required');
     return;
   } else if (paymentStutas === 'Pay Now' && !paymentGateway) {
-    toast.error('Please select your payment method');
+    toast.error(languageData?.payment_select_method_required?.[lang] || 'Please select your payment method');
     return;
   }
 
@@ -75,6 +78,22 @@ export const PaymentHelper = async (
   bookingData.append('drop_location_id', searchInfo?.dropLocation);
   bookingData.append('pickstand', bookingInfo?.pickstand);
   bookingData.append('dropstand', bookingInfo?.dropstand);
+  
+  // Add location names for email display
+  const getLocationName = (locationId, locations) => {
+    if (!locationId || !locations) return "Location not specified";
+    const location = locations.find((loc) => loc.id === locationId);
+    return location ? location.name : `Location ${locationId}`;
+  };
+  
+  // Get location names from searchInfo if available
+  const pickLocationName = searchInfo?.pickLocationName || 
+    (searchInfo?.pickLocation ? `Location ${searchInfo.pickLocation}` : "Pickup Location");
+  const dropLocationName = searchInfo?.dropLocationName || 
+    (searchInfo?.dropLocation ? `Location ${searchInfo.dropLocation}` : "Drop Location");
+  
+  bookingData.append('pick_location_name', pickLocationName);
+  bookingData.append('drop_location_name', dropLocationName);
   bookingData.append('totalprice', bookingInfo?.totalprice);
 
   bookingData.append('aseat', bookingInfo?.aseat);
