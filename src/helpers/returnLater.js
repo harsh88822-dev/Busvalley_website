@@ -196,19 +196,119 @@ export const readReturnLaterBookingFlag = (bookingInfo, searchInfo) =>
       isReturnLaterTripType(searchInfo?.tripType)
   );
 
+/**
+ * RT percent only (e.g. 10). Money amounts like 160 must not be sent as percent —
+ * that triggers "Payment amount does not match…".
+ */
+export const normalizeReturnLaterRoundTripPercent = (value) => {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed) || parsed <= 0) return 0;
+  if (parsed > 100) return 0;
+  return Math.round(parsed);
+};
+
+/**
+ * Prefer trip/localStorage RT %, else derive from quote money ÷ seat fares.
+ * Mirrors Flutter CheckOutController._returnLaterDiscountPercent.
+ */
+export const resolveReturnLaterRoundTripPercent = ({
+  quote,
+  tripRoundTripDiscount,
+  discount,
+} = {}) => {
+  const fromTrip = normalizeReturnLaterRoundTripPercent(
+    tripRoundTripDiscount ??
+      (discount && discount.source === "round_trip"
+        ? discount.discount
+        : null)
+  );
+  if (fromTrip > 0) return fromTrip;
+
+  const fromQuotePercent = normalizeReturnLaterRoundTripPercent(
+    quote?.roundtrip_discount_percent ?? quote?.roundTripDiscount
+  );
+  if (fromQuotePercent > 0) return fromQuotePercent;
+
+  const outbound = moneyAmount(
+    quote?.outbound_fare ??
+      quote?.locked_outbound_fare ??
+      quote?.outbound?.list_price
+  );
+  const returnFare = moneyAmount(
+    quote?.return_fare ?? quote?.locked_return_fare
+  );
+  const seatTotal = outbound + returnFare;
+  const money = moneyAmount(quote?.roundtrip_discount);
+  if (seatTotal > 0 && money > 0) {
+    return normalizeReturnLaterRoundTripPercent((money / seatTotal) * 100);
+  }
+  return 0;
+};
+
+const readStoredDiscount = () => {
+  try {
+    return JSON.parse(localStorage.getItem("discount") || "null");
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Pay body for return-later checkout (wallet + Geidea).
+ * Same field rules as the app: payable = quote grand_total, totalprice =
+ * outbound+return seat fares, roundTripDiscount = percent only, discount = 0
+ * (never RT money), offerer = "0" when no coupon/offer.
+ */
 export const buildReturnLaterCheckoutPayload = ({
   bookingInfo,
   searchInfo,
   passengerInfo,
   quote,
   payMethod,
+  discount,
+  tripRoundTripDiscount,
   geideaExtras = {},
 }) => {
-  const amount =
-    quote?.grand_total ??
-    quote?.grandtotal ??
-    bookingInfo?.returnLaterQuote?.grand_total ??
-    bookingInfo?.grandtotal;
+  const lockedQuote = quote || bookingInfo?.returnLaterQuote || {};
+  const outbound = moneyAmount(
+    lockedQuote.outbound_fare ??
+      lockedQuote.locked_outbound_fare ??
+      lockedQuote.outbound?.list_price
+  );
+  const returnFare = moneyAmount(
+    lockedQuote.return_fare ?? lockedQuote.locked_return_fare
+  );
+  const seatFareTotal = outbound + returnFare;
+  const amount = moneyAmount(
+    lockedQuote.grand_total ??
+      lockedQuote.grandtotal ??
+      bookingInfo?.grandtotal
+  );
+  const storedDiscount =
+    discount !== undefined ? discount : readStoredDiscount();
+  const rtPercent = resolveReturnLaterRoundTripPercent({
+    quote: lockedQuote,
+    tripRoundTripDiscount:
+      tripRoundTripDiscount ??
+      bookingInfo?.roundTripDiscount ??
+      bookingInfo?.round_trip_discount,
+    discount: storedDiscount,
+  });
+
+  // Coupon/offer code only — never treat round-trip savings as offerer.
+  let offerer = "0";
+  if (storedDiscount && storedDiscount.source !== "round_trip") {
+    const code = String(
+      storedDiscount.code ||
+        storedDiscount.offerer ||
+        storedDiscount.name ||
+        ""
+    ).trim();
+    if (code && code !== "0") offerer = code;
+  } else {
+    const bookingOffer = String(bookingInfo?.offerer || "").trim();
+    if (bookingOffer && bookingOffer !== "0") offerer = bookingOffer;
+  }
 
   return {
     trip_id: bookingInfo?.trip_id,
@@ -223,9 +323,20 @@ export const buildReturnLaterCheckoutPayload = ({
     journeydate: searchInfo?.journeydate || searchInfo?.journeyDate,
     amount,
     grandtotal: amount,
-    tax: quote?.tax ?? 0,
-    discount: quote?.roundtrip_discount ?? quote?.discount ?? 0,
-    offerer: bookingInfo?.offerer || "0",
+    totalprice: seatFareTotal,
+    fare: outbound,
+    tax: moneyAmount(lockedQuote.tax),
+    outbound_fare: outbound,
+    locked_outbound_fare: outbound,
+    return_fare: returnFare,
+    locked_return_fare: returnFare,
+    // Percent only (e.g. 10) — never quote money 160.
+    roundTripDiscount: rtPercent,
+    roundtrip_discount: rtPercent,
+    // Coupon amount only; RT savings stay in roundTripDiscount.
+    discount: 0,
+    offerer: offerer || "0",
+    booking_type: RETURN_LATER_BOOKING_TYPE,
     email: passengerInfo?.login_email || passengerInfo?.email || "",
     mobile: passengerInfo?.login_mobile || passengerInfo?.mobile || "",
     first_name: passengerInfo?.first_name || "",
@@ -237,7 +348,6 @@ export const buildReturnLaterCheckoutPayload = ({
     cseat: bookingInfo?.cseat,
     spseat: bookingInfo?.spseat,
     company_id: bookingInfo?.companyId || bookingInfo?.company_id,
-    totalprice: quote?.outbound_fare ?? bookingInfo?.totalprice,
     pay_method: payMethod,
     ...geideaExtras,
   };

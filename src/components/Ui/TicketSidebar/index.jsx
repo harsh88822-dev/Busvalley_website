@@ -108,8 +108,11 @@ const TicketSidebar = ({
   setWallet,
   notifications,
   setNotifications,
+  referral,
+  setReferral,
   profileAdvertisement,
   onLogoutConfirm,
+  userProfileInfo,
 }) => {
   const { webSettingData } = useSelector((state) => state.busLists);
   const { isRTL } = useRTLContext();
@@ -124,6 +127,7 @@ const TicketSidebar = ({
     setDeleteAccount(false);
     if (typeof setWallet === "function") setWallet(false);
     if (typeof setNotifications === "function") setNotifications(false);
+    if (typeof setReferral === "function") setReferral(false);
   };
 
   const doLogout = () => {
@@ -153,6 +157,11 @@ const TicketSidebar = ({
   const handleNotifications = () => {
     clearPanels();
     if (typeof setNotifications === "function") setNotifications(true);
+  };
+
+  const handleReferral = () => {
+    clearPanels();
+    if (typeof setReferral === "function") setReferral(true);
   };
 
   const handleChangePassword = () => {
@@ -192,6 +201,19 @@ const TicketSidebar = ({
             </SingleNavItem>
 
             <SingleNavItem
+              onClick={handleReferral}
+              textcolor={referral && webSettingData?.buttoncolor}
+              hvcolor={webSettingData?.buttoncolor}
+              isRTL={isRTL}
+            >
+              {getLangLabel(
+                languageData?.tickets_page_navigation_referral_btn,
+                webSettingData?.language,
+                "Refer a friend"
+              )}
+            </SingleNavItem>
+
+            <SingleNavItem
               onClick={handleNotifications}
               textcolor={notifications && webSettingData?.buttoncolor}
               hvcolor={webSettingData?.buttoncolor}
@@ -204,9 +226,12 @@ const TicketSidebar = ({
               )}
             </SingleNavItem>
 
-            <SingleNavItem onClick={handleChangePassword} textcolor={changePassword && webSettingData?.buttoncolor} hvcolor={webSettingData?.buttoncolor} isRTL={isRTL}>
-              {languageData?.tickets_page_navigation_change_password_btn[webSettingData?.language]}
-            </SingleNavItem>
+            {/* Social-only accounts have no password; undefined = legacy profile → show. */}
+            {userProfileInfo?.has_password !== false && (
+              <SingleNavItem onClick={handleChangePassword} textcolor={changePassword && webSettingData?.buttoncolor} hvcolor={webSettingData?.buttoncolor} isRTL={isRTL}>
+                {languageData?.tickets_page_navigation_change_password_btn[webSettingData?.language]}
+              </SingleNavItem>
+            )}
 
             <SingleNavItem onClick={handleDeleteAccount} textcolor={deleteAccount && webSettingData?.buttoncolor} hvcolor={webSettingData?.buttoncolor} isRTL={isRTL}>
               {languageData?.tickets_page_navigation_delete_account_btn[webSettingData?.language]}

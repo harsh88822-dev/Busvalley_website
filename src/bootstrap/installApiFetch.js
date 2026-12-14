@@ -55,25 +55,34 @@ const isBusValleyApiUrl = (url, apiOrigins) => {
   }
 };
 
-const requestHadAuthorization = (input, init) => {
+const readAuthorizationHeader = (input, init) => {
   if (init?.headers) {
     if (init.headers instanceof Headers) {
-      if (init.headers.get("Authorization")) return true;
-    } else if (init.headers.Authorization || init.headers.authorization) {
-      return true;
+      return String(init.headers.get("Authorization") || "");
+    }
+    if (typeof init.headers === "object") {
+      return String(
+        init.headers.Authorization || init.headers.authorization || ""
+      );
     }
   }
   if (input instanceof Request) {
-    return Boolean(input.headers?.get("Authorization"));
+    return String(input.headers?.get("Authorization") || "");
   }
-  return false;
+  return "";
+};
+
+/** Only passenger JWT 401s should force logout — not Geidea Basic session calls. */
+const requestHadPassengerBearer = (input, init) => {
+  const value = readAuthorizationHeader(input, init).trim();
+  return /^Bearer\s+\S+/i.test(value);
 };
 
 const handleUnauthorizedApiResponse = (url, input, init) => {
   if (typeof window !== "undefined" && window.__busvalleyLoggingOut) return;
   if (isPublicAuthApiUrl(url)) return;
   if (!readStoredToken()) return;
-  if (!requestHadAuthorization(input, init)) return;
+  if (!requestHadPassengerBearer(input, init)) return;
   redirectToLoginAfterUnauthorized();
 };
 

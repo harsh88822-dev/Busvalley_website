@@ -16,6 +16,7 @@ import TicketSidebar from "../../components/Ui/TicketSidebar";
 import UserProfile from "../../components/Ui/UserProfile";
 import WalletPanel from "../../components/Ui/Wallet";
 import NotificationsPanel from "../../components/Ui/Notifications";
+import ReferralPanel from "../../components/Ui/ReferralPanel";
 import languageData from "../../lib/lang.config.json";
 import { getLangLabel } from "../../helpers/langLabel";
 import { fetchPassengerTickets } from "../../services/passengerTicketsApi";
@@ -54,6 +55,7 @@ const Tickets = () => {
   const [wallet, setWallet] = useState(false);
   const [walletInitialView, setWalletInitialView] = useState("home");
   const [notifications, setNotifications] = useState(false);
+  const [referral, setReferral] = useState(false);
   const [advertisment, setAdvertisment] = useState(null);
   const [pageNumber, setPageNumber] = useState(0);
   const [reload, setReload] = useState(false);
@@ -70,10 +72,23 @@ const Tickets = () => {
       setChangePassword(false);
       setDeleteAccount(false);
       setWallet(false);
+      setReferral(false);
       setNotifications(true);
       return;
     }
+    if (params.get("panel") === "referral") {
+      setProfile(false);
+      setTicket(false);
+      setLaggues(false);
+      setChangePassword(false);
+      setDeleteAccount(false);
+      setWallet(false);
+      setNotifications(false);
+      setReferral(true);
+      return;
+    }
     if (params.get("panel") !== "wallet") return;
+    setReferral(false);
     setProfile(false);
     setTicket(false);
     setLaggues(false);
@@ -303,6 +318,8 @@ const Tickets = () => {
                 }}
                 notifications={notifications}
                 setNotifications={setNotifications}
+                referral={referral}
+                setReferral={setReferral}
                 ticket={ticket}
                 laggues={laggues}
                 changePassword={changePassword}
@@ -311,6 +328,7 @@ const Tickets = () => {
                 wallet={wallet}
                 profileAdvertisement={profileAdvertisement}
                 onLogoutConfirm={handleLogoutConfirm}
+                userProfileInfo={userProfileInfo}
               />
 
               <div>
@@ -325,8 +343,11 @@ const Tickets = () => {
                 {notifications && token && (
                   <NotificationsPanel token={token} userProfileInfo={userProfileInfo} />
                 )}
+                {referral && token && <ReferralPanel token={token} />}
                 {laggues && <Laggues />}
-                {changePassword && <ChangePassword token={token} />}
+                {changePassword && userProfileInfo?.has_password !== false && (
+                  <ChangePassword token={token} />
+                )}
                 {deleteAccount && <DeleteAccount token={token} userProfileInfo={userProfileInfo} />}
 
                 {ticket && token && userProfileInfo && (

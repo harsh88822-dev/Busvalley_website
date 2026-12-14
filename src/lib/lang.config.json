@@ -733,6 +733,54 @@
     "afr": "Gaan voort met Google",
     "ar": "متابعة مع جوجل"
   },
+  "auth_continue_facebook": {
+    "en": "Continue with Facebook",
+    "fr": "Continuer avec Facebook",
+    "afr": "Gaan voort met Facebook",
+    "ar": "متابعة مع فيسبوك"
+  },
+  "auth_continue_apple": {
+    "en": "Continue with Apple",
+    "fr": "Continuer avec Apple",
+    "afr": "Gaan voort met Apple",
+    "ar": "متابعة مع آبل"
+  },
+  "auth_social_failed": {
+    "en": "Social sign-in failed. Please try again.",
+    "fr": "La connexion sociale a échoué. Veuillez réessayer.",
+    "afr": "Sosiale aanmelding het misluk. Probeer asseblief weer.",
+    "ar": "فشل تسجيل الدخول عبر الحساب الاجتماعي. يرجى المحاولة مرة أخرى."
+  },
+  "auth_email_registered_other_method": {
+    "en": "This email is already registered with another sign-in method. Please use your original method to sign in.",
+    "fr": "Cet e-mail est déjà enregistré avec une autre méthode de connexion. Veuillez utiliser votre méthode d'origine.",
+    "afr": "Hierdie e-pos is reeds met 'n ander aanmeldmetode geregistreer. Gebruik asseblief u oorspronklike metode.",
+    "ar": "هذا البريد الإلكتروني مسجل بالفعل بطريقة تسجيل دخول أخرى. يرجى استخدام الطريقة الأصلية لتسجيل الدخول."
+  },
+  "auth_mobile_required_title": {
+    "en": "Add your mobile number",
+    "fr": "Ajoutez votre numéro de mobile",
+    "afr": "Voeg u selfoonnommer by",
+    "ar": "أضف رقم هاتفك المحمول"
+  },
+  "auth_mobile_required_hint": {
+    "en": "We need your mobile number for booking updates. It must start with 0 and have 11 digits.",
+    "fr": "Nous avons besoin de votre numéro de mobile pour les mises à jour de réservation. Il doit commencer par 0 et comporter 11 chiffres.",
+    "afr": "Ons benodig u selfoonnommer vir besprekingsopdaterings. Dit moet met 0 begin en 11 syfers hê.",
+    "ar": "نحتاج رقم هاتفك المحمول لتحديثات الحجز. يجب أن يبدأ بـ 0 ويتكون من 11 رقمًا."
+  },
+  "auth_mobile_save": {
+    "en": "Save and continue",
+    "fr": "Enregistrer et continuer",
+    "afr": "Stoor en gaan voort",
+    "ar": "حفظ ومتابعة"
+  },
+  "auth_social_config_missing": {
+    "en": "This sign-in option is not available right now.",
+    "fr": "Cette option de connexion n'est pas disponible pour le moment.",
+    "afr": "Hierdie aanmeldopsie is tans nie beskikbaar nie.",
+    "ar": "خيار تسجيل الدخول هذا غير متاح حاليًا."
+  },
   "auth_register_tab": {
     "en": "Register",
     "fr": "S'inscrire",
@@ -1644,6 +1692,172 @@
     "fr": "profile",
     "afr": "profiel",
     "ar": "الملف الشخصي"
+  },
+  "tickets_page_navigation_referral_btn": {
+    "en": "Refer a friend",
+    "fr": "Parrainer un ami",
+    "afr": "Verwys 'n vriend",
+    "ar": "ادعُ صديقًا"
+  },
+  "referral_title": {
+    "en": "Refer a friend",
+    "ar": "ادعُ صديقًا"
+  },
+  "referral_help": {
+    "en": "Share your code. Rewards are added to the wallet after your friend completes their first paid trip.",
+    "ar": "شارك رمزك. تُضاف المكافآت إلى المحفظة بعد أن يكمل صديقك أول رحلة مدفوعة."
+  },
+  "referral_disabled": {
+    "en": "Refer a friend is currently turned off.",
+    "ar": "برنامج الإحالة متوقف حاليًا."
+  },
+  "referral_copy": {
+    "en": "Copy code",
+    "ar": "نسخ الرمز"
+  },
+  "referral_share": {
+    "en": "Share",
+    "ar": "مشاركة"
+  },
+  "referral_code_copied": {
+    "en": "Code copied",
+    "ar": "تم نسخ الرمز"
+  },
+  "referral_copy_failed": {
+    "en": "Could not copy the code",
+    "ar": "تعذر نسخ الرمز"
+  },
+  "referral_share_text": {
+    "en": "Join BusValley with my referral code",
+    "ar": "انضم إلى BusValley برمز الإحالة"
+  },
+  "referral_referrer_amount": {
+    "en": "Referrer reward",
+    "ar": "مكافأة المُحيل"
+  },
+  "referral_friend_amount": {
+    "en": "Friend reward",
+    "ar": "مكافأة الصديق"
+  },
+  "referral_pending": {
+    "en": "Pending",
+    "ar": "قيد الانتظار"
+  },
+  "referral_credited": {
+    "en": "Credited",
+    "ar": "تم الإضافة"
+  },
+  "referral_loading": {
+    "en": "Loading…",
+    "ar": "جارٍ التحميل…"
+  },
+  "referral_load_failed": {
+    "en": "Could not load referral details.",
+    "ar": "تعذر تحميل بيانات الإحالة."
+  },
+  "referral_code_optional": {
+    "en": "Referral code (optional)",
+    "ar": "رمز الإحالة (اختياري)"
+  },
+  "referral_code_help": {
+    "en": "Optional. Enter a friend's code to receive the welcome reward after your first completed trip.",
+    "ar": "اختياري. أدخل رمز صديقك للحصول على مكافأة الترحيب بعد اكتمال أول رحلة."
+  },
+  "referral_code_applied": {
+    "en": "Referral code applied",
+    "ar": "تم تطبيق رمز الإحالة"
+  },
+  "otp_title": {
+    "en": "Verify your mobile number",
+    "ar": "تحقق من رقم هاتفك"
+  },
+  "otp_help": {
+    "en": "Enter the 6-digit code sent to your mobile number.",
+    "ar": "أدخل رمز التحقق المكوّن من 6 أرقام الذي أُرسل إلى رقم هاتفك."
+  },
+  "otp_code": {
+    "en": "Verification code",
+    "ar": "رمز التحقق"
+  },
+  "otp_verify": {
+    "en": "Verify",
+    "ar": "تحقق"
+  },
+  "otp_resend": {
+    "en": "Resend code",
+    "ar": "إعادة إرسال الرمز"
+  },
+  "otp_back": {
+    "en": "Change details",
+    "ar": "تعديل البيانات"
+  },
+  "otp_invalid": {
+    "en": "The verification code is incorrect.",
+    "ar": "رمز التحقق غير صحيح."
+  },
+  "otp_expired": {
+    "en": "The verification code has expired.",
+    "ar": "انتهت صلاحية رمز التحقق."
+  },
+  "otp_wait": {
+    "en": "Please wait before requesting another code.",
+    "ar": "يرجى الانتظار قبل طلب رمز آخر."
+  },
+  "otp_resent": {
+    "en": "A new verification code was sent.",
+    "ar": "تم إرسال رمز تحقق جديد."
+  },
+  "otp_too_many": {
+    "en": "Too many incorrect attempts. Request a new code.",
+    "ar": "محاولات غير صحيحة كثيرة. اطلب رمزاً جديداً."
+  },
+  "otp_missing": {
+    "en": "Verification request was not found.",
+    "ar": "لم يتم العثور على طلب التحقق."
+  },
+  "otp_daily_limit": {
+    "en": "You cannot request a verification code more than 3 times per day.",
+    "ar": "لا يمكنك طلب رمز التحقق أكثر من 3 مرات في اليوم."
+  },
+  "otp_profile_title": {
+    "en": "Confirm the change",
+    "ar": "تأكيد التغيير"
+  },
+  "otp_profile_help": {
+    "en": "Enter the verification code sent to the new email or mobile number.",
+    "ar": "أدخل رمز التحقق الذي أُرسل إلى البريد الإلكتروني أو رقم الهاتف الجديد."
+  },
+  "otp_sent_to": {
+    "en": "Code sent to",
+    "ar": "أُرسل الرمز إلى"
+  },
+  "referral_code_enter": {
+    "en": "Enter referral code",
+    "ar": "أدخل رمز الإحالة"
+  },
+  "referral_history": {
+    "en": "Your referrals",
+    "ar": "إحالاتك"
+  },
+  "referral_empty": {
+    "en": "No referrals yet.",
+    "ar": "لا توجد إحالات بعد."
+  },
+  "referral_as_friend": {
+    "en": "Your welcome reward",
+    "ar": "مكافأة الترحيب الخاصة بك"
+  },
+  "referral_status_pending": {
+    "en": "Pending",
+    "ar": "قيد الانتظار"
+  },
+  "referral_status_qualified": {
+    "en": "Qualified",
+    "ar": "مؤهل"
+  },
+  "referral_status_credited": {
+    "en": "Credited",
+    "ar": "تم الإضافة"
   },
   "tickets_page_navigation_wallet_btn": {
     "en": "Wallet",

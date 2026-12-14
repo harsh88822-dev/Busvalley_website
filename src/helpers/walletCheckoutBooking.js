@@ -259,7 +259,9 @@ export const bookTicketWithWallet = async ({
           bookingInfo: currentBookingInfo,
         }
       );
-      const result = await startReturnLaterPayment(payload, lang);
+      const result = await startReturnLaterPayment(payload, lang, {
+        token,
+      });
       bookingId = extractBookingIdFromPayload(result);
       const sessionCandidates = collectPaymentSessionCandidates(
         result?.sessionId || result?.session_id,

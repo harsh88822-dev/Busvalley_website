@@ -280,9 +280,12 @@ const ChangeTicket = () => {
         if (cancel) return;
         setTrips(list);
         setTripsEmpty(list.length === 0);
-        const current = list.find((trip) => trip.is_current) || list[0];
+        const booked = list.find(
+          (trip) => String(trip.subtrip_id) === String(ticket?.subtrip_id)
+        );
+        const current = booked || list.find((trip) => trip.is_current) || list[0];
         if (!tripField.allowed && current) {
-          setSubtripId(current.is_current ? current.subtrip_id : "");
+          setSubtripId(current.subtrip_id);
         } else if (current && !list.some((trip) => String(trip.subtrip_id) === String(subtripId))) {
           setSubtripId(current.subtrip_id);
         }
@@ -734,7 +737,7 @@ const ChangeTicket = () => {
                         {trip.pickup_time} – {trip.drop_time}
                       </strong>
                       <Muted>
-                        #{trip.trip_id}
+                        #{trip.subtrip_id}
                         {trip.is_current ? ` · ${t("ticket_edit_current_trip", "Current trip")}` : ""}
                         {trip.adult_fair != null ? ` · ${money(trip.adult_fair, currency)}` : ""}
                       </Muted>

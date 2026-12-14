@@ -24,7 +24,37 @@ const UserProfile = ({ token }) => {
     country_id: "",
     city: "",
     address: "",
+    login_email: "",
+    login_mobile: "",
   });
+  const [otpChallenges, setOtpChallenges] = useState([]);
+  const [otpCodes, setOtpCodes] = useState({});
+  const label = (key, fallback) => languageData?.[key]?.[lang] || fallback;
+  const otpApiMessage = (message, fallbackKey, fallback) => {
+    const text = String(message || "");
+    if (text === "The verification code is incorrect.") {
+      return label("otp_invalid", "The verification code is incorrect.");
+    }
+    if (text === "The verification code has expired.") {
+      return label("otp_expired", "The verification code has expired.");
+    }
+    if (text === "Please wait before requesting another code.") {
+      return label("otp_wait", "Please wait before requesting another code.");
+    }
+    if (text === "A new verification code was sent.") {
+      return label("otp_resent", "A new verification code was sent.");
+    }
+    if (text === "Too many incorrect attempts. Request a new code.") {
+      return label("otp_too_many", "Too many incorrect attempts. Request a new code.");
+    }
+    if (text === "Verification request was not found.") {
+      return label("otp_missing", "Verification request was not found.");
+    }
+    if (text === "You cannot request a verification code more than 3 times per day.") {
+      return label("otp_daily_limit", "You cannot request a verification code more than 3 times per day.");
+    }
+    return text || label(fallbackKey, fallback);
+  };
 
   useEffect(() => {
     try {
@@ -82,6 +112,8 @@ const UserProfile = ({ token }) => {
     formData.append("country_id", values?.country_id);
     formData.append("city", values?.city);
     formData.append("address", values?.address);
+    formData.append("login_email", values?.login_email || "");
+    formData.append("login_mobile", values?.login_mobile || "");
 
     try {
       const response = await fetch(
@@ -96,10 +128,18 @@ const UserProfile = ({ token }) => {
       );
 
       const result = await response.json();
+      if (result?.status === "success" && result?.needs_otp) {
+        setOtpChallenges(Array.isArray(result.challenges) ? result.challenges : []);
+        setOtpCodes({});
+        toast.success(label("otp_profile_help", "Enter the verification code sent to the new email or mobile number."));
+        return;
+      }
       if (result?.status === "success") {
+        localStorage.setItem("userProfileInfo", JSON.stringify(values));
         toast.success(languageData?.common_success_message?.[lang] || "Success");
         return;
       }
+      toast.error(otpApiMessage(result?.message || result?.error?.login_email || result?.error?.login_mobile, "otp_invalid", "Could not update profile"));
     } catch (error) {
       console.log("passenger info update error", error);
     }
@@ -147,13 +187,7 @@ const UserProfile = ({ token }) => {
               placeholder={languageData?.profile_placeholder_email?.[lang] || "Email"}
               name="login_email"
               value={values?.login_email || ""}
-              readOnly
-              disabled
-              style={{ 
-                backgroundColor: "#f5f5f5", 
-                cursor: "not-allowed",
-                opacity: 0.7
-              }}
+              onChange={(e) => setvalues({ ...values, login_email: e.target.value })}
             />
           </Address>
 
@@ -165,13 +199,7 @@ const UserProfile = ({ token }) => {
               placeholder={languageData?.profile_placeholder_mobile?.[lang] || "Mobile"}
               name="login_mobile"
               value={values?.login_mobile || ""}
-              readOnly
-              disabled
-              style={{ 
-                backgroundColor: "#f5f5f5", 
-                cursor: "not-allowed",
-                opacity: 0.7
-              }}
+              onChange={(e) => setvalues({ ...values, login_mobile: e.target.value })}
             />
           </Address>
 
@@ -216,6 +244,103 @@ const UserProfile = ({ token }) => {
               }))}
             />
           </Country>
+          {otpChallenges.length > 0 && (
+            <Address>
+              <label>{label("otp_profile_title", "Confirm the change")}</label>
+              <p>{label("otp_profile_help", "Enter the verification code sent to the new email or mobile number.")}</p>
+              {otpChallenges.map((challenge) => (
+                <div key={challenge.otp_token} style={{ marginBottom: 12 }}>
+                  <p>
+                    {label("otp_sent_to", "Code sent to")} {challenge.destination_masked}
+                  </p>
+                  <TextField
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    placeholder={label("otp_code", "Verification code")}
+                    value={otpCodes[challenge.otp_token] || ""}
+                    onChange={(e) =>
+                      setOtpCodes((prev) => ({
+                        ...prev,
+                        [challenge.otp_token]: e.target.value.replace(/\D/g, "").slice(0, 6),
+                      }))
+                    }
+                  />
+                  <UpdatedButton
+                    type="button"
+                    btnbgcolor={webSettingData?.buttoncolor}
+                    btnbghvcolor={webSettingData?.buttoncolorhover}
+                    btntextcolor={webSettingData?.buttontextcolor}
+                    onClick={async () => {
+                      const response = await fetch(
+                        `${process.env.REACT_APP_API_MODULE_DOMAIN}/passangers/profile/verify`,
+                        {
+                          method: "POST",
+                          headers: {
+                            Authorization: `Bearer ${token}`,
+                            "Content-Type": "application/json",
+                            Accept: "application/json",
+                          },
+                          body: JSON.stringify({
+                            otp_token: challenge.otp_token,
+                            otp: otpCodes[challenge.otp_token] || "",
+                          }),
+                        }
+                      );
+                      const result = await response.json();
+                      if (result?.status === "success") {
+                        const next = otpChallenges.filter((item) => item.otp_token !== challenge.otp_token);
+                        setOtpChallenges(next);
+                        if (result?.data) {
+                          const updated = {
+                            ...values,
+                            login_email: result.data.login_email || values.login_email,
+                            login_mobile: result.data.login_mobile || values.login_mobile,
+                          };
+                          setvalues(updated);
+                          localStorage.setItem("userProfileInfo", JSON.stringify(updated));
+                        }
+                        toast.success(languageData?.common_success_message?.[lang] || "Success");
+                        return;
+                      }
+                      toast.error(otpApiMessage(result?.message, "otp_invalid", "The verification code is incorrect."));
+                    }}
+                  >
+                    {label("otp_verify", "Verify")}
+                  </UpdatedButton>
+                  <UpdatedButton
+                    type="button"
+                    btnbgcolor={webSettingData?.buttoncolor}
+                    btnbghvcolor={webSettingData?.buttoncolorhover}
+                    btntextcolor={webSettingData?.buttontextcolor}
+                    onClick={async () => {
+                      const response = await fetch(
+                        `${process.env.REACT_APP_API_MODULE_DOMAIN}/passangers/profile/resend`,
+                        {
+                          method: "POST",
+                          headers: {
+                            Authorization: `Bearer ${token}`,
+                            "Content-Type": "application/json",
+                            Accept: "application/json",
+                          },
+                          body: JSON.stringify({ otp_token: challenge.otp_token }),
+                        }
+                      );
+                      const result = await response.json();
+                      if (result?.status === "success") {
+                        toast.success(otpApiMessage(result?.message, "otp_resent", "A new verification code was sent."));
+                        return;
+                      }
+                      toast.error(otpApiMessage(result?.message, "otp_resend", "Resend code"));
+                    }}
+                  >
+                    {label("otp_resend", "Resend code")}
+                  </UpdatedButton>
+                </div>
+              ))}
+            </Address>
+          )}
+
           <UpdatedButton
             btnbgcolor={webSettingData?.buttoncolor}
             btnbghvcolor={webSettingData?.buttoncolorhover}

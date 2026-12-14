@@ -577,17 +577,19 @@ const BusSeat = ({ tripData, onPickstandSeatCountChange }) => {
         if (departureCompanyId && returnCompanyId && String(departureCompanyId) === String(returnCompanyId)) {
           // Get roundTripDiscount from the return trip's tripData (from triplist API response)
           const roundTripDiscountValue = tripData?.roundTripDiscount || tripData?.round_trip_discount;
+          const roundTripDiscountPercent = Number(roundTripDiscountValue);
 
-          if (roundTripDiscountValue) {
+          // API sends 0 when Online round-trip discount is Off for this trip/sub-trip.
+          if (Number.isFinite(roundTripDiscountPercent) && roundTripDiscountPercent > 0) {
             roundTripDiscount = {
               status: "success",
-              discount: String(roundTripDiscountValue),
+              discount: String(roundTripDiscountPercent),
               discount_type: "2", // Always percentage for round trip discount
               source: "round_trip",
             };
             localStorage.setItem("discount", JSON.stringify(roundTripDiscount));
             console.log("Round trip discount applied from tripData:", roundTripDiscount);
-            console.log("Round trip discount value from API:", roundTripDiscountValue);
+            console.log("Round trip discount value from API:", roundTripDiscountPercent);
 
             // Dispatch custom event to notify FareSummery component
             window.dispatchEvent(new Event("discountUpdated"));
@@ -596,7 +598,7 @@ const BusSeat = ({ tripData, onPickstandSeatCountChange }) => {
               (
                 languageData?.booking_round_trip_discount_applied?.[webSettingData?.language || "en"] ||
                 "Round trip discount of {discount}% applied for same company booking!"
-              ).replace("{discount}", roundTripDiscountValue)
+              ).replace("{discount}", roundTripDiscountPercent)
             );
           } else {
             console.log("No roundTripDiscount found in return trip's tripData");
@@ -1074,6 +1076,18 @@ const BusSeat = ({ tripData, onPickstandSeatCountChange }) => {
             bookingInfo.returnDateLater = true;
             bookingInfo.tripType = RETURN_LATER_TRIP_TYPE;
             bookingInfo.returnLaterDays = settings.return_date_later_days;
+            // Percent only for pay payload (never quote money as roundTripDiscount).
+            // 0 means Online discount is Off for this trip — do not send a fake %.
+            const tripRtPercent = Number(
+              tripData?.roundTripDiscount ?? tripData?.round_trip_discount
+            );
+            if (Number.isFinite(tripRtPercent) && tripRtPercent > 0) {
+              bookingInfo.roundTripDiscount = tripRtPercent;
+              bookingInfo.round_trip_discount = tripRtPercent;
+            } else {
+              delete bookingInfo.roundTripDiscount;
+              delete bookingInfo.round_trip_discount;
+            }
           } catch (settingsError) {
             toast.error(
               settingsError?.message ||

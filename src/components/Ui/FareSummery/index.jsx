@@ -531,24 +531,26 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
                     )}
                   </div>
                 </PriceItem>
-                <PriceItem
-                  isRTL={isRTL}
-                  style={{ fontSize: "12px", padding: "2px 0" }}
-                >
-                  <div>
-                    {getFareLabel(
-                      "return_later_roundtrip_discount",
-                      "Round-trip discount"
-                    )}
-                  </div>
-                  <div>
-                    -
-                    {formatReturnLaterMoney(
-                      returnLaterQuote.roundtrip_discount,
-                      currencyCode
-                    )}
-                  </div>
-                </PriceItem>
+                {Number(returnLaterQuote.roundtrip_discount) > 0 ? (
+                  <PriceItem
+                    isRTL={isRTL}
+                    style={{ fontSize: "12px", padding: "2px 0" }}
+                  >
+                    <div>
+                      {getFareLabel(
+                        "return_later_roundtrip_discount",
+                        "Round-trip discount"
+                      )}
+                    </div>
+                    <div>
+                      -
+                      {formatReturnLaterMoney(
+                        returnLaterQuote.roundtrip_discount,
+                        currencyCode
+                      )}
+                    </div>
+                  </PriceItem>
+                ) : null}
                 {returnLaterQuote.valid_until ? (
                   <div
                     style={{
@@ -747,21 +749,25 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
         </strong>
       </SubTotalAmount>
 
-      <Discount isRTL={isRTL}>
-        <div>
-          {getFareLabel("side_bar_total_discount", "Discount")}
-        </div>
-        <strong>
-          {`${currencyCode} `}
-          {(() => {
-            const fare = resolveBookingCheckoutDiscount(
-              bookingInfo,
-              normalizeDiscountRecord(discount) || discount
-            );
-            return (fare.roundTripAmount + fare.couponAmount).toFixed(2);
-          })()}
-        </strong>
-      </Discount>
+      {(() => {
+        const fare = resolveBookingCheckoutDiscount(
+          bookingInfo,
+          normalizeDiscountRecord(discount) || discount
+        );
+        const totalDiscount = fare.roundTripAmount + fare.couponAmount;
+        if (!(totalDiscount > 0)) return null;
+        return (
+          <Discount isRTL={isRTL}>
+            <div>
+              {getFareLabel("side_bar_total_discount", "Discount")}
+            </div>
+            <strong>
+              {`${currencyCode} `}
+              {totalDiscount.toFixed(2)}
+            </strong>
+          </Discount>
+        );
+      })()}
 
       <TotalAmount isRTL={isRTL}>
         <div>

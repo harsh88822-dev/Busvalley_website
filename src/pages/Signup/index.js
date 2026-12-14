@@ -12,6 +12,9 @@ import Layout from "../../bootstrap/Layout";
 import TextField from "../../bootstrap/TextField/index.jsx";
 import Input from "../../components/Ui/Input/index.jsx";
 import ThemeSelect from "../../components/Ui/ThemeSelect";
+import SocialAuthButtons from "../../components/Ui/SocialAuthButtons";
+import { completeSocialSession } from "../../helpers/socialAuth";
+import { getReferralDeviceId, readReferralQuery } from "../../helpers/referralDevice";
 import { useRTLContext } from "../../components/RTLProvider";
 import languageData from "../../lib/lang.config.json";
 import {
@@ -92,6 +95,7 @@ const emptyValues = () => ({
   country_id: "",
   mobile_country_code: "",
   terms_and_condition: false,
+  referral_code: "",
 });
 
 export const Signup = () => {
@@ -109,14 +113,50 @@ export const Signup = () => {
   const [lookupProfile, setLookupProfile] = useState(null);
   const [lookupMessage, setLookupMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [otpToken, setOtpToken] = useState("");
+  const [otpCode, setOtpCode] = useState("");
+  const [otpMasked, setOtpMasked] = useState("");
   const lookupSeq = useRef(0);
   const exceptThisSymbols = ["e", "E", "+", "-", "."];
   const history = useHistory();
   const location = useLocation();
 
+  useEffect(() => {
+    const ref = readReferralQuery();
+    if (ref) {
+      setValues((prev) => ({ ...prev, referral_code: String(ref).toUpperCase() }));
+    }
+  }, []);
+
   const lang = webSettingData?.language || "en";
   const label = (key, fallback) =>
     languageData?.[key]?.[lang] || fallback;
+
+  const otpApiMessage = (message, fallbackKey, fallback) => {
+    const text = String(message || "");
+    if (text === "The verification code is incorrect.") {
+      return label("otp_invalid", "The verification code is incorrect.");
+    }
+    if (text === "The verification code has expired.") {
+      return label("otp_expired", "The verification code has expired.");
+    }
+    if (text === "Please wait before requesting another code.") {
+      return label("otp_wait", "Please wait before requesting another code.");
+    }
+    if (text === "A new verification code was sent.") {
+      return label("otp_resent", "A new verification code was sent.");
+    }
+    if (text === "Too many incorrect attempts. Request a new code.") {
+      return label("otp_too_many", "Too many incorrect attempts. Request a new code.");
+    }
+    if (text === "Verification request was not found.") {
+      return label("otp_missing", "Verification request was not found.");
+    }
+    if (text === "You cannot request a verification code more than 3 times per day.") {
+      return label("otp_daily_limit", "You cannot request a verification code more than 3 times per day.");
+    }
+    return text || label(fallbackKey, fallback);
+  };
 
   const setFieldError = (name, message) => {
     setFieldErrors((prev) => ({ ...prev, [name]: message }));
@@ -595,6 +635,10 @@ export const Signup = () => {
     formData.append("id_type", values?.id_type);
     formData.append("id_number", values?.id_number);
     formData.append("country_id", values?.country_id);
+    if (String(values?.referral_code || "").trim()) {
+      formData.append("referral_code", String(values.referral_code).trim());
+    }
+    formData.append("device_id", getReferralDeviceId());
 
     try {
       const response = await fetch(
@@ -607,7 +651,12 @@ export const Signup = () => {
 
       const result = await response.json();
 
-      if (result?.status === "success") {
+      if (result?.status === "success" && result?.needs_otp) {
+        setOtpToken(result.otp_token || "");
+        setOtpMasked(result.destination_masked || values?.phone || "");
+        setOtpCode("");
+        toast.success(label("otp_help", "Enter the 6-digit code sent to your mobile number."));
+      } else if (result?.status === "success") {
         toast.success(result?.status);
         setValues(emptyValues());
         history.push("/login");
@@ -617,7 +666,7 @@ export const Signup = () => {
         toast.error(result?.error?.password);
         toast.error(result?.error?.repassword);
         toast.error(result?.error?.id_number);
-        toast.error(result?.message);
+        toast.error(otpApiMessage(result?.message, "otp_invalid", "Could not send the verification code."));
       }
     } catch (error) {
       console.log("error", error);
@@ -626,8 +675,68 @@ export const Signup = () => {
     }
   };
 
+  const verifySignupOtp = async () => {
+    if (String(otpCode).trim().length !== 6) {
+      toast.error(label("otp_invalid", "The verification code is incorrect."));
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_API_MODULE_DOMAIN}/passangers/signup/verify`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ otp_token: otpToken, otp: String(otpCode).trim() }),
+        }
+      );
+      const result = await response.json();
+      if (result?.status === "success") {
+        toast.success(result?.data || result?.status);
+        setOtpToken("");
+        setOtpCode("");
+        setValues(emptyValues());
+        history.push("/login");
+        return;
+      }
+      toast.error(otpApiMessage(result?.message, "otp_invalid", "The verification code is incorrect."));
+    } catch (error) {
+      toast.error(label("otp_invalid", "The verification code is incorrect."));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const resendSignupOtp = async () => {
+    setSubmitting(true);
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_API_MODULE_DOMAIN}/passangers/signup/resend`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ otp_token: otpToken }),
+        }
+      );
+      const result = await response.json();
+      if (result?.status === "success") {
+        toast.success(otpApiMessage(result?.message, "otp_resent", "A new verification code was sent."));
+        return;
+      }
+      toast.error(otpApiMessage(result?.message, "otp_invalid", "The verification code is incorrect."));
+    } catch (error) {
+      toast.error(label("otp_resend", "Resend code"));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (otpToken) {
+      await verifySignupOtp();
+      return;
+    }
 
     if (lookupState === LOOKUP.CHECKING || lookupState === LOOKUP.IDLE) {
       toast.error(
@@ -655,6 +764,12 @@ export const Signup = () => {
     }
 
     await handleNewSignupSubmit();
+  };
+
+  const handleSocialSuccess = async (result) => {
+    if (!result?.token) return;
+    await completeSocialSession(result.token);
+    window.location.href = "/tickets";
   };
 
   const handleEmailBlur = async () => {
@@ -737,11 +852,65 @@ export const Signup = () => {
                     {languageData?.sign_up_page_title?.[lang]}
                   </FormHeader>
                   <SubHeader>
-                    {label(
-                      "signup_mobile_first_subtitle",
-                      "Enter your mobile number first. We will check if you already have booking details."
-                    )}
+                    {otpToken
+                      ? label("otp_help", "Enter the 6-digit code sent to your mobile number.")
+                      : label(
+                          "signup_mobile_first_subtitle",
+                          "Enter your mobile number first. We will check if you already have booking details."
+                        )}
                   </SubHeader>
+
+                  {otpToken ? (
+                    <>
+                      <FormHeader>{label("otp_title", "Verify your mobile number")}</FormHeader>
+                      <LookupHint>
+                        {label("otp_sent_to", "Code sent to")} {otpMasked}
+                      </LookupHint>
+                      <InputField>
+                        <label htmlFor="signup-otp-code">{label("otp_code", "Verification code")}</label>
+                        <TextField
+                          id="signup-otp-code"
+                          type="text"
+                          inputMode="numeric"
+                          autoComplete="one-time-code"
+                          maxLength={6}
+                          value={otpCode}
+                          placeholder={label("otp_code", "Verification code")}
+                          onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                        />
+                      </InputField>
+                      <InputField>
+                        <SignupButton
+                          type="button"
+                          btntextcolor={webSettingData?.buttontextcolor || "white"}
+                          disabled={submitting}
+                          onClick={verifySignupOtp}
+                        >
+                          {label("otp_verify", "Verify")}
+                        </SignupButton>
+                      </InputField>
+                      <InputField>
+                        <SignupButton
+                          type="button"
+                          btntextcolor={webSettingData?.buttontextcolor || "white"}
+                          disabled={submitting}
+                          onClick={resendSignupOtp}
+                        >
+                          {label("otp_resend", "Resend code")}
+                        </SignupButton>
+                      </InputField>
+                      <LookupHint
+                        style={{ cursor: "pointer" }}
+                        onClick={() => {
+                          setOtpToken("");
+                          setOtpCode("");
+                        }}
+                      >
+                        {label("otp_back", "Change details")}
+                      </LookupHint>
+                    </>
+                  ) : (
+                    <>
 
                   <InputField>
                     <label htmlFor="signup-phone">
@@ -1023,6 +1192,40 @@ export const Signup = () => {
                     </PasswordWrapper>
                   )}
 
+                  {showProfileFields && !showClaimFields && (
+                    <InputField>
+                      <label htmlFor="signup-referral-code">
+                        {label("referral_code_optional", "Referral code (optional)")}
+                      </label>
+                      <TextField
+                        id="signup-referral-code"
+                        type="text"
+                        name="referral_code"
+                        value={values.referral_code || ""}
+                        placeholder={label("referral_code_enter", "Enter referral code")}
+                        autoCapitalize="characters"
+                        autoComplete="off"
+                        dir="ltr"
+                        maxLength={16}
+                        style={{ textTransform: "uppercase" }}
+                        onChange={(e) =>
+                          setValues((prev) => ({
+                            ...prev,
+                            referral_code: e.target.value.toUpperCase(),
+                          }))
+                        }
+                      />
+                      <LookupHint>
+                        {values.referral_code
+                          ? label("referral_code_applied", "Referral code applied")
+                          : label(
+                              "referral_code_help",
+                              "Optional. Enter a friend's code to receive the welcome reward after your first completed trip."
+                            )}
+                      </LookupHint>
+                    </InputField>
+                  )}
+
                   {showTerms && (
                     <Extra>
                       <CheckBox>
@@ -1071,6 +1274,28 @@ export const Signup = () => {
                             : languageData?.sign_up_page_submit_button?.[lang]}
                       </SignupButton>
                     </InputField>
+                  )}
+
+                  <SocialAuthButtons
+                    lang={lang}
+                    languageData={languageData}
+                    themeColor={themeColor}
+                    buttonTextColor={webSettingData?.buttontextcolor || "white"}
+                    isRTL={isRTL}
+                    disabled={submitting}
+                    referralCode={values.referral_code || ""}
+                    showReferralField={
+                      !(showProfileFields && !showClaimFields) &&
+                      lookupState !== LOOKUP.REGISTERED
+                    }
+                    referralFieldLabeled={false}
+                    onReferralChange={(code) =>
+                      setValues((prev) => ({ ...prev, referral_code: code }))
+                    }
+                    onSuccess={handleSocialSuccess}
+                  />
+
+                    </>
                   )}
 
                   <SignupFooter>

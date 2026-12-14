@@ -33,6 +33,8 @@ export const PUBLIC_AUTH_PATHS = [
   "/passangers/claim",
   "/passangers/mobile/lookup",
   "/passangers/mobile",
+  "/passangers/auth/social",
+  "/passangers/auth/social/mobile",
   "/website/emails/check/email/pass",
   "/website/emails/reset/pass",
 ];

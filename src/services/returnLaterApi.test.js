@@ -1,5 +1,6 @@
 import {
   classifyReturnLaterError,
+  isWalletPayMethodValue,
   toNumber,
 } from "./returnLaterApi.js";
 import {
@@ -19,6 +20,13 @@ describe("returnLater helpers", () => {
     expect(classifyReturnLaterError({ status: 402 })).toBe("payment_required");
     expect(classifyReturnLaterError({ status: 409 })).toBe("conflict");
     expect(classifyReturnLaterError({ status: 422 })).toBe("validation");
+  });
+
+  test("isWalletPayMethodValue detects wallet id and label", () => {
+    expect(isWalletPayMethodValue("wallet")).toBe(true);
+    expect(isWalletPayMethodValue("8")).toBe(true);
+    expect(isWalletPayMethodValue("geidea")).toBe(false);
+    expect(isWalletPayMethodValue("6")).toBe(false);
   });
 
   test("return date must be after outbound and on/before valid_until", () => {

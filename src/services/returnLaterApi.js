@@ -69,6 +69,19 @@ const fail = (response, body) => {
   return error;
 };
 
+/** True when pay_method is the passenger wallet (id or "wallet"). */
+export const isWalletPayMethodValue = (payMethod) => {
+  const raw = String(payMethod ?? "")
+    .trim()
+    .toLowerCase();
+  if (!raw) return false;
+  if (raw === "wallet") return true;
+  const envId = String(
+    process.env.REACT_APP_WALLET_PAY_METHOD_ID || "8"
+  ).trim();
+  return Boolean(envId) && raw === envId.toLowerCase();
+};
+
 async function request({
   url,
   method = "GET",
@@ -79,8 +92,11 @@ async function request({
 }) {
   const headers = {
     ...authHeaders(token, language, method !== "GET" && body != null),
-    ...(useGeideaAuth ? geideaBasicAuth() : {}),
   };
+  // Geidea Basic must not overwrite passenger Bearer — wallet debit needs JWT.
+  if (useGeideaAuth && !headers.Authorization) {
+    Object.assign(headers, geideaBasicAuth());
+  }
 
   const response = await fetch(url, {
     method,
@@ -165,38 +181,79 @@ export async function quoteReturnLaterCheckout(payload, language) {
   return unwrap(data);
 }
 
-/** POST /tickets/return-later/payment-process */
-export async function startReturnLaterPayment(payload, language) {
+/**
+ * POST /tickets/return-later/payment-process
+ * Card/Geidea: Basic auth. Wallet: passenger Bearer JWT (required by API).
+ */
+export async function startReturnLaterPayment(payload, language, options = {}) {
+  const walletPay = isWalletPayMethodValue(payload?.pay_method);
+  const token =
+    options.token ||
+    (walletPay
+      ? typeof localStorage !== "undefined"
+        ? localStorage.getItem("token") || ""
+        : ""
+      : "");
+  if (walletPay && !token) {
+    throw fail(
+      { status: 401 },
+      {
+        message: "Please log in to pay with your wallet.",
+        status: "fail",
+        response: 401,
+        data: null,
+      }
+    );
+  }
   const data = await request({
     url: `${apiBase()}/tickets/return-later/payment-process`,
     method: "POST",
     body: payload,
     language,
-    useGeideaAuth: true,
+    token: token || undefined,
+    useGeideaAuth: !walletPay,
   });
   return unwrap(data);
 }
 
 /** POST /tickets/return-later/upgrade-payment-process */
-export async function startReturnLaterUpgradePayment(payload, language) {
+export async function startReturnLaterUpgradePayment(payload, language, options = {}) {
+  const walletPay = isWalletPayMethodValue(payload?.pay_method);
+  const token =
+    options.token ||
+    (walletPay
+      ? typeof localStorage !== "undefined"
+        ? localStorage.getItem("token") || ""
+        : ""
+      : "");
   const data = await request({
     url: `${apiBase()}/tickets/return-later/upgrade-payment-process`,
     method: "POST",
     body: payload,
     language,
-    useGeideaAuth: true,
+    token: token || undefined,
+    useGeideaAuth: !walletPay,
   });
   return unwrap(data);
 }
 
 /** POST /tickets/return-later/modify-payment-process */
-export async function startReturnLaterModifyPayment(payload, language) {
+export async function startReturnLaterModifyPayment(payload, language, options = {}) {
+  const walletPay = isWalletPayMethodValue(payload?.pay_method);
+  const token =
+    options.token ||
+    (walletPay
+      ? typeof localStorage !== "undefined"
+        ? localStorage.getItem("token") || ""
+        : ""
+      : "");
   const data = await request({
     url: `${apiBase()}/tickets/return-later/modify-payment-process`,
     method: "POST",
     body: payload,
     language,
-    useGeideaAuth: true,
+    token: token || undefined,
+    useGeideaAuth: !walletPay,
   });
   return unwrap(data);
 }

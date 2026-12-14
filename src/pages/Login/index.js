@@ -15,6 +15,8 @@ import TextField from "../../bootstrap/TextField/index.jsx";
 import { useRTLContext } from "../../components/RTLProvider";
 import languageData from "../../lib/lang.config.json";
 import { fetchPassengerInfo } from "../../helpers/safeAuthFetch";
+import { completeSocialSession } from "../../helpers/socialAuth";
+import SocialAuthButtons from "../../components/Ui/SocialAuthButtons";
 import { notifyAuthChanged, syncPushIfPermitted } from "../../services/pushNotifications";
 import {
   AuthSplitWrapper,
@@ -147,6 +149,16 @@ export const Login = () => {
     }
   };
 
+  const handleSocialSuccess = async (result) => {
+    if (!result?.token) return;
+    await completeSocialSession(result.token);
+    if (location.state?.update === true) {
+      history.goBack();
+    } else {
+      window.location.href = "/tickets";
+    }
+  };
+
   const handlePassord = () => {
     setPasswordType((prevState) => !prevState);
   };
@@ -266,6 +278,15 @@ export const Login = () => {
                 {languageData?.login_page_submit_button?.[lang]}
               </SubmitButton>
             </Form>
+
+            <SocialAuthButtons
+              lang={lang}
+              languageData={languageData}
+              themeColor={themeColor}
+              buttonTextColor={webSettingData?.buttontextcolor || "white"}
+              isRTL={isRTL}
+              onSuccess={handleSocialSuccess}
+            />
 
             <SignupPrompt>
               {languageData?.login_page_question_text?.[lang]}

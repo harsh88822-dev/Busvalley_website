@@ -945,6 +945,19 @@ const Checkout = () => {
   };
 
   const startWalletPayment = async () => {
+    // Always re-read JWT — checkout token state can lag after login.
+    const authToken = localStorage.getItem("token") || "";
+    if (!authToken) {
+      toast.error(
+        languageData?.wallet_checkout_login_required?.[getLang()] ||
+          "Please log in to pay with wallet."
+      );
+      return;
+    }
+    if (authToken !== token) {
+      setToken(authToken);
+    }
+
     // Fresh balance + paymethods check — never silently debit a frozen wallet.
     const { balance: liveBalance, payMethod: livePayMethod } =
       await loadWalletCheckoutOptions();
@@ -953,7 +966,7 @@ const Checkout = () => {
       !isWalletPayable(liveBalance, checkoutFareAmount)
     ) {
       const reason = getWalletCheckoutBlockReason({
-        token: localStorage.getItem("token") || token,
+        token: authToken || token,
         walletBalance: liveBalance,
         fare: checkoutFareAmount,
         walletPayMethodId:
