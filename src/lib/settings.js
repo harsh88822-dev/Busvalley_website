@@ -1,5 +1,16 @@
 import nextIcon from "../assets/images/next.svg";
 import { NextArrow, PrevArrow } from "../components/Ui/Arrow";
+import languageData from "./lang.config.json";
+
+const carouselArrowAlt = () => {
+  let lang = "en";
+  try {
+    lang = localStorage.getItem("lang") || "en";
+  } catch (error) {
+    lang = "en";
+  }
+  return languageData?.carousel_arrow_alt?.[lang] || "Arrow";
+};
 
 export const tripSettings = {
   lazyLoad: true,
@@ -11,8 +22,8 @@ export const tripSettings = {
   initialSlide: 0,
   slidesToScroll: 1,
   arrow: true,
-  nextArrow: <NextArrow img={nextIcon} alt="Arrow icon" />,
-  prevArrow: <PrevArrow img={nextIcon} alt="Arrow icon" />,
+  nextArrow: <NextArrow img={nextIcon} alt={carouselArrowAlt()} />,
+  prevArrow: <PrevArrow img={nextIcon} alt={carouselArrowAlt()} />,
 
   responsive: [
     {

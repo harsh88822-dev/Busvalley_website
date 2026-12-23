@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { busType } from "../../../../helpers.js";
+import { busType, localizedTripLabel } from "../../../../helpers.js";
 import languageData from "../../../../lib/lang.config.json";
 import { useRTLContext } from "../../../../components/RTLProvider";
 import BookingPolicies from "../../BookingPolicies";
@@ -9,6 +9,10 @@ import BusSeat from "../../BusSeat/index.jsx";
 import Reviews from "../../Reviews/index.jsx";
 import { FaShieldAlt, FaMapMarkerAlt, FaStar, FaCamera, FaCommentAlt, FaSuitcaseRolling } from "react-icons/fa";
 import { getTripListingFare } from "../../../../helpers/seatPricing.js";
+import {
+  buildRoundTripDiscountTripLine,
+  isRoundTripSearchType,
+} from "../../../../helpers/roundTripDiscountNotice.js";
 import {
   hasLuggageService,
   getDisplayTripSeatCount,
@@ -26,6 +30,7 @@ import {
   PriceContainer,
   CurrentPrice,
   OriginalPrice,
+  RoundTripSaving,
   SubRow,
   DurationText,
   SeatsText,
@@ -47,7 +52,9 @@ import {
 } from "./MobileBusName.styles.js";
 
 const MobileBusName = ({ tripData, fleet }) => {
-  const { webSettingData } = useSelector((state) => state.busLists);
+  const { webSettingData, searchInfoStore } = useSelector(
+    (state) => state.busLists
+  );
   const strings = languageData;
   const lang = webSettingData?.language || "en";
   const { isRTL } = useRTLContext();
@@ -147,6 +154,20 @@ const MobileBusName = ({ tripData, fleet }) => {
               <CurrentPrice>
                 {strings?.currency_code_display?.[lang] || webSettingData?.currency_symbol || "EGP"}{getTripListingFare(tripData)}
               </CurrentPrice>
+              {isRoundTripSearchType(searchInfoStore?.tripType) ? (
+                (() => {
+                  const line = buildRoundTripDiscountTripLine({
+                    trip: tripData,
+                    lang,
+                    languageData: strings,
+                    currency:
+                      strings?.currency_code_display?.[lang] ||
+                      webSettingData?.currency_code ||
+                      "EGP",
+                  });
+                  return line ? <RoundTripSaving>{line}</RoundTripSaving> : null;
+                })()
+              ) : null}
             </PriceContainer>
           </TopRow>
 
@@ -171,7 +192,7 @@ const MobileBusName = ({ tripData, fleet }) => {
                 {tripData?.companyName} <FaMapMarkerAlt />
               </OperatorName>
               <StyledBusType>
-                {tripData.trip_bus_types}
+                {localizedTripLabel(tripData.trip_bus_types, lang)}
               </StyledBusType>
             </OperatorContainer>
 

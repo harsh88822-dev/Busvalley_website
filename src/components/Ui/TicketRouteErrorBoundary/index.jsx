@@ -1,4 +1,16 @@
 import React from "react";
+import languageData from "../../../lib/lang.config.json";
+
+const readLang = () => {
+  try {
+    return localStorage.getItem("lang") || "en";
+  } catch (error) {
+    return "en";
+  }
+};
+
+const label = (key, fallback) =>
+  languageData?.[key]?.[readLang()] || fallback;
 
 class TicketRouteErrorBoundary extends React.Component {
   constructor(props) {
@@ -29,10 +41,14 @@ class TicketRouteErrorBoundary extends React.Component {
             gap: 16,
           }}
         >
-          <h2 style={{ margin: 0, fontSize: 20 }}>Unable to display your ticket</h2>
+          <h2 style={{ margin: 0, fontSize: 20 }}>
+            {label("ticket_error_title", "Unable to display your ticket")}
+          </h2>
           <p style={{ margin: 0, color: "#64748b", maxWidth: 420 }}>
-            Your booking was saved. Please refresh or open Print Ticket and enter
-            your booking ID.
+            {label(
+              "ticket_error_body",
+              "Your booking was saved. Please refresh or open Print Ticket and enter your booking ID."
+            )}
           </p>
           <button
             type="button"
@@ -46,7 +62,7 @@ class TicketRouteErrorBoundary extends React.Component {
               cursor: "pointer",
             }}
           >
-            Refresh page
+            {label("ticket_error_refresh", "Refresh page")}
           </button>
         </div>
       );

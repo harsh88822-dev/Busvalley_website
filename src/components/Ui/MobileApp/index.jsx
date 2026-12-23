@@ -45,20 +45,30 @@ const MobileApp = memo(({ appData: propAppData }) => {
       <Container>
         <MobileWrapper>
           <LeftSide>
-            <Photo img={resolveAssetUrl(appData?.image)} alt="Mobile App" />
+            <Photo
+              img={resolveAssetUrl(appData?.image)}
+              alt={
+                languageData?.mobile_app_image_alt?.[webSettingData?.language] ||
+                "Mobile App"
+              }
+            />
           </LeftSide>
           <RightSide>
             <Header>
-              {appData?.title ||
-                languageData?.mobile_app_section_title[
-                webSettingData?.language
-                ]}
+              {(webSettingData?.language || "en") === "en"
+                ? appData?.title ||
+                  languageData?.mobile_app_section_title?.en
+                : languageData?.mobile_app_section_title?.[
+                    webSettingData?.language
+                  ] || appData?.title}
             </Header>
             <Details>
-              {appData?.sub_title ||
-                languageData?.mobile_app_section_subtitle[
-                webSettingData?.language
-                ]}
+              {(webSettingData?.language || "en") === "en"
+                ? appData?.sub_title ||
+                  languageData?.mobile_app_section_subtitle?.en
+                : languageData?.mobile_app_section_subtitle?.[
+                    webSettingData?.language
+                  ] || appData?.sub_title}
             </Details>
             <SocialMedia>
               {appData?.button_one_status == 0 ? (
@@ -70,7 +80,14 @@ const MobileApp = memo(({ appData: propAppData }) => {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <SocialMediaImage img={apple} alt="apple" />
+                    <SocialMediaImage
+                      img={apple}
+                      alt={
+                        languageData?.footer_app_store_alt?.[
+                          webSettingData?.language
+                        ] || "Download on App Store"
+                      }
+                    />
                   </a>
                 </>
               )}
@@ -83,7 +100,14 @@ const MobileApp = memo(({ appData: propAppData }) => {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <SocialMediaImage img={android} alt="android" />
+                    <SocialMediaImage
+                      img={android}
+                      alt={
+                        languageData?.footer_google_play_alt?.[
+                          webSettingData?.language
+                        ] || "Get it on Google Play"
+                      }
+                    />
                   </a>
                 </>
               )}

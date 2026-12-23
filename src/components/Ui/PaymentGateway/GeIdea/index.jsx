@@ -276,7 +276,7 @@ const Geidea = ({
           );
         } else {
           toast.error(
-            `Error initiating payment: ${
+            `${languageData?.payment_initiate_error?.[lang] || "Error initiating payment"}: ${
               error.response?.data?.message || error.message
             }`
           );
@@ -378,14 +378,14 @@ const Geidea = ({
             cursor: "pointer",
             zIndex: 2,
           }}
-          aria-label="Close"
+          aria-label={languageData?.common_close?.[lang] || "Close"}
         >
           ×
         </button>
         <iframe
           ref={iframeRef}
           src={paymentUrl}
-          title="Geidea Payment"
+          title={languageData?.payment_geidea_title?.[lang] || "Geidea Payment"}
           style={{
             width: "100%",
             height: 600,

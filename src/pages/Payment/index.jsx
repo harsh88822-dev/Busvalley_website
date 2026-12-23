@@ -615,7 +615,9 @@ const Payment = () => {
       data?.message ||
       languageData?.payment_failed_generic_message?.[getLang()] ||
       "Payment failed. Please try again.";
-    toast.error(`Payment failed: ${errorMessage}`);
+    toast.error(
+      `${languageData?.payment_failed_prefix?.[getLang()] || "Payment failed"}: ${errorMessage}`
+    );
   }, [webSettingData?.language]);
 
   const onCancel = useCallback((data) => {
@@ -691,8 +693,11 @@ const Payment = () => {
 
   return (
     <Layout
-      title="Payment"
-      description="This is payment page"
+      title={languageData?.payment_page_title?.[getLang()] || "Payment"}
+      description={
+        languageData?.seo_payment_description?.[getLang()] ||
+        "Pay securely to confirm your bus ticket."
+      }
       userProfileInfo={passengerInformation}
     >
       <style>

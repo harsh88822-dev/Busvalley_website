@@ -756,11 +756,15 @@ const FareSummery = ({ discountValue, subTripid, setSubtripid }) => {
         );
         const totalDiscount = fare.roundTripAmount + fare.couponAmount;
         if (!(totalDiscount > 0)) return null;
+        const discountLabel =
+          fare.roundTripAmount > 0 && !(fare.couponAmount > 0)
+            ? `${getFareLabel("side_bar_round_trip_discount", "Round-trip discount")}${
+                fare.roundTripPercent > 0 ? ` (${fare.roundTripPercent}%)` : ""
+              }`
+            : getFareLabel("side_bar_total_discount", "Discount");
         return (
           <Discount isRTL={isRTL}>
-            <div>
-              {getFareLabel("side_bar_total_discount", "Discount")}
-            </div>
+            <div>{discountLabel}</div>
             <strong>
               {`${currencyCode} `}
               {totalDiscount.toFixed(2)}

@@ -30,7 +30,11 @@ const BusPhoto = ({ singleBusPhoto }) => {
   return (
     <BusPhotoWrapper>
       {singleBusPhoto?.map((item) => (
-        <BusImage src={item.img_path} alt="Bus" key={item.id} />
+        <BusImage
+          src={item.img_path}
+          alt={languageData?.bus_photo_alt?.[lang] || "Bus"}
+          key={item.id}
+        />
       ))}
     </BusPhotoWrapper>
   );

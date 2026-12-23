@@ -1,5 +1,16 @@
 import { FaSuitcaseRolling } from "react-icons/fa";
+import languageData from "../../../lib/lang.config.json";
 import { LuggageChip, LuggageChipInline, TripAmenitySlot } from "./LuggageIcon.styles.js";
+
+const defaultLuggageTitle = () => {
+  let lang = "en";
+  try {
+    lang = localStorage.getItem("lang") || "en";
+  } catch (error) {
+    lang = "en";
+  }
+  return languageData?.booking_page_luggage_service_label?.[lang] || "Luggage service";
+};
 
 const ICON_SIZES = {
   sm: 11,
@@ -7,7 +18,7 @@ const ICON_SIZES = {
 };
 
 const LuggageIcon = ({
-  title = "Luggage service",
+  title = defaultLuggageTitle(),
   label = "",
   size = "md",
   showLabel = true,

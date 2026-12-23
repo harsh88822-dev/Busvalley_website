@@ -16,6 +16,8 @@ import Spinner from "../../bootstrap/Spinner/index";
 import BusName from "../../components/Ui/BusNames/BusName";
 import BusNameSkeleton from "../../components/Ui/BusNames/BusName/BusNameSkeleton";
 import SearchFrom from "../../components/Ui/SearchFrom";
+import RoundTripDiscountNotice from "../../components/Ui/RoundTripDiscountNotice";
+import { tripsMatchingSearch } from "../../helpers/roundTripDiscountNotice.js";
 import SideBar from "../../components/Ui/SideBar";
 import HorizontalFilter from "../../components/Ui/HorizontalFilter";
 import InFeedAds from "../../components/Ui/InFeedAds";
@@ -79,6 +81,8 @@ const Booking = () => {
   const { webSettingData, busLists, error, searchInfoStore } = useSelector(
     (state) => state.busLists
   );
+  const searchInfoStoreRef = useRef(searchInfoStore);
+  searchInfoStoreRef.current = searchInfoStore;
 
   const hasTripsOnArrival = Array.isArray(busLists) && busLists.length > 0;
   const [pageLoader, setPageLoader] = useState(!hasTripsOnArrival);
@@ -431,9 +435,10 @@ const Booking = () => {
         const returnDate = newReturnDate
           ? dayjs(newReturnDate).format("YYYY-MM-DD")
           : "";
+        const latestSearchInfo = searchInfoStoreRef.current || searchInfoStore;
         const { ok, data, raw } = await postTriplist({
-          pickLocationId: searchInfoStore.pickLocation,
-          dropLocationId: searchInfoStore.dropLocation,
+          pickLocationId: latestSearchInfo.pickLocation,
+          dropLocationId: latestSearchInfo.dropLocation,
           journeyDate,
           returnDate: returnDate || undefined,
           lang: uiLang,
@@ -441,18 +446,31 @@ const Booking = () => {
         if (ok) {
           const trips = Array.isArray(data) ? data : [];
           const pickName = locationDisplayName(
-            location.find((l) => String(l.id) === String(searchInfoStore.pickLocation))
+            location.find((l) => String(l.id) === String(latestSearchInfo.pickLocation))
           );
           const dropName = locationDisplayName(
-            location.find((l) => String(l.id) === String(searchInfoStore.dropLocation))
+            location.find((l) => String(l.id) === String(latestSearchInfo.dropLocation))
           );
+          let storedTripType = latestSearchInfo.tripType;
+          if (!storedTripType) {
+            try {
+              storedTripType = JSON.parse(
+                localStorage.getItem("searchInfo") || "null"
+              )?.tripType;
+            } catch {
+              storedTripType = undefined;
+            }
+          }
           const searchInfo = {
-            pickLocation: searchInfoStore.pickLocation,
-            dropLocation: searchInfoStore.dropLocation,
+            pickLocation: latestSearchInfo.pickLocation,
+            dropLocation: latestSearchInfo.dropLocation,
             pickLocationName: pickName,
             dropLocationName: dropName,
             journeydate: journeyDate,
             returnDate,
+            tripType:
+              storedTripType ||
+              (returnDate ? "round_trip" : "one_way"),
           };
           dispatch(SearchInfoStore(searchInfo));
           localStorage.setItem("searchInfo", JSON.stringify(searchInfo));
@@ -669,7 +687,10 @@ const Booking = () => {
                         cursor: 'pointer'
                       }}
                     >
-                      <FaFilter /> Filters
+                      <FaFilter />{" "}
+                      {languageData?.booking_page_filters_mobile_title?.[
+                        webSettingData?.language
+                      ] || "Filters"}
                     </button>
                   )}
 
@@ -792,6 +813,43 @@ const Booking = () => {
                         </TripHeaderRight>
                       )}
                   </TripHeader>
+
+                  <RoundTripDiscountNotice
+                    tripType={
+                      searchInfoStore?.tripType ||
+                      (searchInfoStore?.returnDate ? "round_trip" : "")
+                    }
+                    fromName={
+                      isReturnTripBooking
+                        ? getLocationName(searchInfoStore?.dropLocation)
+                        : getLocationName(searchInfoStore?.pickLocation)
+                    }
+                    toName={
+                      isReturnTripBooking
+                        ? getLocationName(searchInfoStore?.pickLocation)
+                        : getLocationName(searchInfoStore?.dropLocation)
+                    }
+                    trips={tripsMatchingSearch(
+                      Array.isArray(busLists) ? busLists : [],
+                      {
+                        pickLocationId: searchInfoStore?.pickLocation,
+                        dropLocationId: searchInfoStore?.dropLocation,
+                        journeyDate: searchInfoStore?.journeydate,
+                      }
+                    )}
+                    currency={
+                      languageData?.currency_code_display?.[
+                        webSettingData?.language || "en"
+                      ] ||
+                      webSettingData?.currency_code ||
+                      "EGP"
+                    }
+                    lang={webSettingData?.language || "en"}
+                    languageData={languageData}
+                    isRTL={isRTL}
+                    requireDiscount
+                    wide
+                  />
 
                   <HorizontalFilter
                     rangeValue={rangeValue}

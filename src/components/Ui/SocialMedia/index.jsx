@@ -1,5 +1,16 @@
 import { useEffect, useState } from "react";
+import languageData from "../../../lib/lang.config.json";
 import { resolveAssetUrl } from "../../../helpers/getOptimizedUrl";
+
+const socialIconAlt = () => {
+  let lang = "en";
+  try {
+    lang = localStorage.getItem("lang") || "en";
+  } catch (error) {
+    lang = "en";
+  }
+  return languageData?.social_media_icon_alt?.[lang] || "Social media";
+};
 import {
   SocialImage,
   SocialMediaLink,
@@ -50,7 +61,7 @@ const SocialMedia = ({ ...style }) => {
               href={`${item?.link}`}
               onClick={(e) => handleSocialLink(e, item?.link)}
             >
-              <SocialImage img={resolveAssetUrl(item?.image_path)} alt="social media icon" />
+              <SocialImage img={resolveAssetUrl(item?.image_path)} alt={socialIconAlt()} />
             </SocialMediaLink>
           </li>
         ))}

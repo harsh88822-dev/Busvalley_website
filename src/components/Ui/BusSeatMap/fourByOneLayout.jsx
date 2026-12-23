@@ -34,6 +34,9 @@ import downstearies from "../../../assets/seatmap/stairs-down.svg";
 import upstearies from "../../../assets/seatmap/stairs-down.svg";
 
 const FourByOneLayout = ({ seats, onSeatSelect, selectedSeatNumbers = [] }) => {
+  const { webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || "en";
+  const alt = (key, fallback) => languageData?.[key]?.[lang] || fallback;
   const seatNumberRef = useRef(null);
   const seatlayout = seats?.seatlayout;
   const seatInfo = seats?.seatinfo;
@@ -115,13 +118,13 @@ const FourByOneLayout = ({ seats, onSeatSelect, selectedSeatNumbers = [] }) => {
               <SingleSeat key={colIndex}>
                 {item?.isSteering ? (
                   <Steering>
-                    <img src={steering} alt="Steering" />
+                    <img src={steering} alt={alt("seat_alt_steering", "Steering")} />
                   </Steering>
                 ) : item?.isDoor ? (
                   <div style={{ position: "relative" }}>
                     <img
                       src={item?.inSide ? downstearies : upstearies}
-                      alt={item?.inSide ? "Door" : "Down"}
+                      alt={item?.inSide ? alt("seat_alt_door", "Door") : alt("seat_alt_down", "Down")}
                       style={{
                         display: "block",
                         transition: "all 0.4s ease 0s",
@@ -132,7 +135,7 @@ const FourByOneLayout = ({ seats, onSeatSelect, selectedSeatNumbers = [] }) => {
                 ) : item?.seatNumber ? (
                   item?.isBlocked ? (
                     <>
-                      <img src={unavailable} alt="Unavailable seat" />
+                      <img src={unavailable} alt={alt("seat_alt_unavailable", "Unavailable seat")} />
                     </>
                   ) : (
                     <div
@@ -152,20 +155,20 @@ const FourByOneLayout = ({ seats, onSeatSelect, selectedSeatNumbers = [] }) => {
                       style={{ position: "relative", display: "inline-block" }}
                     >
                       {item.isBooked ? (
-                        <img src={booked} alt="Booked seat" />
+                        <img src={booked} alt={alt("seat_alt_booked", "Booked seat")} />
                       ) : (item.isHold || selectedSeatNumbers.some(s => s.seatNumber === item.seatNumber)) ? (
                         item.seatClassName === "Economy" ? (
-                          <img src={underProcess} alt="Economy seat on hold" />
+                          <img src={underProcess} alt={alt("seat_alt_economy_hold", "Economy seat on hold")} />
                         ) : (
                           <img
                             src={premiumClassUnderProcess}
-                            alt="Premium seat on hold"
+                            alt={alt("seat_alt_premium_hold", "Premium seat on hold")}
                           />
                         )
                       ) : item.seatClassName === "Economy" ? (
-                        <img src={available} alt="Economy seat" />
+                        <img src={available} alt={alt("seat_alt_economy", "Economy seat")} />
                       ) : (
-                        <img src={premiumClass} alt="Premium seat" />
+                        <img src={premiumClass} alt={alt("seat_alt_premium", "Premium seat")} />
                       )}
                       <SeatNumberBox>{item.seatNumber}</SeatNumberBox>
                     </div>

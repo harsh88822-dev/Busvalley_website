@@ -40,6 +40,12 @@ import {
   isReturnLaterTripType,
 } from "../../../helpers/returnLater.js";
 import {
+  isRoundTripSearchType,
+  tripListMatchesRoute,
+  tripsMatchingSearch,
+} from "../../../helpers/roundTripDiscountNotice.js";
+import RoundTripDiscountNotice from "../RoundTripDiscountNotice";
+import {
   BookingPageDate,
   BookingPageExchangePhoto,
   BookingPageInnerForm,
@@ -116,8 +122,23 @@ const SearchForm = memo(({ locationRef, searchInfo, setFilterBus }) => {
         ? "round_trip"
         : "one_way";
   const [tripType, setTripType] = useState(initialTripType);
+  const [discountPreview, setDiscountPreview] = useState({
+    key: "",
+    trips: null,
+  });
   const history = useHistory();
   const dispatch = useDispatch();
+  const originalRoundTripRoute = useMemo(() => {
+    try {
+      const first = JSON.parse(
+        localStorage.getItem("returnFirstJourneyInfo") || "null"
+      );
+      if (first?.pickLocation && first?.dropLocation) return first;
+    } catch {
+      return null;
+    }
+    return null;
+  }, [searchInfo?.pickLocation, searchInfo?.dropLocation, searchInfo?.journeydate]);
 
   const themeColor = webSettingData?.buttoncolor || "#1e40af";
   const showReturnDate = tripType === "round_trip";
@@ -144,7 +165,10 @@ const SearchForm = memo(({ locationRef, searchInfo, setFilterBus }) => {
 
     const infoTripType = isReturnLaterTripType(info?.tripType)
       ? RETURN_LATER_TRIP_TYPE
-      : info?.tripType === "round_trip"
+      : info?.tripType === "round_trip" ||
+        (info?.returnDate &&
+          info.returnDate !== "" &&
+          info.returnDate !== "NaN-NaN-NaN")
         ? "round_trip"
         : "one_way";
     const returnDateISO =
@@ -302,6 +326,113 @@ const SearchForm = memo(({ locationRef, searchInfo, setFilterBus }) => {
       pick_location: searchInfo?.pickLocation ?? prev.pick_location,
     }));
   }, [searchInfo?.dropLocation, searchInfo?.pickLocation]);
+
+  const formJourneyDateISO = useMemo(() => {
+    if (!journyStartDate || !dayjs(journyStartDate).isValid()) return "";
+    return dayjs(journyStartDate).format("YYYY-MM-DD");
+  }, [journyStartDate]);
+
+  const discountPreviewPickId =
+    originalRoundTripRoute?.pickLocation || values.pick_location || "";
+  const discountPreviewDropId =
+    originalRoundTripRoute?.dropLocation || values.drop_location || "";
+  const discountPreviewDate =
+    originalRoundTripRoute?.journeydate &&
+    dayjs(originalRoundTripRoute.journeydate).isValid()
+      ? dayjs(originalRoundTripRoute.journeydate).format("YYYY-MM-DD")
+      : formJourneyDateISO;
+  const discountPreviewKey =
+    discountPreviewPickId && discountPreviewDropId && discountPreviewDate
+      ? `${discountPreviewPickId}|${discountPreviewDropId}|${discountPreviewDate}`
+      : "";
+
+  // Load this route and date so the notice percent and amount follow the search.
+  useEffect(() => {
+    if (!isRoundTripSearchType(tripType)) {
+      setDiscountPreview({ key: "", trips: null });
+      return undefined;
+    }
+    if (!discountPreviewKey) {
+      setDiscountPreview({ key: "", trips: null });
+      return undefined;
+    }
+
+    const searchedDate = searchInfo?.journeydate
+      ? dayjs(searchInfo.journeydate).isValid()
+        ? dayjs(searchInfo.journeydate).format("YYYY-MM-DD")
+        : String(searchInfo.journeydate).split(" ")[0]
+      : "";
+    const canReuseSearchTrips =
+      !searching &&
+      !originalRoundTripRoute?.pickLocation &&
+      Array.isArray(existingTrips) &&
+      tripListMatchesRoute({
+        trips: existingTrips,
+        pickLocationId: discountPreviewPickId,
+        dropLocationId: discountPreviewDropId,
+        journeyDate: discountPreviewDate,
+        searchedDate,
+      }) &&
+      String(searchInfo?.pickLocation || "") === String(discountPreviewPickId) &&
+      String(searchInfo?.dropLocation || "") === String(discountPreviewDropId);
+
+    if (canReuseSearchTrips) {
+      setDiscountPreview({
+        key: discountPreviewKey,
+        trips: tripsMatchingSearch(existingTrips, {
+          pickLocationId: discountPreviewPickId,
+          dropLocationId: discountPreviewDropId,
+          journeyDate: discountPreviewDate,
+        }),
+      });
+      return undefined;
+    }
+
+    if (searching) return undefined;
+
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      try {
+        const { ok, data } = await postTriplist({
+          pickLocationId: discountPreviewPickId,
+          dropLocationId: discountPreviewDropId,
+          journeyDate: discountPreviewDate,
+          lang,
+        });
+        if (cancelled) return;
+        setDiscountPreview({
+          key: discountPreviewKey,
+          trips: tripsMatchingSearch(ok && Array.isArray(data) ? data : [], {
+            pickLocationId: discountPreviewPickId,
+            dropLocationId: discountPreviewDropId,
+            journeyDate: discountPreviewDate,
+          }),
+        });
+      } catch {
+        if (!cancelled) {
+          setDiscountPreview({ key: discountPreviewKey, trips: [] });
+        }
+      }
+    }, 350);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [
+    discountPreviewDate,
+    discountPreviewDropId,
+    discountPreviewKey,
+    discountPreviewPickId,
+    existingTrips,
+    lang,
+    originalRoundTripRoute?.pickLocation,
+    searchInfo?.dropLocation,
+    searchInfo?.journeydate,
+    searchInfo?.pickLocation,
+    searching,
+    tripType,
+  ]);
 
   useEffect(() => {
     locationData();
@@ -605,6 +736,56 @@ const SearchForm = memo(({ locationRef, searchInfo, setFilterBus }) => {
             )}
           </TripTypeOption>
         </TripTypeRow>
+        {isRoundTripSearchType(tripType) && !searchInfo ? (
+          <RoundTripDiscountNotice
+            tripType={tripType}
+            fromName={
+              locationDisplayName(
+                location.find(
+                  (item) =>
+                    String(item.id) ===
+                    String(
+                      originalRoundTripRoute?.pickLocation ||
+                        values.pick_location
+                    )
+                )
+              ) ||
+              originalRoundTripRoute?.pickLocationName ||
+              ""
+            }
+            toName={
+              locationDisplayName(
+                location.find(
+                  (item) =>
+                    String(item.id) ===
+                    String(
+                      originalRoundTripRoute?.dropLocation ||
+                        values.drop_location
+                    )
+                )
+              ) ||
+              originalRoundTripRoute?.dropLocationName ||
+              ""
+            }
+            trips={
+              discountPreview.key === discountPreviewKey
+                ? tripsMatchingSearch(discountPreview.trips || [], {
+                    pickLocationId: discountPreviewPickId,
+                    dropLocationId: discountPreviewDropId,
+                    journeyDate: discountPreviewDate,
+                  })
+                : null
+            }
+            currency={
+              localLanguageData?.currency_code_display?.[lang] ||
+              webSettingData?.currency_code ||
+              "EGP"
+            }
+            lang={lang}
+            languageData={localLanguageData}
+            isRTL={isRTL}
+          />
+        ) : null}
         <InnerForm>
           {/* From Segment */}
           <Segment isRTL={isRTL}>

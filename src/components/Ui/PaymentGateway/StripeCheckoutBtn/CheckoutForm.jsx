@@ -148,7 +148,7 @@ const CheckoutForm = ({ amount, handlePayment }) => {
                 fontFamily: "serif",
               }}
             >
-              Expiration
+              {languageData?.payment_card_expiry_label?.[lang] || "Expiration"}
             </label>
             <CardExpiryElement
               className="form-control"
@@ -165,7 +165,7 @@ const CheckoutForm = ({ amount, handlePayment }) => {
                 fontFamily: "serif",
               }}
             >
-              CVC
+              {languageData?.payment_card_cvc_label?.[lang] || "CVC"}
             </label>
             <CardCvcElement
               className="form-control"
@@ -182,7 +182,9 @@ const CheckoutForm = ({ amount, handlePayment }) => {
             className="btn btn-primary"
             style={{ width: "100%", marginTop: "15px" }}
           >
-            {processing ? `PROCESSING` : `PAY`}
+            {processing
+              ? languageData?.payment_processing_btn?.[lang] || "PROCESSING"
+              : languageData?.payment_pay_btn?.[lang] || "PAY"}
           </button>
         </div>
         {/* <PaymentElement id="payment-element" /> */}

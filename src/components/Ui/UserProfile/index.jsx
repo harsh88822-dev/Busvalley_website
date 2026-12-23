@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { formatOtpCountdown, otpExpiresIn, otpSecondsLeft } from "../../../helpers/otpTimer";
 import { useSelector } from "react-redux";
 import ThemeSelect from "../ThemeSelect";
 import { toast } from "react-toastify";
@@ -29,6 +30,8 @@ const UserProfile = ({ token }) => {
   });
   const [otpChallenges, setOtpChallenges] = useState([]);
   const [otpCodes, setOtpCodes] = useState({});
+  const [otpDeadlines, setOtpDeadlines] = useState({});
+  const [otpNow, setOtpNow] = useState(Date.now());
   const label = (key, fallback) => languageData?.[key]?.[lang] || fallback;
   const otpApiMessage = (message, fallbackKey, fallback) => {
     const text = String(message || "");
@@ -69,6 +72,12 @@ const UserProfile = ({ token }) => {
       });
     }
   }, [token]);
+
+  useEffect(() => {
+    if (otpChallenges.length === 0) return undefined;
+    const id = window.setInterval(() => setOtpNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [otpChallenges.length]);
 
   useEffect(() => {
     fetch(`${process.env.REACT_APP_API_MODULE_DOMAIN}/countries`)
@@ -129,7 +138,16 @@ const UserProfile = ({ token }) => {
 
       const result = await response.json();
       if (result?.status === "success" && result?.needs_otp) {
-        setOtpChallenges(Array.isArray(result.challenges) ? result.challenges : []);
+        const challenges = Array.isArray(result.challenges) ? result.challenges : [];
+        const deadlines = {};
+        challenges.forEach((challenge) => {
+          if (challenge?.otp_token) {
+            deadlines[challenge.otp_token] = Date.now() + otpExpiresIn(challenge.expires_in) * 1000;
+          }
+        });
+        setOtpChallenges(challenges);
+        setOtpDeadlines(deadlines);
+        setOtpNow(Date.now());
         setOtpCodes({});
         toast.success(label("otp_profile_help", "Enter the verification code sent to the new email or mobile number."));
         return;
@@ -248,10 +266,17 @@ const UserProfile = ({ token }) => {
             <Address>
               <label>{label("otp_profile_title", "Confirm the change")}</label>
               <p>{label("otp_profile_help", "Enter the verification code sent to the new email or mobile number.")}</p>
-              {otpChallenges.map((challenge) => (
+              {otpChallenges.map((challenge) => {
+                const left = otpSecondsLeft(otpDeadlines[challenge.otp_token], otpNow);
+                return (
                 <div key={challenge.otp_token} style={{ marginBottom: 12 }}>
                   <p>
                     {label("otp_sent_to", "Code sent to")} {challenge.destination_masked}
+                  </p>
+                  <p>
+                    {left > 0
+                      ? `${label("otp_expires_in", "Code expires in")} ${formatOtpCountdown(left)}`
+                      : label("otp_expired", "The verification code has expired.")}
                   </p>
                   <TextField
                     type="text"
@@ -271,7 +296,12 @@ const UserProfile = ({ token }) => {
                     btnbgcolor={webSettingData?.buttoncolor}
                     btnbghvcolor={webSettingData?.buttoncolorhover}
                     btntextcolor={webSettingData?.buttontextcolor}
+                    disabled={left <= 0}
                     onClick={async () => {
+                      if (left <= 0) {
+                        toast.error(label("otp_expired", "The verification code has expired."));
+                        return;
+                      }
                       const response = await fetch(
                         `${process.env.REACT_APP_API_MODULE_DOMAIN}/passangers/profile/verify`,
                         {
@@ -328,6 +358,12 @@ const UserProfile = ({ token }) => {
                       );
                       const result = await response.json();
                       if (result?.status === "success") {
+                        setOtpDeadlines((prev) => ({
+                          ...prev,
+                          [challenge.otp_token]: Date.now() + otpExpiresIn(result.expires_in) * 1000,
+                        }));
+                        setOtpNow(Date.now());
+                        setOtpCodes((prev) => ({ ...prev, [challenge.otp_token]: "" }));
                         toast.success(otpApiMessage(result?.message, "otp_resent", "A new verification code was sent."));
                         return;
                       }
@@ -337,7 +373,8 @@ const UserProfile = ({ token }) => {
                     {label("otp_resend", "Resend code")}
                   </UpdatedButton>
                 </div>
-              ))}
+                );
+              })}
             </Address>
           )}
 

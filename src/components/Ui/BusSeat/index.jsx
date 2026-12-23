@@ -489,6 +489,7 @@ const BusSeat = ({ tripData, onPickstandSeatCountChange }) => {
             pickLocationName: currentSearchData.dropLocationName,
             journeydate: currentSearchData?.returnDate,
             returnDate: currentSearchData?.journeydate,
+            tripType: currentSearchData?.tripType || "round_trip",
           };
 
           const returnFirstJourneyInfo = {
@@ -498,6 +499,7 @@ const BusSeat = ({ tripData, onPickstandSeatCountChange }) => {
             pickLocationName: currentSearchData.pickLocationName,
             journeydate: currentSearchData?.journeydate,
             returnDate: currentSearchData?.returnDate,
+            tripType: currentSearchData?.tripType || "round_trip",
           };
 
           localStorage.setItem("searchInfo", JSON.stringify(searchInfo));
@@ -1370,7 +1372,9 @@ const BusSeat = ({ tripData, onPickstandSeatCountChange }) => {
           {isLoading ? (
             <>
               <span style={{ marginRight: "8px" }}>⏳</span>
-              Processing...
+              {languageData?.booking_processing?.[
+                webSettingData?.language || "en"
+              ] || "Processing..."}
             </>
           ) : (
             <>

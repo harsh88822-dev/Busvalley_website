@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useHistory } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { FaBell } from "react-icons/fa";
 import { readStoredToken } from "../../../helpers/authSession";
+import languageData from "../../../lib/lang.config.json";
 import { notificationCopy } from "../Notifications";
 import {
   fetchUnreadNotificationCount,
@@ -14,6 +16,9 @@ import {
 
 const NotificationBell = ({ userProfileInfo }) => {
   const history = useHistory();
+  const { webSettingData } = useSelector((state) => state.busLists);
+  const lang = webSettingData?.language || localStorage.getItem("lang") || "en";
+  const label = (key, fallback) => languageData?.[key]?.[lang] || fallback;
   const [open, setOpen] = useState(false);
   const [count, setCount] = useState(0);
   const [items, setItems] = useState([]);
@@ -87,7 +92,7 @@ const NotificationBell = ({ userProfileInfo }) => {
     <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
       <button
         type="button"
-        aria-label="Notifications"
+        aria-label={label("tickets_page_navigation_notifications_btn", "Notifications")}
         onClick={toggle}
         style={{
           position: "relative",
@@ -145,13 +150,17 @@ const NotificationBell = ({ userProfileInfo }) => {
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", padding: "10px 12px", borderBottom: "1px solid #e2e8f0" }}>
-            <strong style={{ fontSize: 14 }}>Notifications</strong>
+            <strong style={{ fontSize: 14 }}>
+              {label("tickets_page_navigation_notifications_btn", "Notifications")}
+            </strong>
             <button type="button" onClick={markAll} style={{ border: "none", background: "transparent", color: "#2563eb", fontWeight: 600, cursor: "pointer" }}>
-              Mark all read
+              {label("notifications_page_mark_all", "Mark all read")}
             </button>
           </div>
           {items.length === 0 ? (
-            <p style={{ margin: 0, padding: 16, color: "#64748b", fontSize: 13 }}>No notifications</p>
+            <p style={{ margin: 0, padding: 16, color: "#64748b", fontSize: 13 }}>
+              {label("notifications_bell_empty", "No notifications")}
+            </p>
           ) : (
             items.map((item, index) => {
               const { title: heading, arabic, english } = notificationCopy(item);

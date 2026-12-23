@@ -26,6 +26,7 @@ import {
   webSetting,
 } from "./redux/action/busAction";
 import { rtlManager } from "./utils/rtlUtils";
+import languageData from "./lib/lang.config.json";
 import { readEditPaySession } from "./services/ticketEditApi";
 import { logoutUser } from "./services/pushNotifications";
 import PushNotificationBanner from "./components/Ui/PushNotificationBanner";
@@ -160,6 +161,12 @@ function App() {
   useEffect(() => {
     if (webSettingData?.language) {
       rtlManager.setLanguage(webSettingData.language);
+    }
+    const skip = document.querySelector(".skip-link");
+    if (skip) {
+      const lang = webSettingData?.language || "en";
+      skip.textContent =
+        languageData?.skip_to_main_content?.[lang] || "Skip to main content";
     }
   }, [webSettingData?.language]);
 

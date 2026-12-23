@@ -765,7 +765,9 @@ const Checkout = () => {
       data?.message ||
       languageData?.payment_failed_generic_message?.[getLang()] ||
       "Payment failed. Please try again.";
-    toast.error(`Payment failed: ${errorMessage}`);
+    toast.error(
+      `${languageData?.payment_failed_prefix?.[getLang()] || "Payment failed"}: ${errorMessage}`
+    );
     unlockSeatHoldForPayment();
   }, [webSettingData?.language]);
 
@@ -1298,8 +1300,11 @@ const Checkout = () => {
 
   return (
     <Layout
-      title="Checkout"
-      description="This is checkout page"
+      title={languageData?.seo_checkout_title?.[uiLang] || "Checkout"}
+      description={
+        languageData?.seo_checkout_description?.[uiLang] ||
+        "Complete passenger details and confirm your bus booking."
+      }
       userProfileInfo={passengerInformation}
     >
       <style>
@@ -1350,7 +1355,7 @@ const Checkout = () => {
                 <LeftSideHeader isRTL={isRTL}>
                   <SinglePhoto
                     img={webSettingData?.headerlogo}
-                    alt="Website Logo"
+                    alt={languageData?.website_logo_alt?.[uiLang] || "Website Logo"}
                     style={{
                       height: "50px",
                       cursor: "pointer",

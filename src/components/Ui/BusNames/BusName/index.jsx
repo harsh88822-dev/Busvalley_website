@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { busType } from "../../../../helpers";
+import { busType, localizedTripLabel } from "../../../../helpers";
 import {
   getDisplayTripSeatCount,
   shouldShowDisplayTripSeatCount,
@@ -26,6 +26,7 @@ import {
   RatingBadge,
   SeatsLeft,
   PriceCTASection,
+  RoundTripSaving,
   CardFooter,
   UtilityLinks,
   UtilityLink,
@@ -44,6 +45,10 @@ import {
 } from "react-icons/fa";
 import { getTripListingFare } from "../../../../helpers/seatPricing.js";
 import {
+  buildRoundTripDiscountTripLine,
+  isRoundTripSearchType,
+} from "../../../../helpers/roundTripDiscountNotice.js";
+import {
   fetchLocationsCatalog,
   locationDisplayName,
 } from "../../../../helpers/placesApi.js";
@@ -56,7 +61,9 @@ const BusName = ({
   onSeatPanelToggle,
 }) => {
   const { isRTL } = useRTLContext();
-  const { webSettingData } = useSelector((state) => state.busLists);
+  const { webSettingData, searchInfoStore } = useSelector(
+    (state) => state.busLists
+  );
   const strings = languageData;
   const lang = webSettingData?.language || "en";
   const [location, setLocation] = useState([]);
@@ -192,9 +199,9 @@ const BusName = ({
               )}
               <h5>{tripData?.companyName}</h5>
             </CompanyBrand>
-            <BusTypeBadge>{tripData.trip_bus_types}</BusTypeBadge>
+            <BusTypeBadge>{localizedTripLabel(tripData.trip_bus_types, lang)}</BusTypeBadge>
             <TripCategoryBadge bgColor={webSettingData?.buttoncolor}>
-              {tripData?.trip_category}
+              {localizedTripLabel(tripData?.trip_category, lang)}
             </TripCategoryBadge>
             {hasLuggageService(tripData) && (
               <LuggageIcon
@@ -261,6 +268,20 @@ const BusName = ({
               <span>{strings?.currency_code_display?.[lang] || webSettingData?.currency_code || "EGP"}</span>
               {getTripListingFare(tripData)}
             </div>
+            {isRoundTripSearchType(searchInfoStore?.tripType) ? (
+              (() => {
+                const line = buildRoundTripDiscountTripLine({
+                  trip: tripData,
+                  lang,
+                  languageData: strings,
+                  currency:
+                    strings?.currency_code_display?.[lang] ||
+                    webSettingData?.currency_code ||
+                    "EGP",
+                });
+                return line ? <RoundTripSaving>{line}</RoundTripSaving> : null;
+              })()
+            ) : null}
             <BookingBtn
               onClick={showSeat}
               btnbgcolor={webSettingData?.buttoncolor}

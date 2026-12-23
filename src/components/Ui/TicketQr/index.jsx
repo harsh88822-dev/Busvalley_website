@@ -1,6 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { QRCodeCanvas } from "qrcode.react";
+import languageData from "../../../lib/lang.config.json";
 import { QrImage, QrWrapper } from "./TicketQr.styles";
+
+const ticketQrLabel = () => {
+  let lang = "en";
+  try {
+    lang = localStorage.getItem("lang") || "en";
+  } catch (error) {
+    lang = "en";
+  }
+  return languageData?.ticket_qr_code?.[lang] || "Ticket QR code";
+};
 
 const pickString = (...values) => {
   for (const value of values) {
@@ -44,11 +55,11 @@ const TicketQr = ({ ticket }) => {
   if (!qrUrl && !verifyUrl) return null;
 
   return (
-    <QrWrapper aria-label="Ticket QR code">
+    <QrWrapper aria-label={ticketQrLabel()}>
       {qrUrl ? (
         <QrImage
           src={qrUrl}
-          alt="Ticket QR code"
+          alt={ticketQrLabel()}
           width={size}
           height={size}
         />

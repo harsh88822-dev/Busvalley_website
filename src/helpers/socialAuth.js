@@ -6,7 +6,7 @@
  *   REACT_APP_GOOGLE_CLIENT_ID    – Google OAuth Web client ID
  *   REACT_APP_FACEBOOK_APP_ID     – Facebook App ID
  *   REACT_APP_APPLE_CLIENT_ID     – Apple Services ID
- *   REACT_APP_APPLE_REDIRECT_URI  – (optional) registered return URL; defaults to window.location.origin
+ *   REACT_APP_APPLE_REDIRECT_URI  – (optional) registered return URL; defaults to origin + "/"
  */
 
 import { fetchPassengerInfo } from "./safeAuthFetch";
@@ -50,6 +50,14 @@ export const getFacebookAppId = () =>
   String(process.env.REACT_APP_FACEBOOK_APP_ID || "").trim();
 export const getAppleClientId = () =>
   String(process.env.REACT_APP_APPLE_CLIENT_ID || "").trim();
+
+/** Apple Return URLs are registered with a trailing slash. */
+export const getAppleRedirectUri = () => {
+  const configured = String(process.env.REACT_APP_APPLE_REDIRECT_URI || "").trim();
+  if (configured) return configured;
+  if (typeof window === "undefined") return "";
+  return `${String(window.location.origin || "").replace(/\/$/, "")}/`;
+};
 
 export const isProviderConfigured = (provider) => {
   if (provider === "google") return Boolean(getGoogleClientId());
@@ -169,7 +177,7 @@ export const renderGoogleButton = async (
     text: "continue_with",
     shape: "rectangular",
     logo_alignment: "left",
-    width: Math.max(200, Math.min(400, Math.round(width))),
+    width: Math.max(200, Math.round(Number(width) || 320)),
     locale: GIS_LOCALES[lang] || "en",
   });
 };
@@ -296,9 +304,7 @@ export const loadApple = async () => {
     window.AppleID.auth.init({
       clientId,
       scope: "name email",
-      redirectURI:
-        String(process.env.REACT_APP_APPLE_REDIRECT_URI || "").trim() ||
-        window.location.origin,
+      redirectURI: getAppleRedirectUri(),
       state: "busvalley",
       usePopup: true,
     });

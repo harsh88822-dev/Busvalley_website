@@ -75,7 +75,11 @@ const AllBlog = () => {
           setLoading(false);
         } else {
           setNotFound(true);
-          setMessage(data.message || "No blogs found");
+          setMessage(
+            data.message ||
+              languageData?.blog_no_blogs_found?.[webSettingData?.language] ||
+              "No blogs found"
+          );
           setDisplayUsers([]);
           setLoading(false);
         }
@@ -83,7 +87,10 @@ const AllBlog = () => {
       .catch((error) => {
         console.error('Error fetching blogs:', error);
         setNotFound(true);
-        setMessage("Failed to load blogs. Please try again later.");
+        setMessage(
+          languageData?.blog_load_failed?.[webSettingData?.language] ||
+            "Failed to load blogs. Please try again later."
+        );
         setDisplayUsers([]);
         setLoading(false);
       });
@@ -107,7 +114,7 @@ const AllBlog = () => {
       : languageData?.blog_page_sub_title?.[webSettingData?.language] || "";
 
   return (
-    <Layout title="blog" userProfileInfo={userProfileInfo}>
+    <Layout title={blogTitle} userProfileInfo={userProfileInfo}>
       <HeroWrapper img={heroData?.image}>
         <Container>
           <HeroTextWrapper>

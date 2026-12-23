@@ -81,6 +81,15 @@ export const CurrentPrice = styled.div`
   color: #111827;
 `;
 
+export const RoundTripSaving = styled.div`
+  margin-top: 4px;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: right;
+  line-height: 1.35;
+`;
+
 export const OriginalPrice = styled.div`
   font-size: 13px;
   color: #9ca3af;

@@ -148,7 +148,14 @@ const SingleBlog = () => {
                     btnbgcolor={webSettingData?.buttoncolor}
                     btnhvcolor={webSettingData?.buttoncolorhover}
                   >
-                    <img src={searchIcon} alt="Search" />
+                    <img
+                      src={searchIcon}
+                      alt={
+                        languageData?.blog_search_alt?.[
+                          webSettingData?.language || "en"
+                        ] || "Search"
+                      }
+                    />
                   </SearchButton>
                 </SearchWrapper>
               </RightSideTop>

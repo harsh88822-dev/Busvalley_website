@@ -12,6 +12,7 @@ import {
   prioritizeJourneyTripInTriplist,
 } from "../../../helpers/bookingJourney.js";
 import { getTripListingFare } from "../../../helpers/seatPricing.js";
+import { localizedTripLabel } from "../../../helpers";
 import {
   fetchLocationsCatalog,
   locationDisplayName,
@@ -307,7 +308,10 @@ const Journy = memo(() => {
                             dir="auto"
                             $accent={accentColor}
                           >
-                            {item?.trip_category || item?.bus_category}
+                            {localizedTripLabel(
+                              item?.trip_category || item?.bus_category,
+                              lang
+                            )}
                           </BusCategoryBadge>
                         )}
                         <RouteBanner dir="auto">

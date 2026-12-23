@@ -16,6 +16,15 @@ const Hero = memo(({ img, ...styles }) => {
   const [heroData, setHeroData] = useState(null);
   const history = useHistory();
   const isHome = history.location.pathname === "/";
+  const lang = webSettingData?.language || "en";
+  const heroTitle =
+    lang === "en"
+      ? heroData?.title || languageData?.hero_title?.en
+      : languageData?.hero_title?.[lang] || heroData?.title;
+  const heroSubtitle =
+    lang === "en"
+      ? heroData?.sub_title || languageData?.hero_subtitle?.en
+      : languageData?.hero_subtitle?.[lang] || heroData?.sub_title;
 
   const getHeroData = async () => {
     try {
@@ -59,15 +68,15 @@ const Hero = memo(({ img, ...styles }) => {
     <HeroWrapper img={heroData?.image ? getOptimizedUrl(heroData.image, 1600) : img} {...styles}>
       <Container>
         <HeroTextWrapper>
-          {isHome && heroData ? (
+          {isHome ? (
             <>
-              <HeroHeader>{heroData?.title}</HeroHeader>
-              <HeroSubHeader>{heroData?.sub_title}</HeroSubHeader>
+              <HeroHeader>{heroTitle}</HeroHeader>
+              <HeroSubHeader>{heroSubtitle}</HeroSubHeader>
             </>
           ) : (
             <>
-              <HeroHeader>{languageData?.hero_title[webSettingData?.language]}</HeroHeader>
-              <HeroSubHeader>{languageData?.hero_subtitle[webSettingData?.language]}</HeroSubHeader>
+              <HeroHeader>{languageData?.hero_title[lang]}</HeroHeader>
+              <HeroSubHeader>{languageData?.hero_subtitle[lang]}</HeroSubHeader>
             </>
           )}
         </HeroTextWrapper>

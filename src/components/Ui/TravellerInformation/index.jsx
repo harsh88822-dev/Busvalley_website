@@ -483,8 +483,12 @@ const TravellerInformation = ({
               })
             }
           >
-            <option value="Nid">NID</option>
-            <option value="Passport">PP</option>
+            <option value="Nid">
+              {languageData?.checkout_id_type_nid?.[webSettingData?.language || "en"] || "NID"}
+            </option>
+            <option value="Passport">
+              {languageData?.checkout_id_type_passport?.[webSettingData?.language || "en"] || "Passport"}
+            </option>
           </Select>
           <TextField
             id={`nid`}

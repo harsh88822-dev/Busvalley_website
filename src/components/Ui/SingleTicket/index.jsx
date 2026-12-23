@@ -487,7 +487,7 @@ const SingleTicket = ({
     } catch (error) {
       console.error("Invoice ticket error:", error);
       toast.error(
-        languageData?.tickets_view_error_network?.[lang] ||
+        languageData?.tickets_invoice_error_network?.[lang] ||
           "Could not open invoice. Check your connection and try again."
       );
     } finally {

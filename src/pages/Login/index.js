@@ -229,7 +229,7 @@ export const Login = () => {
                   img={emailPhoto}
                   type="text"
                   placeholder={languageData?.login_page_email_input?.[lang]}
-                  alt="Email icon"
+                  alt={languageData?.login_email_icon_alt?.[lang] || "Email icon"}
                   onChange={handleChange}
                   name="userid"
                   value={values.userid}
@@ -243,7 +243,7 @@ export const Login = () => {
                   img={passwordPhoto}
                   type={passwordType ? "password" : "text"}
                   placeholder={languageData?.login_page_password_input?.[lang]}
-                  alt="Password"
+                  alt={languageData?.login_password_icon_alt?.[lang] || "Password"}
                   onChange={handleChange}
                 />
                 <svg
@@ -337,8 +337,8 @@ export const Login = () => {
               <span aria-hidden>↗</span>
             </VisitSiteBtn>
             <PromoFABs>
-              <PromoFAB href="/contact-us" className="green" aria-label="Contact / Chat">💬</PromoFAB>
-              <PromoFAB href="mailto:support@example.com" className="orange" aria-label="Email support">✉</PromoFAB>
+              <PromoFAB href="/contact-us" className="green" aria-label={languageData?.auth_fab_contact?.[lang] || "Contact / Chat"}>💬</PromoFAB>
+              <PromoFAB href="mailto:support@example.com" className="orange" aria-label={languageData?.auth_fab_email?.[lang] || "Email support"}>✉</PromoFAB>
             </PromoFABs>
           </PromoFooter>
         </PromoPanel>

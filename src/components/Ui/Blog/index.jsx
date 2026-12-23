@@ -57,8 +57,18 @@ const Blog = memo(() => {
     slidesToScroll: 1,
     initialSlide: 0,
     arrow: true,
-    nextArrow: <NextArrow img={nextIcon} alt="Arrow icon" />,
-    prevArrow: <PrevArrow img={nextIcon} alt="Arrow icon" />,
+    nextArrow: (
+      <NextArrow
+        img={nextIcon}
+        alt={languageData?.carousel_arrow_alt?.[webSettingData?.language] || "Arrow"}
+      />
+    ),
+    prevArrow: (
+      <PrevArrow
+        img={nextIcon}
+        alt={languageData?.carousel_arrow_alt?.[webSettingData?.language] || "Arrow"}
+      />
+    ),
     responsive: [
       {
         breakpoint: 1024,

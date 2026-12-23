@@ -187,16 +187,24 @@ const SocialAuthButtons = ({
   useEffect(() => {
     const el = googleSlotRef.current;
     if (!el) return undefined;
-    const update = () => setGoogleWidth(el.offsetWidth);
+    const update = () => setGoogleWidth(Math.round(el.getBoundingClientRect().width));
     update();
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    observer?.observe(el);
     window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [googleConfigured]);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [googleConfigured, pendingLogin]);
 
   /* Render the real Google button invisibly over our styled one. */
   useEffect(() => {
     if (!googleConfigured || !googleHostRef.current || !googleWidth) return;
     let cancelled = false;
+    googleHostRef.current.style.transform = "";
+    googleHostRef.current.style.width = "";
     renderGoogleButton(googleHostRef.current, {
       width: googleWidth,
       lang,
@@ -205,7 +213,24 @@ const SocialAuthButtons = ({
       },
     })
       .then(() => {
-        if (!cancelled) setGoogleReady(true);
+        if (cancelled) return;
+        setGoogleReady(true);
+        const host = googleHostRef.current;
+        const slot = googleSlotRef.current;
+        const gisButton = host?.querySelector('[role="button"]');
+        if (!host || !slot || !gisButton) return;
+        host.style.transform = "";
+        host.style.width = "";
+        const slotWidth = slot.getBoundingClientRect().width;
+        const gisWidth = gisButton.getBoundingClientRect().width;
+        if (gisWidth > 0 && Math.abs(slotWidth - gisWidth) > 1) {
+          host.style.width = `${gisWidth}px`;
+          host.style.transform = `scaleX(${slotWidth / gisWidth})`;
+          host.style.transformOrigin = isRTL ? "right center" : "left center";
+        } else {
+          host.style.width = "";
+          host.style.transform = "";
+        }
       })
       .catch((error) => {
         if (!cancelled) setGoogleReady(false);
@@ -214,7 +239,7 @@ const SocialAuthButtons = ({
     return () => {
       cancelled = true;
     };
-  }, [googleConfigured, googleWidth, lang]);
+  }, [googleConfigured, googleWidth, lang, isRTL]);
 
   const handleGoogleFallbackClick = () => {
     // Only reached when the real Google button is not available.

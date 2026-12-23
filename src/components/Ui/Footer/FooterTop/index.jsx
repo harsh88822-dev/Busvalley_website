@@ -138,14 +138,26 @@ const FooterTop = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                <SocialImage img={apple} alt="Download on App Store" />
+                <SocialImage
+                  img={apple}
+                  alt={
+                    languageData?.footer_app_store_alt?.[webSettingData?.language] ||
+                    "Download on App Store"
+                  }
+                />
               </a>
               <a
                 href={appDataAction?.button_two_link}
                 target="_blank"
                 rel="noreferrer"
               >
-                <SocialImage img={android} alt="Get it on Google Play" />
+                <SocialImage
+                  img={android}
+                  alt={
+                    languageData?.footer_google_play_alt?.[webSettingData?.language] ||
+                    "Get it on Google Play"
+                  }
+                />
               </a>
             </FooterIcon>
           </Download>

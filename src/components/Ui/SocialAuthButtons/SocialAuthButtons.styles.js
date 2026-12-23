@@ -2,8 +2,9 @@ import styled from "styled-components";
 
 export const Wrapper = styled.div`
   width: 100%;
-  max-width: 400px;
-  margin: 18px auto 0;
+  max-width: 100%;
+  margin: 18px 0 0;
+  box-sizing: border-box;
 `;
 
 export const ReferralField = styled.div`
@@ -49,45 +50,63 @@ export const ButtonStack = styled.div`
 export const ButtonSlot = styled.div`
   position: relative;
   width: 100%;
+  min-width: 0;
   height: 44px;
 `;
 
 export const GoogleOverlay = styled.div`
   position: absolute;
-  top: 2px;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 40px;
+  height: 100%;
   overflow: hidden;
   opacity: 0.01;
   z-index: 2;
   display: flex;
-  justify-content: center;
+  align-items: center;
+  /* flex-start follows the page direction: left in LTR, right in RTL. */
+  justify-content: flex-start;
   pointer-events: ${(p) => (p.$disabled ? "none" : "auto")};
 `;
 
 export const ProviderButton = styled.button`
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 0 14px;
+  padding: 0 12px;
   border: 1px solid #d5dde8;
   border-radius: 12px;
   background: #fff;
   color: #1e293b;
   font-size: 0.92rem;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.2;
   cursor: pointer;
+  box-sizing: border-box;
   transition: border-color 0.15s ease, box-shadow 0.15s ease,
     background-color 0.15s ease;
+
+  span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
   svg {
     flex-shrink: 0;
     font-size: 1.15rem;
+  }
+
+  @media (max-width: 360px) {
+    gap: 8px;
+    padding: 0 10px;
+    font-size: 0.86rem;
   }
 
   &.facebook svg {

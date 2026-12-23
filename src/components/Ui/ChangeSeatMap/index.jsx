@@ -10,8 +10,20 @@ import doorIcon from "../../../assets/seatmap/stairs-down.svg";
 import wcIcon from "../../../assets/seatmap/wc.svg";
 import { normalizeSeatFlags } from "../../../helpers/seatFlags";
 import { buildAdminSeatLayout, seatKey } from "../../../services/ticketEditApi";
+import languageData from "../../../lib/lang.config.json";
 import { Hint } from "./ChangeSeatMap.styles";
 import "./seatmap.css";
+
+const readLang = () => {
+  try {
+    return localStorage.getItem("lang") || "en";
+  } catch (error) {
+    return "en";
+  }
+};
+
+const seatLabel = (key, fallback) =>
+  languageData?.[key]?.[readLang()] || fallback;
 
 const iconFor = {
   available: economyIcon,
@@ -92,15 +104,19 @@ const ChangeSeatMap = ({
   );
   const live = useMemo(() => indexLiveSeats(liveSeats), [liveSeats]);
   const text = {
-    available: labels.available || "Available",
-    underBooking: labels.underBooking || "Under booking",
-    unavailable: labels.unavailable || "Unavailable",
-    booked: labels.booked || "Booked",
-    otherClass: labels.otherClass || "Other class",
-    otherClassBooking: labels.otherClassBooking || "Other class booking",
-    door: labels.door || "Door",
-    wc: labels.wc || "WC",
-    front: labels.front || "FRONT",
+    available: labels.available || seatLabel("ticket_edit_seat_available", "Available"),
+    underBooking:
+      labels.underBooking || seatLabel("ticket_edit_seat_under_booking", "Under booking"),
+    unavailable:
+      labels.unavailable || seatLabel("ticket_edit_seat_unavailable", "Unavailable"),
+    booked: labels.booked || seatLabel("ticket_edit_seat_booked", "Booked"),
+    otherClass: labels.otherClass || seatLabel("ticket_edit_seat_other_class", "Other class"),
+    otherClassBooking:
+      labels.otherClassBooking ||
+      seatLabel("ticket_edit_seat_other_class_booking", "Other class booking"),
+    door: labels.door || seatLabel("ticket_edit_seat_door", "Door"),
+    wc: labels.wc || seatLabel("ticket_edit_seat_wc", "WC"),
+    front: labels.front || seatLabel("ticket_edit_seat_front", "FRONT"),
   };
 
   const stateFor = (name) => {

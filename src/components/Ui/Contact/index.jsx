@@ -95,7 +95,10 @@ const Contact = ({
     
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      setEmailError("Please enter a valid email address (e.g., example@email.com)");
+      setEmailError(
+        languageData?.checkout_email_invalid?.[webSettingData?.language || "en"] ||
+          "Please enter a valid email address (e.g., example@email.com)"
+      );
     } else {
       setEmailError("");
     }
@@ -110,13 +113,21 @@ const Contact = ({
     
     // Check if mobile starts with 0
     if (!mobile.startsWith("0")) {
-      setMobileError("Mobile number must start with 0");
+      setMobileError(
+        languageData?.signup_mobile_start_zero_error?.[
+          webSettingData?.language || "en"
+        ] || "Mobile number must start with 0"
+      );
       return;
     }
     
     // Check if mobile has exactly 11 digits
     if (mobile.length !== 11) {
-      setMobileError("Mobile number must be exactly 11 digits ");
+      setMobileError(
+        languageData?.signup_mobile_11_digits_error?.[
+          webSettingData?.language || "en"
+        ] || "Mobile number must be 11 digits"
+      );
     } else {
       setMobileError("");
     }

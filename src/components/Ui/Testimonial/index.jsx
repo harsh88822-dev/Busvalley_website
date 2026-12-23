@@ -64,8 +64,18 @@ const Testimonial = () => {
   const settings = {
     dots: true,
     arrows: true,
-    nextArrow: <NextArrow img={nextIcon} alt="Arrow icon" />,
-    prevArrow: <PrevArrow img={nextIcon} alt="Arrow icon" />,
+    nextArrow: (
+      <NextArrow
+        img={nextIcon}
+        alt={languageData?.carousel_arrow_alt?.[webSettingData?.language] || "Arrow"}
+      />
+    ),
+    prevArrow: (
+      <PrevArrow
+        img={nextIcon}
+        alt={languageData?.carousel_arrow_alt?.[webSettingData?.language] || "Arrow"}
+      />
+    ),
     infinite: true,
     speed: 800,
     slidesToShow: 3,
@@ -113,7 +123,11 @@ const Testimonial = () => {
               <TestimonialCard hoverColor={webSettingData?.buttoncolor}>
                 <Person>
                   <ImageWrapper>
-                    <PersonImg src={resolveAssetUrl(item?.image)} alt="persons img" loading="lazy" />
+                    <PersonImg
+                      src={resolveAssetUrl(item?.image)}
+                      alt={item?.name || languageData?.profile_photo_alt?.[webSettingData?.language] || "Profile"}
+                      loading="lazy"
+                    />
                   </ImageWrapper>
                   <div>
                     <Name>{item?.person_name}</Name>

@@ -364,6 +364,20 @@ export const PriceCTASection = styled.div`
   }
 `;
 
+export const RoundTripSaving = styled.div`
+  max-width: 140px;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+
+  @media (max-width: 992px) {
+    max-width: 160px;
+    text-align: right;
+  }
+`;
+
 export const CardFooter = styled.div`
   background: #fafafa;
   padding: 12px 20px;

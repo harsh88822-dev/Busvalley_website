@@ -145,7 +145,9 @@ const FourteenSeatLayout = ({ seats, onSeatSelect, selectedSeatNumbers = [] }) =
               <div className="bv-seatmap__nose" aria-hidden="true">
                 <span className="bv-seatmap__mirror bv-seatmap__mirror--left" />
                 <div className="bv-seatmap__windshield">
-                  <span className="bv-seatmap__front-label">FRONT</span>
+                  <span className="bv-seatmap__front-label">
+                    {text("ticket_edit_seat_front", "FRONT")}
+                  </span>
                 </div>
                 <span className="bv-seatmap__mirror bv-seatmap__mirror--right" />
               </div>

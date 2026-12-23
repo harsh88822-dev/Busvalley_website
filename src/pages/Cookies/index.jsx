@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import Container from "../../bootstrap/Container";
 import PageContent from "../../components/Ui/PageContent";
 import Layout from "./../../bootstrap/Layout/index";
+import languageData from "../../lib/lang.config.json";
 import {
   HeroHeader,
   HeroSubHeader,
@@ -52,7 +53,13 @@ const Cookies = () => {
   }, []);
 
   return (
-    <Layout title="Cookies" userProfileInfo={userProfileInfo}>
+    <Layout
+      title={
+        languageData?.footer_top_cookies_button?.[webSettingData?.language] ||
+        "Cookies"
+      }
+      userProfileInfo={userProfileInfo}
+    >
       {heroData && (
         <HeroWrapper img={heroData?.image}>
           <Container>

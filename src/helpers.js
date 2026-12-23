@@ -6,6 +6,7 @@
 import dayjs from "dayjs";
 import isBetween from "dayjs/plugin/isBetween";
 import customParseFormat from "dayjs/plugin/customParseFormat";
+import languageData from "./lib/lang.config.json";
 
 dayjs.extend(isBetween);
 dayjs.extend(customParseFormat);
@@ -74,11 +75,53 @@ export const formatTicketArabicText = (text) => {
   return preserveArabicWordSpaces(normalizeArabicDisplay(value));
 };
 
+const TRIP_LABEL_KEYS = {
+  economy: "side_bar_category_economy",
+  elite: "side_bar_category_elite",
+  business: "side_bar_category_business",
+  vip: "side_bar_category_vip",
+  luxury: "side_bar_category_luxury",
+  hiace: "side_bar_bus_type_hiace",
+  "hiace new design": "side_bar_bus_type_hiace_new",
+  "hiace old design": "side_bar_bus_type_hiace_old",
+  coaster: "side_bar_bus_type_coaster",
+  "double decker bus": "side_bar_bus_type_double_decker",
+  "mani bus (33)": "side_bar_bus_type_mani",
+  "normal bus": "side_bar_bus_type_normal",
+};
+
+/** Translate known bus type / category labels from the API for the active language. */
+export const localizedTripLabel = (value, lang = "en") => {
+  const raw = String(value || "").trim();
+  if (!raw) return raw;
+  const key = TRIP_LABEL_KEYS[raw.toLowerCase()];
+  return (key && languageData?.[key]?.[lang]) || raw;
+};
+
+const loadingLabel = () => {
+  let lang = "en";
+  try {
+    lang = localStorage.getItem("lang") || "en";
+  } catch (error) {
+    lang = "en";
+  }
+  return languageData?.loading_text?.[lang] || "Loading...";
+};
+
+const isLoadingLabel = (value) => {
+  if (value == null) return false;
+  const text = String(value);
+  if (text.includes("Loading...")) return true;
+  return Object.values(languageData?.loading_text || {}).some(
+    (label) => label && text.includes(label)
+  );
+};
+
 /** Route line e.g. "الطور - القاهرة" — normalize each side of " - ". */
 export const formatTicketRouteLabel = (label) => {
   if (label == null) return "";
   const value = String(label).trim();
-  if (!value || value.includes("Loading...")) return value;
+  if (!value || isLoadingLabel(value)) return value;
   if (!value.includes(" - ")) return formatTicketArabicText(value);
   return value
     .split(" - ")
@@ -208,13 +251,19 @@ export const getLocation = (item, boardingAndDroppingPoint) => {
     item?.dropLocationName ||
     item?.dropLocationName;
 
-  if (pickupLocation && dropLocation && pickupLocation !== "Loading..." && dropLocation !== "Loading...") {
+  if (
+    pickupLocation &&
+    dropLocation &&
+    !isLoadingLabel(pickupLocation) &&
+    !isLoadingLabel(dropLocation)
+  ) {
     return formatTicketRouteLabel(`${pickupLocation} - ${dropLocation}`);
   }
 
   // If locations array is not loaded yet, show Loading...
   if (!boardingAndDroppingPoint || boardingAndDroppingPoint.length === 0) {
-    return "Loading... - Loading...";
+    const loading = loadingLabel();
+    return `${loading} - ${loading}`;
   }
 
   // Try multiple possible field names for location IDs
@@ -235,7 +284,8 @@ export const getLocation = (item, boardingAndDroppingPoint) => {
     item?.pick_location_id;
 
   if (!pick_location_id || !drop_location_id) {
-    return "Loading... - Loading...";
+    const loading = loadingLabel();
+    return `${loading} - ${loading}`;
   }
 
   // Find locations - check both 'id' and 'location_id' fields, and handle type coercion
@@ -274,11 +324,12 @@ export const getLocation = (item, boardingAndDroppingPoint) => {
   );
 
   // Get names - check both 'name' and 'location_name' fields
-  const pickName = pick?.name || pick?.location_name || "Loading...";
-  const dropName = drop?.name || drop?.location_name || "Loading...";
+  const loading = loadingLabel();
+  const pickName = pick?.name || pick?.location_name || loading;
+  const dropName = drop?.name || drop?.location_name || loading;
 
   // If we still have Loading, log for debugging
-  if (pickName === "Loading..." || dropName === "Loading...") {
+  if (isLoadingLabel(pickName) || isLoadingLabel(dropName)) {
     console.warn("⚠️ Location name not found:", {
       pick_location_id,
       drop_location_id,

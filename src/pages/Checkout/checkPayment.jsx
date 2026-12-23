@@ -166,8 +166,11 @@ const CheckoutPayment = () => {
 
   return (
     <Layout
-      title="Checkout"
-      description="This is checkout page"
+      title={languageData?.seo_checkout_title?.[lang] || "Checkout"}
+      description={
+        languageData?.seo_checkout_description?.[lang] ||
+        "Complete passenger details and confirm your bus booking."
+      }
       userProfileInfo={passengerInformation}
     >
       {loading ? (

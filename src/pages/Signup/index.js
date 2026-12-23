@@ -15,6 +15,7 @@ import ThemeSelect from "../../components/Ui/ThemeSelect";
 import SocialAuthButtons from "../../components/Ui/SocialAuthButtons";
 import { completeSocialSession } from "../../helpers/socialAuth";
 import { getReferralDeviceId, readReferralQuery } from "../../helpers/referralDevice";
+import { formatOtpCountdown, otpExpiresIn, otpSecondsLeft } from "../../helpers/otpTimer";
 import { useRTLContext } from "../../components/RTLProvider";
 import languageData from "../../lib/lang.config.json";
 import {
@@ -116,6 +117,8 @@ export const Signup = () => {
   const [otpToken, setOtpToken] = useState("");
   const [otpCode, setOtpCode] = useState("");
   const [otpMasked, setOtpMasked] = useState("");
+  const [otpLeft, setOtpLeft] = useState(0);
+  const otpDeadlineRef = useRef(0);
   const lookupSeq = useRef(0);
   const exceptThisSymbols = ["e", "E", "+", "-", "."];
   const history = useHistory();
@@ -127,6 +130,24 @@ export const Signup = () => {
       setValues((prev) => ({ ...prev, referral_code: String(ref).toUpperCase() }));
     }
   }, []);
+
+  const beginOtpTimer = (expiresIn) => {
+    const seconds = otpExpiresIn(expiresIn);
+    otpDeadlineRef.current = Date.now() + seconds * 1000;
+    setOtpLeft(seconds);
+  };
+
+  useEffect(() => {
+    if (!otpToken) {
+      otpDeadlineRef.current = 0;
+      setOtpLeft(0);
+      return undefined;
+    }
+    const tick = () => setOtpLeft(otpSecondsLeft(otpDeadlineRef.current));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [otpToken]);
 
   const lang = webSettingData?.language || "en";
   const label = (key, fallback) =>
@@ -652,6 +673,7 @@ export const Signup = () => {
       const result = await response.json();
 
       if (result?.status === "success" && result?.needs_otp) {
+        beginOtpTimer(result.expires_in);
         setOtpToken(result.otp_token || "");
         setOtpMasked(result.destination_masked || values?.phone || "");
         setOtpCode("");
@@ -666,7 +688,7 @@ export const Signup = () => {
         toast.error(result?.error?.password);
         toast.error(result?.error?.repassword);
         toast.error(result?.error?.id_number);
-        toast.error(otpApiMessage(result?.message, "otp_invalid", "Could not send the verification code."));
+        toast.error(otpApiMessage(result?.message, "otp_send_failed", "Could not send the verification code."));
       }
     } catch (error) {
       console.log("error", error);
@@ -676,6 +698,10 @@ export const Signup = () => {
   };
 
   const verifySignupOtp = async () => {
+    if (otpLeft <= 0) {
+      toast.error(label("otp_expired", "The verification code has expired."));
+      return;
+    }
     if (String(otpCode).trim().length !== 6) {
       toast.error(label("otp_invalid", "The verification code is incorrect."));
       return;
@@ -695,6 +721,7 @@ export const Signup = () => {
         toast.success(result?.data || result?.status);
         setOtpToken("");
         setOtpCode("");
+        setOtpLeft(0);
         setValues(emptyValues());
         history.push("/login");
         return;
@@ -720,6 +747,8 @@ export const Signup = () => {
       );
       const result = await response.json();
       if (result?.status === "success") {
+        beginOtpTimer(result.expires_in);
+        setOtpCode("");
         toast.success(otpApiMessage(result?.message, "otp_resent", "A new verification code was sent."));
         return;
       }
@@ -866,6 +895,11 @@ export const Signup = () => {
                       <LookupHint>
                         {label("otp_sent_to", "Code sent to")} {otpMasked}
                       </LookupHint>
+                      <LookupHint>
+                        {otpLeft > 0
+                          ? `${label("otp_expires_in", "Code expires in")} ${formatOtpCountdown(otpLeft)}`
+                          : label("otp_expired", "The verification code has expired.")}
+                      </LookupHint>
                       <InputField>
                         <label htmlFor="signup-otp-code">{label("otp_code", "Verification code")}</label>
                         <TextField
@@ -904,6 +938,7 @@ export const Signup = () => {
                         onClick={() => {
                           setOtpToken("");
                           setOtpCode("");
+                          setOtpLeft(0);
                         }}
                       >
                         {label("otp_back", "Change details")}
@@ -1350,8 +1385,8 @@ export const Signup = () => {
               <span aria-hidden>↗</span>
             </VisitSiteBtn>
             <PromoFABs>
-              <PromoFAB href="/contact-us" className="green" aria-label="Contact">💬</PromoFAB>
-              <PromoFAB href="mailto:support@example.com" className="orange" aria-label="Email">✉</PromoFAB>
+              <PromoFAB href="/contact-us" className="green" aria-label={label("auth_fab_contact", "Contact / Chat")}>💬</PromoFAB>
+              <PromoFAB href="mailto:support@example.com" className="orange" aria-label={label("auth_fab_email", "Email support")}>✉</PromoFAB>
             </PromoFABs>
           </PromoFooter>
         </PromoPanel>

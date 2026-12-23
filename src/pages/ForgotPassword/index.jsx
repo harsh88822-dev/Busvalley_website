@@ -198,8 +198,8 @@ export const ForgotPassword = () => {
               <span aria-hidden>↗</span>
             </VisitSiteBtn>
             <PromoFABs>
-              <PromoFAB href="/contact-us" className="green" aria-label="Contact">💬</PromoFAB>
-              <PromoFAB href="mailto:support@example.com" className="orange" aria-label="Email">✉</PromoFAB>
+              <PromoFAB href="/contact-us" className="green" aria-label={languageData?.auth_fab_contact?.[lang] || "Contact / Chat"}>💬</PromoFAB>
+              <PromoFAB href="mailto:support@example.com" className="orange" aria-label={languageData?.auth_fab_email?.[lang] || "Email support"}>✉</PromoFAB>
             </PromoFABs>
           </PromoFooter>
         </PromoPanel>

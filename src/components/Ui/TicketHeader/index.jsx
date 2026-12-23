@@ -83,20 +83,29 @@ const TicketHeader = ({ token, fullName, userProfileInfo }) => {
                 !profilePhoto ? (
                   <UserImg src={profilePic} alt="" />
                 ) : (
-                  <UserImg src={profilePhoto} alt="Profile" />
+                  <UserImg
+                    src={profilePhoto}
+                    alt={languageData?.profile_photo_alt?.[lang] || "Profile"}
+                  />
                 )
               ) : profilePhoto ? (
-                <UserImg src={profilePhoto} alt="Profile" />
+                <UserImg
+                  src={profilePhoto}
+                  alt={languageData?.profile_photo_alt?.[lang] || "Profile"}
+                />
               ) : (
                 <UserImg
                   src={remoteProfileSrc}
-                  alt={fullName || "Profile"}
+                  alt={fullName || languageData?.profile_photo_alt?.[lang] || "Profile"}
                   onError={() => setImageBroken(true)}
                 />
               )}
 
               <EditIconWrapper htmlFor="edit">
-                <EditIcon src={editIcon} alt="editIcon" />
+                <EditIcon
+                  src={editIcon}
+                  alt={languageData?.profile_edit_alt?.[lang] || "Edit profile photo"}
+                />
                 <ImageInput
                   type="file"
                   id="edit"

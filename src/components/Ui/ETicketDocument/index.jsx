@@ -154,11 +154,11 @@ const ETicketDocument = ({
           {logo ? <Logo src={logo} alt="" /> : null}
           <div>
             <BrandName>{siteName}</BrandName>
-            <BrandSub>Travel</BrandSub>
+            <BrandSub>{lang === "ar" ? "سفر" : "Travel"}</BrandSub>
           </div>
         </Brand>
         <TitleBlock>
-          <Title>E-TICKET</Title>
+          <Title>{lang === "ar" ? "تذكرة إلكترونية" : "E-TICKET"}</Title>
           <Confirmed>
             <span aria-hidden="true">✓</span>
             {lang === "ar" ? "مؤكد" : "CONFIRMED"}

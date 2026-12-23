@@ -67,11 +67,11 @@ const PassengersCheckList = ({
         setBookingPolicies(savedPrivacyPolicy);
       } else {
         console.log("❌ No privacy policy found - showing empty state");
-        setBookingPolicies("No booking policies available.");
+        setBookingPolicies("");
       }
     } catch (error) {
       console.error("Error loading booking policies:", error);
-      setBookingPolicies("No booking policies available.");
+      setBookingPolicies("");
     } finally {
       setLoading(false);
     }
