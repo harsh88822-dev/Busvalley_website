@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { formatOtpCountdown, otpExpiresIn, otpSecondsLeft } from "../../../helpers/otpTimer";
+import { formatOtpCountdown, otpDigits, otpExpiresIn, otpSecondsLeft } from "../../../helpers/otpTimer";
 import { useSelector } from "react-redux";
 import ThemeSelect from "../ThemeSelect";
 import { toast } from "react-toastify";
@@ -287,7 +287,7 @@ const UserProfile = ({ token }) => {
                     onChange={(e) =>
                       setOtpCodes((prev) => ({
                         ...prev,
-                        [challenge.otp_token]: e.target.value.replace(/\D/g, "").slice(0, 6),
+                        [challenge.otp_token]: otpDigits(e.target.value),
                       }))
                     }
                   />

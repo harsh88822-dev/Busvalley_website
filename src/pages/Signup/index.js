@@ -15,7 +15,7 @@ import ThemeSelect from "../../components/Ui/ThemeSelect";
 import SocialAuthButtons from "../../components/Ui/SocialAuthButtons";
 import { completeSocialSession } from "../../helpers/socialAuth";
 import { getReferralDeviceId, readReferralQuery } from "../../helpers/referralDevice";
-import { formatOtpCountdown, otpExpiresIn, otpSecondsLeft } from "../../helpers/otpTimer";
+import { formatOtpCountdown, otpDigits, otpExpiresIn, otpSecondsLeft } from "../../helpers/otpTimer";
 import { useRTLContext } from "../../components/RTLProvider";
 import languageData from "../../lib/lang.config.json";
 import {
@@ -910,7 +910,7 @@ export const Signup = () => {
                           maxLength={6}
                           value={otpCode}
                           placeholder={label("otp_code", "Verification code")}
-                          onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                          onChange={(e) => setOtpCode(otpDigits(e.target.value))}
                         />
                       </InputField>
                       <InputField>

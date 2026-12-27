@@ -1,4 +1,4 @@
-import { formatOtpCountdown, otpExpiresIn, otpSecondsLeft } from "./otpTimer";
+import { formatOtpCountdown, otpDigits, otpExpiresIn, otpSecondsLeft } from "./otpTimer";
 
 describe("otpTimer", () => {
   test("defaults to a 10 minute code lifetime", () => {
@@ -11,5 +11,10 @@ describe("otpTimer", () => {
   test("counts down from the deadline", () => {
     expect(otpSecondsLeft(1_000, 400)).toBe(1);
     expect(otpSecondsLeft(1_000, 1_000)).toBe(0);
+  });
+
+  test("keeps Arabic digits in the verification code", () => {
+    expect(otpDigits("١٢٣٤٥٦")).toBe("123456");
+    expect(otpDigits("۱۲۳۴۵۶")).toBe("123456");
   });
 });
