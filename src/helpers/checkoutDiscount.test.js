@@ -124,6 +124,36 @@ describe("checkoutDiscount offer handling", () => {
     expect(fare.payable).toBe(540);
   });
 
+  test("Group5 does not discount a booking below 5 passengers", () => {
+    const discount = {
+      discount: 15,
+      discount_type: 2,
+      offerer: "Group5",
+      source: "offer",
+      min_passengers: 5,
+      min_discount: 50,
+      max_discount: 700,
+      discount_cap: 500,
+    };
+    const oneSeat = resolveCheckoutDiscount(650, discount, {
+      isRoundTrip: false,
+      seatCount: 1,
+      seatnumbers: "11",
+    });
+    expect(oneSeat.couponAmount).toBe(0);
+    expect(oneSeat.payable).toBe(650);
+    expect(oneSeat.offerer).toBe("");
+
+    const fiveSeats = resolveCheckoutDiscount(3250, discount, {
+      isRoundTrip: false,
+      seatCount: 5,
+      seatnumbers: "1,2,3,4,5",
+    });
+    expect(fiveSeats.couponAmount).toBe(487.5);
+    expect(fiveSeats.payable).toBe(2762.5);
+    expect(fiveSeats.offerer).toBe("Group5");
+  });
+
   test("flat coupon amount is applied and sent as discount", () => {
     const fare = resolveCheckoutDiscount(
       600,

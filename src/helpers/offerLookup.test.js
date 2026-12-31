@@ -45,8 +45,19 @@ describe("offerLookup route + record mapping", () => {
       discount_cap: 5,
       min_discount: 40,
       max_discount: 500,
+      min_passengers: 1,
       source: "offer",
       allowedSubtripIds: ["237", "229", "323"],
     });
+  });
+
+  test("Group5 keeps the 5 passenger minimum on the checkout discount", () => {
+    const record = discountRecordFromOffer({
+      code: "Group5",
+      discount: 15,
+      discount_type: 2,
+      min_passengers: 5,
+    });
+    expect(record.min_passengers).toBe(5);
   });
 });

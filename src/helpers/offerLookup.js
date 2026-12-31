@@ -67,6 +67,7 @@ export const discountRecordFromOffer = (offer, fallbackCode = "") => {
     discount_cap: offer.discount_cap,
     min_discount: offer.min_discount,
     max_discount: offer.max_discount,
+    min_passengers: offer.min_passengers ?? 1,
     ...(allowedSubtripIds.length ? { allowedSubtripIds } : {}),
   };
 };

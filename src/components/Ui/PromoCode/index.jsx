@@ -11,6 +11,10 @@ import {
   isOfferAllowedForSubtrip,
 } from "../../../helpers/offerLookup.js";
 import {
+  offerMeetsMinimumPassengers,
+  offerMinimumPassengers,
+} from "../../../helpers/checkoutDiscount.js";
+import {
   Apply,
   ApplyButton,
   ApplyHeader,
@@ -134,6 +138,21 @@ const PromoCode = ({ setDiscountValue }) => {
     if (!isOfferAllowedForSubtrip(offer, subtripId)) return false;
     const record = discountRecordFromOffer(offer, code);
     if (!record) return false;
+    const seatCount = bookingInfo?.totalseat || bookingInfo?.departure?.totalseat;
+    const seatnumbers = bookingInfo?.seatnumbers || bookingInfo?.departure?.seatnumbers;
+    if (
+      (seatCount || seatnumbers) &&
+      !offerMeetsMinimumPassengers(record, seatCount, seatnumbers)
+    ) {
+      const minimum = offerMinimumPassengers(record);
+      const message =
+        lang === "ar"
+          ? `هذا العرض يتطلب ${minimum} ركاب على الأقل.`
+          : `This offer requires at least ${minimum} passengers.`;
+      setNotice({ type: "error", message });
+      toast.error(message);
+      return false;
+    }
     persistDiscount(record, subtripId);
     return true;
   };

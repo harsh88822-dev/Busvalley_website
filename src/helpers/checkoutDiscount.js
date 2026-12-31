@@ -51,6 +51,8 @@ export const normalizeDiscountRecord = (raw, fallbackCode = "") => {
     source.min_discount ?? source.minDiscount ?? raw.min_discount ?? raw.minDiscount;
   const maxDiscount =
     source.max_discount ?? source.maxDiscount ?? raw.max_discount ?? raw.maxDiscount;
+  const minPassengers =
+    source.min_passengers ?? source.minPassengers ?? raw.min_passengers ?? raw.minPassengers;
 
   return {
     ...source,
@@ -70,7 +72,22 @@ export const normalizeDiscountRecord = (raw, fallbackCode = "") => {
     ...(maxDiscount != null && maxDiscount !== ""
       ? { max_discount: maxDiscount }
       : {}),
+    ...(minPassengers != null && minPassengers !== ""
+      ? { min_passengers: minPassengers }
+      : {}),
   };
+};
+
+/** Group offers apply only when the booking meets min_passengers. */
+export const offerMinimumPassengers = (discount) => {
+  const minimum = Number(discount?.min_passengers ?? discount?.minPassengers ?? 1);
+  if (!Number.isFinite(minimum) || minimum <= 1) return 1;
+  return Math.floor(minimum);
+};
+
+export const offerMeetsMinimumPassengers = (discount, seatCount, seatnumbers) => {
+  const seats = resolveDiscountSeatCount(seatCount, seatnumbers);
+  return seats >= offerMinimumPassengers(discount);
 };
 
 /** Percent stored when both legs are the same company. Not a coupon. */
@@ -203,11 +220,13 @@ export const resolveCheckoutDiscount = (
   let couponAmount = 0;
   let offerer = "";
   if (!isRoundTripSavingsDiscount(normalized) && normalized) {
-    offerer = couponCodeOf(normalized);
-    couponAmount = moneyDiscount(totalprice, normalized, {
-      seatCount,
-      seatnumbers,
-    });
+    if (offerMeetsMinimumPassengers(normalized, seatCount, seatnumbers)) {
+      offerer = couponCodeOf(normalized);
+      couponAmount = moneyDiscount(totalprice, normalized, {
+        seatCount,
+        seatnumbers,
+      });
+    }
   }
 
   const payable = Math.max(totalprice - roundTripAmount - couponAmount, 0);
@@ -253,12 +272,17 @@ export const resolveBookingCheckoutDiscount = (bookingInfo, discount) => {
       seatCount: ret.totalseat,
       seatnumbers: ret.seatnumbers,
     });
-    const couponAmount = depOffer.couponAmount + retOffer.couponAmount;
+    const legsMeetMinimum =
+      offerMeetsMinimumPassengers(discount, dep.totalseat, dep.seatnumbers) &&
+      offerMeetsMinimumPassengers(discount, ret.totalseat, ret.seatnumbers);
+    const couponAmount = legsMeetMinimum
+      ? depOffer.couponAmount + retOffer.couponAmount
+      : 0;
     return {
       ...rtFare,
       totalprice: combined,
       couponAmount,
-      offerer: depOffer.offerer || retOffer.offerer || "",
+      offerer: legsMeetMinimum ? depOffer.offerer || retOffer.offerer || "" : "",
       payable: Math.max(combined - rtFare.roundTripAmount - couponAmount, 0),
     };
   }
@@ -306,10 +330,13 @@ export const buildRoundTripPaymentPayload = ({
     seatCount: ret.totalseat,
     seatnumbers: ret.seatnumbers,
   });
-  const couponAmount = isRoundTripSavingsDiscount(discount)
+  const legsMeetMinimum =
+    offerMeetsMinimumPassengers(discount, dep.totalseat, dep.seatnumbers) &&
+    offerMeetsMinimumPassengers(discount, ret.totalseat, ret.seatnumbers);
+  const couponAmount = isRoundTripSavingsDiscount(discount) || !legsMeetMinimum
     ? 0
     : depOffer.couponAmount + retOffer.couponAmount;
-  const offerer = isRoundTripSavingsDiscount(discount)
+  const offerer = isRoundTripSavingsDiscount(discount) || !legsMeetMinimum
     ? ""
     : depOffer.offerer || retOffer.offerer || "";
   const payable = Math.max(combined - rtFare.roundTripAmount - couponAmount, 0);
